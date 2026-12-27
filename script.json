@@ -1,99 +1,77 @@
 {
- "slug": "dans-la-peau-pompei",
- "publish_at": "2026-12-28 19:00",
- "caption": "Le dernier jour à Pompéi\nL'an 79 : le Vésuve explose et ensevelit une ville entière sous la cendre.\n#histoire #pompei #volcan #italie",
+ "slug": "enfant-a-gaza",
+ "publish_at": "2026-12-29 12:30",
+ "caption": "La journée d'un enfant à Gaza\nLes frappes, la tente, le froid, l'eau et l'école : le quotidien d'un enfant de huit ans.\n#gaza #enfants #geopolitique #monde",
  "pulse": [
-  "boom",
-  "cloud",
-  "dark",
-  "choice",
-  "stay",
-  "surge"
+  "war",
+  "bang",
+  "ceasefire"
  ],
  "soft": [
-  "silence",
-  "bury",
-  "cast",
-  "count"
+  "toll",
+  "orphan",
+  "school",
+  "mind",
+  "night2",
+  "end"
  ],
  "scenes": [
   [
    "hook",
-   "Comment s'est passé le dernier jour à Pompéi, la ville ensevelie par un volcan ? Le matin, tu achètes ton pain. Et il te reste moins de vingt-quatre heures à vivre."
+   "Quelle est la journée d'un enfant à Gaza ? Elle commence la nuit. Et tu dors habillé, au cas où il faudrait courir."
   ],
   [
-   "intro",
-   "Tu vis à Pompéi, en l'an {79|soixante-dix-neuf}. Une ville riche et bruyante, près de la baie de Naples."
+   "war",
+   "Tu as huit ans. Tu vis à Gaza. La guerre a commencé en octobre {2023|deux mille vingt-trois}, après l'attaque du {Hamas|amasse} contre Israël, qui a tué environ {1 200|mille deux cents} personnes. Depuis, les bombardements israéliens ont détruit des quartiers entiers."
   ],
   [
-   "life",
-   "Il y a des boutiques, des bains, un amphithéâtre, et au moins dix mille habitants."
+   "bang",
+   "Un bruit dans le ciel. Tes parents se taisent. Le sol tremble. Tu ne sais pas où ça va tomber. Personne ne le sait."
   ],
   [
-   "mount",
-   "Au-dessus de toi, une montagne tranquille. La plupart des gens ignorent que c'est un volcan."
+   "ceasefire",
+   "Un cessez-le-feu a été annoncé en octobre {2025|deux mille vingt-cinq}. Mais les frappes et les tirs n'ont pas cessé. Selon l'{UNICEF|unicéfe}, à la mi-décembre {2026|deux mille vingt-six}, plus de {380|trois cent quatre-vingts} enfants avaient été tués depuis cette annonce."
   ],
   [
-   "quake",
-   "Il y a dix-sept ans, un séisme a ravagé la ville. Certains murs sont encore en réparation."
+   "toll",
+   "Et depuis le début de la guerre, plus de {20 000|vingt mille} enfants auraient été tués. Des dizaines de milliers ont été blessés."
   ],
   [
-   "boom",
-   "Et soudain, la montagne explose."
+   "tent",
+   "Ta maison, c'est peut-être une tente. Environ {1 400 000|un million quatre cent mille} personnes vivent sous des tentes ou des abris de fortune. Ta chambre, c'est quelques mètres de toile, partagés avec toute ta famille."
   ],
   [
-   "cloud",
-   "Une colonne de cendres monte à des kilomètres dans le ciel. De l'autre côté de la baie, un garçon de dix-sept ans, Pline le Jeune, la regarde. Il la comparera à un pin parasol."
+   "winter",
+   "Et c'est ton quatrième hiver de guerre. La pluie traverse la toile. Ton matelas est trempé. Tes vêtements aussi. Tes cahiers aussi."
   ],
   [
-   "dark",
-   "Puis le jour devient nuit. Des pierres ponces pleuvent sur ta tête."
+   "cold",
+   "Depuis novembre, des enfants sont morts à cause du froid, des inondations et des abris qui cèdent."
   ],
   [
-   "choice",
-   "Dans les rues, certains commencent à fuir, la tête protégée. D'autres s'enferment chez eux pour attendre."
+   "water",
+   "Le matin, il faut aller chercher de l'eau. Pour beaucoup de familles, en avoir assez est un combat de chaque jour."
   ],
   [
-   "stay",
-   "Certains choisissent d'attendre. Mais les pierres s'entassent. Des mètres. Sous le poids, des toits s'effondrent."
+   "orphan",
+   "Et peut-être que tu n'as plus tes deux parents. Selon l'{UNICEF|unicéfe}, {60 000|soixante mille} enfants de Gaza ont perdu leur père, leur mère, ou les deux."
   ],
   [
-   "night",
-   "La nuit passe. On n'y voit plus rien. Tu te dis que le pire est peut-être fini."
+   "school",
+   "Ton école ? Près de {98 %|quatre-vingt-dix-huit pour cent} des bâtiments scolaires sont abîmés ou détruits. Pourtant, certains jours, tu retrouves une classe sous une bâche. Pendant une heure, tu redeviens un enfant."
   ],
   [
-   "surge",
-   "Mais au matin, une avalanche brûlante de gaz et de cendres dévale la montagne. Personne ne peut courir assez vite."
+   "mind",
+   "Mais à l'intérieur, tout ne va pas bien. Près de neuf enfants interrogés sur dix disent avoir besoin d'une aide psychologique."
   ],
   [
-   "silence",
-   "Pompéi se tait."
-  ],
-  [
-   "bury",
-   "La ville disparaît sous des mètres de cendres et de pierres. Et pendant des siècles, on l'oublie."
-  ],
-  [
-   "dig",
-   "Puis en {1748|mille sept cent quarante-huit}, on commence à creuser. On retrouve des rues, des fresques, des graffitis. Comme si les habitants venaient de partir."
-  ],
-  [
-   "cast",
-   "Et dans la cendre, d'étranges vides. Au siècle suivant, on y coule du plâtre. Des silhouettes apparaissent. Des gens, figés dans leur dernier instant."
-  ],
-  [
-   "count",
-   "Plus d'un millier de victimes ont été retrouvées. Et environ un tiers de la ville dort encore sous terre."
-  ],
-  [
-   "today",
-   "Le plus fou ? Le Vésuve n'est pas éteint. Sa dernière éruption date de {1944|mille neuf cent quarante-quatre}. Et des centaines de milliers de personnes vivent aujourd'hui dans sa zone rouge."
+   "night2",
+   "Puis la nuit revient. Tu gardes tes chaussures près de toi. Et tu écoutes le ciel."
   ],
   [
    "end",
-   "En une journée, une ville entière s'est arrêtée. Et le volcan qui l'a ensevelie veille toujours sur la baie de Naples."
+   "Voilà la journée d'un enfant à Gaza. Et demain, elle recommence."
   ]
  ],
- "mood": "tension",
- "cover_ms": 106142
+ "cover_ms": 102503
 }
