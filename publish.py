@@ -42,7 +42,7 @@ def main(path='out/video.mp4', now_mode=False):
         'Tus-Resumable': '1.0.0', 'Content-Type': 'application/offset+octet-stream', 'Upload-Length': str(len(body)),
         'Upload-Metadata': f"filename {b64(script['slug'] + '.mp4')},organizationId {b64(org)}"})
     post = {'channelId': tiktok['id'], 'text': script['caption'], 'schedulingType': 'automatic',
-            'assets': [{'video': {'id': up['id'], 'metadata': {'thumbnailOffset': script.get('cover_ms', 500)}}}], 'metadata': {'tiktok': {'isAiGenerated': False}}}
+            'assets': [{'video': {'id': up['id'], 'metadata': {'thumbnailOffset': script.get('cover_ms', 500)}}}], 'metadata': {'tiktok': {'isAiGenerated': True}}}
     if now_mode:
         post['mode'] = 'shareNow'
     else:
