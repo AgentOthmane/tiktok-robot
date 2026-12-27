@@ -46,6 +46,11 @@ export async function makeDoc(g, meta, cards, opt = {}) {
     g.font = `900 ${size}px Mont`; const w = g.measureText(s).width; if (w > max) { size *= max / w; g.font = `900 ${size}px Mont`; }
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = size * .14; g.strokeStyle = '#05070d'; g.strokeText(s, x, y); g.fillStyle = color; g.fillText(s, x, y);
   }
+  function wrap(s, x, y, size, color, max = 900) {
+    g.font = `900 ${size}px Mont`; const lines = []; let cur = '';
+    for (const w of s.split(' ')) { const n = cur ? cur + ' ' + w : w; if (g.measureText(n).width > max && cur) { lines.push(cur); cur = w; } else cur = n; }
+    lines.push(cur); lines.forEach((l, i) => text(l, x, y + i * size * 1.25, size, color, max));
+  }
   const box = (x, y, w, h, r, fill) => { g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
   const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   const accent = opt.accent || '#ff2d55';
@@ -65,8 +70,8 @@ export async function makeDoc(g, meta, cards, opt = {}) {
       const k = out(u / .9), num = typeof c.value === 'number' ? (c.prefix || '') + fmt(c.value * (c.still ? 1 : k)) : c.value;
       const s = lerp(2.2, 1, out(u / .25)); g.save(); g.translate(540, 760); g.scale(s, s); text(num, 0, 0, 290, c.color || '#ffd23f', 940); g.restore();
       if (c.unit) text(c.unit, 540, 990, 100, '#fff');
-      box(540 - 390 * out(u / .7), 1085, 780 * out(u / .7), 14, 7, accent);
-      text(c.label, 540, 1180, 58, '#b9c7e4', 900);
+      box(540 - 390 * out(u / .7), 1060, 780 * out(u / .7), 14, 7, accent);
+      wrap(c.label, 540, 1140, 54, '#d3def5');
     },
     bars(c, u) {
       const max = Math.max(...c.items.map(i => i[1])), n = c.items.length, step = Math.min(260, 780 / n);
@@ -83,30 +88,30 @@ export async function makeDoc(g, meta, cards, opt = {}) {
       g.lineWidth = 120; g.lineCap = 'butt'; g.strokeStyle = 'rgba(255,255,255,.1)'; g.beginPath(); g.arc(540, 800, 320, 0, TAU); g.stroke();
       g.strokeStyle = accent; g.beginPath(); g.arc(540, 800, 320, a, a + TAU * c.pct / 100 * k); g.stroke();
       text(c.shown || Math.round(c.pct * k) + ' %', 540, 800, 170, '#ffd23f', 480);
-      text(c.label, 540, 1230, 58, '#b9c7e4', 920);
+      wrap(c.label, 540, 1185, 50, '#d3def5');
     },
     timeline(c, u) {
-      const n = c.items.length, step = n > 1 ? 720 / (n - 1) : 0, k = out(u / 1);
-      box(195, 500, 10, 740 * k, 5, '#35507e');
+      const n = c.items.length, step = n > 1 ? Math.min(360, 720 / (n - 1)) : 0, k = out(u / 1);
+      box(195, 500, 10, (step * (n - 1) + 40) * k, 5, '#35507e');
       c.items.forEach(([year, label], i) => {
         const y = 520 + i * step, q = out((u - i * .18) / .35), on = i === c.on; if (q <= 0) return;
         g.save(); g.globalAlpha = q; g.translate((1 - q) * 250, 0);
         g.fillStyle = on ? accent : '#6c8fd0'; g.beginPath(); g.arc(200, y, on ? 34 + Math.sin(u * 8) * 4 : 20, 0, TAU); g.fill();
         g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = `900 ${on ? 104 : 74}px Mont`; g.fillStyle = on ? '#ffd23f' : '#8fa3cc'; g.fillText(year, 270, y - 26);
-        g.font = '900 42px Mont'; const w = g.measureText(label).width; g.font = `900 ${Math.min(42, 42 * 720 / w)}px Mont`; g.fillStyle = on ? '#fff' : '#8fa3cc'; g.fillText(label, 272, y + 52);
+        g.font = '900 52px Mont'; const w = g.measureText(label).width; g.font = `900 ${Math.min(52, 52 * 720 / w)}px Mont`; g.fillStyle = on ? '#fff' : '#8fa3cc'; g.fillText(label, 272, y + 52);
         g.restore();
       });
     },
     people(c, u) {
-      const cols = c.total <= 10 ? 5 : 10, rows = Math.ceil(c.total / cols), dx = 860 / cols, s = dx / 200, dy = Math.min(dx * 1.6, 620 / rows);
+      const cols = c.total <= 10 ? Math.min(5, c.total) : 10, rows = Math.ceil(c.total / cols), dx = Math.min(200, 860 / cols), x0 = 540 - dx * cols / 2, s = dx / 200, dy = Math.min(dx * 1.6, 620 / rows);
       for (let i = 0; i < c.total; i++) {
         const q = out((u - i * (.5 / c.total)) / .25); if (q <= 0) continue;
-        const x = 110 + dx * (i % cols + .5), y = 500 + dy * Math.floor(i / cols) + dy / 2, lit = i < c.on && u > .55 + i * (.8 / c.total);
+        const x = x0 + dx * (i % cols + .5), y = 500 + dy * Math.floor(i / cols) + dy / 2, lit = i < c.on && u > .55 + i * (.8 / c.total);
         g.save(); g.translate(x, y); g.scale(s * q, s * q); g.fillStyle = lit ? accent : '#4d5f86';
         g.beginPath(); g.arc(0, -95, 42, 0, TAU); g.fill(); g.beginPath(); g.roundRect(-58, -42, 116, 150, 46); g.fill(); g.restore();
       }
-      if (c.value) text(c.value, 540, 1180, 110, '#ffd23f');
-      text(c.label, 540, 1280, 52, '#b9c7e4', 920);
+      if (c.value) text(c.value, 540, 1070, 110, '#ffd23f');
+      wrap(c.label, 540, 1170, 46, '#d3def5');
     },
     map(c, u, t) {
       const z = c.zoom * lerp(c.from || .55, 1.06, sm(u / 2.2)), cl = Math.cos(c.center[1] * Math.PI / 180);
@@ -157,13 +162,13 @@ export async function makeDoc(g, meta, cards, opt = {}) {
     if (!c) {
       /* nouveau cadrage toutes les 3,5 s, avec une lente avancée */
       const step = Math.floor(t / 3.5), q = t / 3.5 - step, v = step % 4;
-      const z = [1.0, 1.13, 1.05, 1.17][v] + q * .035;
-      if (step > 0 && z > 1.001) reframe(z, [.5, .3, .7, .5][v], .42);
+      const z = [1.0, 1.06, 1.02, 1.08][v] + q * .025;
+      if (step > 0 && z > 1.001) reframe(z, [.5, .4, .6, .5][v], .45);
       particles(t);
     } else {
       const u = t - c.a, d = c.b - c.a;
       g.save(); backdrop(u, t); const z = 1 + .06 * (u / d); g.translate(540, 820); g.scale(z, z); g.translate(-540, -820);
-      heading(c.title, u); draws[c.type](c, u, t); g.restore();
+      draws[c.type](c, u, t); heading(c.title, u); g.restore();
       /* entrée et sortie : bandes, flash, décalage */
       const edge = Math.min(u, c.b - t);
       if (edge < .16) {

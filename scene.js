@@ -1,3 +1,4 @@
+import {makeDoc} from './doc.js';
 import * as THREE from 'three';
 import {EffectComposer} from './node_modules/three/examples/jsm/postprocessing/EffectComposer.js';
 import {RenderPass} from './node_modules/three/examples/jsm/postprocessing/RenderPass.js';
@@ -180,12 +181,14 @@ const move=(q,p0,p1,l0,l1,fov=46)=>look(mix3(p0,p1,q),mix3(l0,l1,q),fov);
 function label(s,p,size,color,from,t){if(t<from)return;const q=p.clone().project(cam);if(q.z>1)return;const k=sm((t-from)/.18);g.font=`900 ${size}px Mont`;const half=g.measureText(s).width/2+30;g.save();g.translate(clamp((q.x+1)*W/2,half,W-half),clamp((1-q.y)*H/2,260,1280));g.scale(lerp(1.8,1,k),lerp(1.8,1,k));g.globalAlpha=k;txt(s,0,0,size,color);g.restore()}
 function title(s,y,size,color,from,t){if(t<from)return;const k=sm((t-from)/.18);g.save();g.translate(540,y);g.scale(lerp(2,1,k),lerp(2,1,k));g.globalAlpha=k;txt(s,0,0,size,color);g.restore()}
 /* ===== shot list: [scene id, extra cut words] ===== */
-const CUT={hook:['partager','Et'],night:['La','ton','coincé'],propaganda:['Les','statues'],net:['comme'],radio:['Ta#1','Et'],phone:['téléphone'],usb:['ami','Dedans','Rien','tu'],share:['ONU','des'],meeting:['Tu','Et'],songbun:['Loyal','Selon','certains#1'],capital:['privilège'],three:['trois'],famine:['une'],border:["C'est",'Au'],families:['sans','Des'],river:['à','S\'ils'],un:['aucune'],end:['lumière','Toi']};
-const shots=[];for(const m of meta){const st=[m.a];for(const k of CUT[m.id]||[]){const [w,n]=k.split('#');const tw=at(m.id,w,+(n||0));if(tw-st[st.length-1]>.8&&m.b-tw>.8)st.push(tw-.06)}st.forEach((a,i)=>shots.push({id:m.id,k:i,n:st.length,a,b:st[i+1]??m.b,m}))}
+const CUT={hook:['partager','Et'],night:['La','ton','coincé'],propaganda:['Les','statues'],net:['comme'],radio:['Ta#1','Et'],phone:['téléphone'],usb:['ami','Dedans','Rien','tu'],share:['ONU','des'],meeting:['Tu','Et'],songbun:['Loyal','Selon','certains#1'],capital:['privilège'],three:['trois'],famine:['une'],border:["C'est",'Au'],families:['sans','Des'],river:['à','S\'ils'],un:['aucune'],end:["lumière", "sachant"]};
+const shots=[];for(const m of meta){const st=[m.a];for(const k of CUT[m.id]||[]){const [w,n]=k.split('#');const tw=at(m.id,w,+(n||0));if(tw-st[st.length-1]>(tw<5?1.5:2.8)&&m.b-tw>1.2)st.push(tw-.06)}st.forEach((a,i)=>shots.push({id:m.id,k:i,n:st.length,a,b:st[i+1]??m.b,m}))}
 const END=meta[meta.length-1].b,COVER=END-.2;
 const E=[];const ev=(t,type,v=1)=>E.push([+t.toFixed(3),type,v]);
 ev(.05,'slam',.8);ev(at('hook','vie'),'heart',1);ev(at('hook','Et'),'low',.8);ev(at('night','noir'),'low',.8);ev(at('propaganda','statues'),'slam',.5);ev(at('net',"n'existe"),'tv',.8);ev(at('radio','bloquée'),'tv',1);ev(at('radio','vérifier'),'door',1);ev(at('phone','interdit'),'slam',.6);ev(at('usb','clé'),'ping',1);ev(at('usb','risques'),'heart',1);ev(at('share','exécutées'),'low',1);ev(at('meeting','avoues'),'heart',.8);ev(at('songbun','Loyal'),'ping',.6);ev(at('songbun','hésitant'),'ping',.6);ev(at('songbun','hostile'),'slam',.7);ev(at('three','trois'),'boom',.6);ev(at('famine','famine'),'wind',1);ev(at('border',"C'est"),'slam',.6);ev(at('border','militarisées'),'riser',.8);ev(at('river','fleuve'),'wave',.8);ev(at('river','prison'),'door',.8);ev(at('un','aucune'),'low',.8);ev(at('end','lumière'),'tv',.5);ev(at('end','risque'),'heart',1);
-window.info={cuts:shots.map(s=>s.a),end:END,events:E};
+const DOC=await makeDoc(g,meta,[{"id": "hook", "word": "Corée", "type": "map", "title": "CORÉE DU NORD", "center": [127.5, 38.6], "zoom": 92, "focus": ["North Korea"], "pins": [[[125.75, 39.02], "PYONGYANG"]], "dur": 2.2}, {"id": "meeting", "word": "semaine", "type": "timeline", "title": "CHAQUE SEMAINE", "items": [["1", "Tu avoues tes fautes"], ["2", "Tu dénonces les autres"]], "on": 1, "dur": 2.4}, {"id": "songbun", "word": "Loyal", "type": "bars", "title": "LES PORTES OUVERTES", "items": [["Loyal", 100, " "], ["Hésitant", 60, " "], ["Hostile", 22, " "]], "dur": 2.6}, {"id": "three", "word": "trois", "type": "people", "total": 3, "on": 3, "value": "3", "label": "générations peuvent payer pour une faute"}, {"id": "famine", "word": "1990", "type": "timeline", "title": "REPÈRES", "items": [["1953", "La guerre s’arrête, sans paix"], ["1990s", "Famine"], ["2025", "Rapport de l’ONU"]], "on": 1}, {"id": "border", "word": "sud", "type": "map", "title": "LA FRONTIÈRE", "center": [127.5, 38.2], "zoom": 140, "focus": ["North Korea"], "pins": [[[126.68, 37.96], "ZONE MILITARISÉE", 90]], "dur": 2.4}, {"id": "river", "word": "fleuve", "type": "map", "title": "FUIR PAR LE NORD", "center": [127.5, 40.8], "zoom": 95, "focus": ["North Korea"], "route": [[128.2, 40.2], [128.3, 42.9]], "pins": [[[128.3, 42.9], "CHINE"]]}, {"id": "un", "word": "2025", "type": "stat", "value": "2025", "label": "aucune autre population ne subit de telles restrictions", "title": "SELON L’ONU"}],{"particles": "dust", "accent": "#ff2d55"});
+E.push(...DOC.events);
+window.info={cuts:DOC.cuts(shots.map(s=>s.a)),end:END,events:E};
 function draw(t,sh){const {id,k,a,b,m}=sh,q=clamp((t-a)/(b-a)),su=t-m.a;let after=()=>{};
  dust.position.y=(t*.06)%.6;tvDraw(t,id==='end'||id==='usb'?'drama':'state');lampL.intensity=13+Math.sin(t*11)+Math.sin(t*23)*.5;
  const inRoom=()=>{pass.scene=room;bloom.strength=.5;you.visible=true;insp.visible=false;torch.intensity=0;torchS.material.opacity=0;lampL.visible=true;phone.visible=true;
@@ -225,6 +228,6 @@ function frame(t){if(t>=COVER){cover();return}let i=0;for(let j=0;j<shots.length
  g.globalAlpha=.04;g.globalCompositeOperation='overlay';g.drawImage(grain,-Math.floor(hash(Math.floor(t*30))*40),-Math.floor(hash(Math.floor(t*30)+1)*40),1120,1990);g.globalCompositeOperation='source-over';
  /* transitions: short flash on new chapters, punch-in on every cut */
  if(since<.14&&i>0){g.globalAlpha=(1-since/.14)*(sh.k===0?.85:.3);g.fillStyle=sh.k===0?'#000':'#fff';g.fillRect(0,0,W,H)}
- g.globalAlpha=1;captions(t)}
+ g.globalAlpha=1;DOC.draw(t);captions(t)}
 window.render=t=>{frame(t);return out.toDataURL('image/jpeg',.93)};
 window.ready=true;
