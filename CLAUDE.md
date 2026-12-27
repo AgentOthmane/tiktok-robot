@@ -5,7 +5,10 @@ vérifier chaque fait avec des sources, réécrire script.json et scene.js, cont
 Règles validées par le propriétaire :
 - 1 min 30 à 2 min ; accroche très choquante ; ne jamais dire « reste jusqu'à la fin ».
 - Voix Piper « Tom A » (réglages dans voice.py), pauses aux virgules et aux points.
-- Musique de fond différente à chaque vidéo, à peine audible (24 dB sous la voix).
+- Musique de fond différente à chaque vidéo, stylée et assortie au sujet et à son ambiance (demandé le 28/12), discrète :
+  on ne doit pas trop l'entendre (24 dB sous la voix).
+- Animations 3D poussées, rendu le plus professionnel possible (demandé le 28/12) : lumières, halos, particules,
+  mouvements de caméra cinéma, décors détaillés.
 - Montage rapide, cartes 2D/3D, scènes 3D remplies, bruitages calés sur les mots.
 - Aucun texte à l'écran hors du contenu de la vidéo. Pas d'images choquantes.
 - TikTok via Buffer, étiquette IA activée, créneaux 12h30 / 19h00 (Paris).
