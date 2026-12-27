@@ -27,3 +27,4 @@ Pour chacun des 3 créneaux du lendemain (07:00, 12:30, 19:00 Paris), l'une apr�
 - Ligne 2 : une ou deux phrases de description qui donnent envie de commenter.
 - Puis 3 à 5 hashtags liés au sujet, jamais plus.
 - Dernière ligne : la mention de la voix.
+- Le message du commit de chaque vidéo est son nom dans l'onglet Actions : « JJ/MM HHhMM - Titre de la vidéo » (date et heure de publication, Paris).
