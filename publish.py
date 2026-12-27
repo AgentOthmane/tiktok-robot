@@ -10,6 +10,11 @@ def next_slot(now, margin=20):
             t = (paris + dt.timedelta(days=day)).replace(hour=h, minute=m, second=0, microsecond=0)
             if t > paris + dt.timedelta(minutes=margin):
                 return t.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+def cover_ms(script):
+    """The cover is the last 0.2 s; take its time from the voice made in this build (durations vary)."""
+    if os.path.exists('meta.json'):
+        return int((json.load(open('meta.json'))[-1]['b'] - .1) * 1000)
+    return script.get('cover_ms', 500)
 def due_at(script):
     """script['publish_at'] = 'YYYY-MM-DD HH:MM' (Paris); next free slot if absent or already past."""
     now = dt.datetime.now(dt.timezone.utc)
@@ -42,7 +47,7 @@ def main(path='out/video.mp4', now_mode=False):
         'Tus-Resumable': '1.0.0', 'Content-Type': 'application/offset+octet-stream', 'Upload-Length': str(len(body)),
         'Upload-Metadata': f"filename {b64(script['slug'] + '.mp4')},organizationId {b64(org)}"})
     post = {'channelId': tiktok['id'], 'text': script['caption'], 'schedulingType': 'automatic',
-            'assets': [{'video': {'id': up['id'], 'metadata': {'thumbnailOffset': script.get('cover_ms', 500)}}}], 'metadata': {'tiktok': {'isAiGenerated': True}}}
+            'assets': [{'video': {'id': up['id'], 'metadata': {'thumbnailOffset': cover_ms(script)}}}], 'metadata': {'tiktok': {'isAiGenerated': True}}}
     if now_mode:
         post['mode'] = 'shareNow'
     else:

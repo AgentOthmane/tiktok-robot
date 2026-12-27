@@ -34,3 +34,4 @@ Pour chacun des 2 créneaux du lendemain (12:30, 19:00 Paris), l'une après l'au
 - Buffer n'accepte pas d'image séparée : ajouter l'image de couverture tout à la FIN de la vidéo, pendant 0,2 s, après la dernière phrase.
 - Contenu : le visuel le plus fort du sujet et le sujet résumé clairement, sans accroche ni jeu de mots (ex. « Guerre du Vietnam », « Et si la Terre s'arrêtait de tourner ? »), très gros, centré (lisible dans la grille du profil, qui rogne le haut et le bas), même style d'une vidéo à l'autre.
 - La dessiner dans scene.js. script.json contient obligatoirement "cover_ms" : l'instant de cette image en millisecondes, envoyé à Buffer par publish.py. Vérifier cette image avant de pousser.
+- Dans scene.js la miniature occupe les 0,2 dernières secondes (t >= fin - 0,2) ; publish.py calcule son instant à partir de meta.json de la fabrication (la durée de la voix varie un peu d'une fabrication à l'autre).
