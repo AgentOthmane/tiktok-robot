@@ -21,3 +21,9 @@ Pour chacun des 3 créneaux du lendemain (07:00, 12:30, 19:00 Paris), l'une apr�
 4. Installer les dépendances (voir setup.sh), lancer voice.py puis cues.py et regarder les images ; corriger.
 5. Ajouter le sujet à sujets.md, un commit par vidéo, pousser sur main (un push = une fabrication + une publication).
 6. Avant tout, vérifier les fabrications de la veille (onglet Actions) et signaler les échecs ; ne jamais publier deux fois.
+
+## Titre, description et hashtags (champ "caption" de script.json)
+- Ligne 1 : un titre court et accrocheur (60 caractères maximum), différent à chaque vidéo.
+- Ligne 2 : une ou deux phrases de description qui donnent envie de commenter.
+- Puis 3 à 5 hashtags liés au sujet, jamais plus.
+- Dernière ligne : la mention de la voix.
