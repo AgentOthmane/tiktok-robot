@@ -1,15 +1,22 @@
 # Robot vidéos TikTok (français)
-Chaque jour : choisir un sujet qui touche l'émotion (guerres, "dans la peau de…", géopolitique, science, "et si…"),
+Chaque jour : choisir des sujets de géopolitique, d'histoire ou de géographie qui font rester,
 vérifier chaque fait avec des sources, réécrire script.json et scene.js, contrôler les images (cues.py), pousser sur main.
 
 Règles validées par le propriétaire :
-- 1 min 30 à 2 min ; accroche très choquante ; ne jamais dire « reste jusqu'à la fin ».
-- Voix Piper « Tom A » (réglages dans voice.py), pauses aux virgules et aux points.
+- 1 min 30 à 2 min ; ne jamais dire « reste jusqu'à la fin ».
+- Accroche directe, pas mystérieuse (demandé le 28/12) : la première phrase dit tout de suite de quoi parle la vidéo, avec ce qui choque,
+  puis le récit commence. Exemples donnés par le propriétaire : « Quelle est la journée d'un enfant à Gaza ? »,
+  « Et si la Terre s'arrêtait d'un coup ? ».
+- Thèmes : géopolitique, histoire, géographie, c'est tout (28/12).
+- Fin sans proposition ni question aux spectateurs (pas de « tu choisirais quoi ? », « dis-moi en commentaire ») : on raconte et on conclut.
+- Voix Piper « Tom A » (réglages dans voice.py), assez sombre et un peu plus posée (28/12), pauses aux virgules et aux points.
 - Musique de fond différente à chaque vidéo, stylée et assortie au sujet et à son ambiance (demandé le 28/12), discrète :
-  on ne doit pas trop l'entendre (24 dB sous la voix).
+  pas forte mais on doit l'entendre (environ 16 dB sous la voix, réglage du 28/12).
 - Animations 3D poussées, rendu le plus professionnel possible (demandé le 28/12) : lumières, halos, particules,
   mouvements de caméra cinéma, décors détaillés.
-- Montage rapide, cartes 2D/3D, scènes 3D remplies, bruitages calés sur les mots.
+- Style documentaire au montage hyper dynamique : nouveau plan toutes les 2 à 3 secondes, cartes 2D et 3D, animations 2D/3D,
+  statistiques et graphiques animés (pas seulement de la 3D), effets spéciaux, bruitages variés et alternés calés sur les mots.
+- Scènes 3D avec plus de mouvement et moins de vide : premier plan, fond, objets et éléments animés dans chaque plan.
 - Aucun texte à l'écran hors du contenu de la vidéo. Pas d'images choquantes.
 - TikTok via Buffer, étiquette IA activée, 3 vidéos par jour aux créneaux 09h30 / 12h30 / 19h00 (Paris), demandé le 28/12.
 
@@ -31,7 +38,7 @@ scene.js contient les scènes, les plans (CUT) et les bruitages (ev) liés aux m
 
 ## Production quotidienne (3 vidéos par jour, sans validation)
 Pour chacun des 3 créneaux du lendemain encore vides (09:30, 12:30, 19:00 Paris), l'une après l'autre :
-1. Choisir un sujet absent de sujets.md ; les 3 sujets du jour sont de domaines différents.
+1. Choisir un sujet absent de sujets.md , parmi géopolitique, histoire et géographie ; varier les trois dans la journée.
 2. Vérifier chaque fait avec des sources web ; en cas de doute, retirer le fait. Sujets sensibles : faits établis, ton neutre.
 3. Écrire script.json avec "publish_at": "AAAA-MM-JJ HH:MM" et scene.js adapté au sujet.
 4. Installer les dépendances (voir setup.sh), lancer voice.py puis cues.py et regarder les images ; corriger.
@@ -40,7 +47,7 @@ Pour chacun des 3 créneaux du lendemain encore vides (09:30, 12:30, 19:00 Paris
 
 ## Titre, description et hashtags (champ "caption" de script.json)
 - Ligne 1 : un titre court et accrocheur (60 caractères maximum), différent à chaque vidéo.
-- Ligne 2 : une ou deux phrases de description qui donnent envie de commenter.
+- Ligne 2 : une ou deux phrases de description du sujet, sans demander de choisir.
 - Puis 3 à 5 hashtags liés au sujet, jamais plus.
 - Aucune mention de la voix ni du logiciel dans la légende (demandé par le propriétaire).
 - Le message du commit de chaque vidéo est son nom dans l'onglet Actions : « JJ/MM HHhMM - Titre de la vidéo » (date et heure de publication, Paris).

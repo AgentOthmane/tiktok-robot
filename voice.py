@@ -3,7 +3,7 @@ import os
 from piper import PiperVoice, SynthesisConfig
 S=json.load(open('script.json')); L=S['scenes']
 VOICE=PiperVoice.load(os.environ.get('VOICE','/home/claude/voice/fr_FR-tom-medium/vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx'))
-CFG=SynthesisConfig(length_scale=.72,noise_scale=.6,noise_w_scale=.8)
+CFG=SynthesisConfig(length_scale=.76,noise_scale=.6,noise_w_scale=.8)
 def parse(t):
     spoken=[];words=[]
     for m in re.finditer(r'\{([^|}]*)\|([^}]*)\}([.,?!:]*)|(\S+)',t):
@@ -30,7 +30,7 @@ x=np.concatenate(out+[np.zeros(int(1.2*sr))]); meta[-1]['b']=len(x)/sr; x*=.9/np
 def save(n,x,r=sr):
     with wave.open(n,'wb') as f: f.setnchannels(1);f.setsampwidth(2);f.setframerate(r);f.writeframes((x*32000).astype(np.int16).tobytes())
 save('vo_raw.wav',x)
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i','vo_raw.wav','-af','highpass=f=60','vo.wav'],check=True)
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i','vo_raw.wav','-af','highpass=f=50,rubberband=pitch=0.9,bass=g=4:f=130,treble=g=-1.5:f=5000,acompressor=threshold=-18dB:ratio=2.5:makeup=2,alimiter=limit=0.95','vo.wav'],check=True)
 # word timestamps
 A=os.environ.get('ASR','/home/claude/viet/asr/')+'sherpa-onnx-streaming-zipformer-fr-2023-04-14/'
 rec=sherpa_onnx.OnlineRecognizer.from_transducer(tokens=A+'tokens.txt',encoder=A+'encoder-epoch-29-avg-9-with-averaged-model.int8.onnx',

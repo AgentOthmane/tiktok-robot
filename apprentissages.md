@@ -4,7 +4,7 @@ La production quotidienne lit ce fichier avant de choisir les sujets et d'écrir
 
 ## Leçons à appliquer
 - Demande du propriétaire (28/12) : des sujets qui choquent ou surprennent et qui retiennent les gens jusqu'au bout
-  (géopolitique, géographie, science, histoire, monde…). Pas de sujets « vie quotidienne » (travail, argent, société) à l'essai.
+  — seulement géopolitique, histoire et géographie. Accroche directe qui annonce le sujet. Pas de proposition à la fin.
 
 ## Essai en cours (un ou deux changements à la fois)
 (Aucun.)
