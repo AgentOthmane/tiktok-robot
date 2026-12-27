@@ -8,7 +8,16 @@ Règles validées par le propriétaire :
 - Musique de fond différente à chaque vidéo, à peine audible (24 dB sous la voix).
 - Montage rapide, cartes 2D/3D, scènes 3D remplies, bruitages calés sur les mots.
 - Aucun texte à l'écran hors du contenu de la vidéo. Pas d'images choquantes.
-- TikTok via Buffer, étiquette IA activée, créneaux 7h30 / 13h / 19h (Paris).
+- TikTok via Buffer, étiquette IA activée, créneaux 7h00 / 12h30 / 19h00 (Paris).
 
 Fichiers : script.json {slug, caption, scenes:[[id, texte]]}, syntaxe {affiché|prononcé}.
 scene.js contient les scènes, les plans (CUT) et les bruitages (ev) liés aux mots : à adapter à chaque sujet.
+
+## Production quotidienne (3 vidéos par jour, sans validation)
+Pour chacun des 3 créneaux du lendemain (07:00, 12:30, 19:00 Paris), l'une après l'autre :
+1. Choisir un sujet absent de sujets.md ; les 3 sujets du jour sont de domaines différents.
+2. Vérifier chaque fait avec des sources web ; en cas de doute, retirer le fait. Sujets sensibles : faits établis, ton neutre.
+3. Écrire script.json avec "publish_at": "AAAA-MM-JJ HH:MM" et scene.js adapté au sujet.
+4. Installer les dépendances (voir setup.sh), lancer voice.py puis cues.py et regarder les images ; corriger.
+5. Ajouter le sujet à sujets.md, un commit par vidéo, pousser sur main (un push = une fabrication + une publication).
+6. Avant tout, vérifier les fabrications de la veille (onglet Actions) et signaler les échecs ; ne jamais publier deux fois.

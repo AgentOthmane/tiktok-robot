@@ -24,8 +24,11 @@ jobs:
       - run: sh make.sh
       - uses: actions/upload-artifact@v4
         with: { name: video, path: out/video.mp4 }
+      - name: Check for a publication date
+        id: date
+        run: python3 -c "import json;print('at=' + json.load(open('script.json')).get('publish_at',''))" >> "$GITHUB_OUTPUT"
       - name: Send to Buffer
-        if: (github.event_name == 'push' && vars.AUTOPUBLISH == 'true') || (github.event_name == 'workflow_dispatch' && inputs.publish != 'none')
+        if: (github.event_name == 'push' && steps.date.outputs.at != '') || (github.event_name == 'workflow_dispatch' && inputs.publish != 'none')
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python3 publish.py ${{ inputs.publish == 'now' && '--now' || '' }}

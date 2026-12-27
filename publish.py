@@ -2,7 +2,7 @@
 """Upload out/video.mp4 to Buffer and schedule it on TikTok. Needs BUFFER_API_KEY."""
 import os, sys, json, base64, datetime as dt, urllib.request
 from zoneinfo import ZoneInfo
-SLOTS = [(7, 30), (13, 0), (19, 0)]          # Paris time
+SLOTS = [(7, 0), (12, 30), (19, 0)]          # Paris time
 def next_slot(now, margin=20):
     paris = now.astimezone(ZoneInfo('Europe/Paris'))
     for day in (0, 1, 2):
@@ -10,6 +10,14 @@ def next_slot(now, margin=20):
             t = (paris + dt.timedelta(days=day)).replace(hour=h, minute=m, second=0, microsecond=0)
             if t > paris + dt.timedelta(minutes=margin):
                 return t.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+def due_at(script):
+    """script['publish_at'] = 'YYYY-MM-DD HH:MM' (Paris); next free slot if absent or already past."""
+    now = dt.datetime.now(dt.timezone.utc)
+    if script.get('publish_at'):
+        t = dt.datetime.strptime(script['publish_at'], '%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Paris'))
+        if t > now + dt.timedelta(minutes=5):
+            return t.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+    return next_slot(now)
 def call(url, data, headers):
     req = urllib.request.Request(url, data=data, headers={'Authorization': 'Bearer ' + os.environ['BUFFER_API_KEY'],
                                  'User-Agent': 'tiktok-robot/1.0', **headers}, method='POST')
@@ -38,7 +46,7 @@ def main(path='out/video.mp4', now_mode=False):
     if now_mode:
         post['mode'] = 'shareNow'
     else:
-        post.update(mode='customScheduled', dueAt=next_slot(dt.datetime.now(dt.timezone.utc)))
+        post.update(mode='customScheduled', dueAt=due_at(script))
     res = gql('mutation($i: CreatePostInput!) { createPost(input: $i) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }', {'i': post})['createPost']
     if 'message' in res:
         sys.exit('Buffer refused the post: ' + res['message'])
