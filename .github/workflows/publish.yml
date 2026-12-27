@@ -1,0 +1,31 @@
+name: video
+on:
+  workflow_dispatch:
+    inputs:
+      publish: { description: 'schedule | now | none', default: 'none' }
+  push:
+    branches: [main]
+    paths: ['script.json']
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      VOICE: models/vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx
+      ASR: models/sherpa-onnx-streaming-zipformer-fr-2023-04-14/
+      SFX: node_modules/@fastmotion/sfx/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: sh setup.sh
+      - run: sh make.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: out/video.mp4 }
+      - name: Send to Buffer
+        if: (github.event_name == 'push' && vars.AUTOPUBLISH == 'true') || (github.event_name == 'workflow_dispatch' && inputs.publish != 'none')
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python3 publish.py ${{ inputs.publish == 'now' && '--now' || '' }}

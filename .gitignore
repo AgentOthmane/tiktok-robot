@@ -1,0 +1,12 @@
+node_modules
+models
+dl
+out
+*.wav
+part*.mp4
+*.jpg
+*.log
+done.flag
+__pycache__
+meta.json
+info.json

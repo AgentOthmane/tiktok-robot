@@ -1,0 +1,98 @@
+{
+ "slug": "vietnam-14-septembre",
+ "caption": "Ton anniversaire vient de t'envoyer à la guerre. Toi, tu serais parti ? 🪖\n#histoire #vietnam #guerreduvietnam #apprendresurtiktok\nVoix : Piper « Tom » (AGPLv3)",
+ "scenes": [
+  [
+   "hook",
+   "Tu as {19|dix-neuf} ans. Et ton anniversaire, à lui seul, vient de t'envoyer à la guerre."
+  ],
+  [
+   "hook2",
+   "Pas d'entretien, pas de choix. Juste une petite capsule bleue, tirée au hasard."
+  ],
+  [
+   "tease",
+   "Et le pire, c'est que rien ne t'attend au retour."
+  ],
+  [
+   "date",
+   "Nous sommes le {1er|premier} décembre {1969|mille neuf cent soixante-neuf}. Tu es né le {14|quatorze} septembre {1950|mille neuf cent cinquante}."
+  ],
+  [
+   "jar",
+   "À la télévision, un homme plonge la main dans un bocal rempli de {366|trois cent soixante-six} capsules. Une pour chaque jour de l'année."
+  ],
+  [
+   "draw",
+   "Et la toute première qu'il tire, c'est ton anniversaire."
+  ],
+  [
+   "flight",
+   "Quelques mois plus tard, tu débarques au Vietnam, à plus de {13000|treize mille} kilomètres de chez toi."
+  ],
+  [
+   "split",
+   "Le pays est coupé en deux. Au nord, un régime communiste. Au sud, un allié que ton pays veut sauver à tout prix."
+  ],
+  [
+   "count",
+   "Ta mission ? Survivre {365|trois cent soixante-cinq} jours. Chaque soir, tu en barres un. Et tu écris à ta mère que tout va bien."
+  ],
+  [
+   "jungle",
+   "La chaleur t'écrase. La pluie ne s'arrête pas. Tes pieds pourrissent dans tes bottes. Et ton ennemi reste invisible."
+  ],
+  [
+   "ambush",
+   "Chaque bruit dans les feuilles peut être le dernier. Tu ne dors plus vraiment. Tu attends."
+  ],
+  [
+   "tunnels",
+   "Parce que l'ennemi est parfois sous tes pieds. Dans la région de Cu Chi, {250|deux cent cinquante} kilomètres de tunnels cachent des combattants, des hôpitaux et des cuisines."
+  ],
+  [
+   "trail",
+   "Les armes descendent du nord par la piste Ho Chi Minh, à travers le Laos et le Cambodge."
+  ],
+  [
+   "village",
+   "Puis un soir, tu entres dans un village. Et là, un enfant te regarde."
+  ],
+  [
+   "child",
+   "Pour lui, le monstre qui arrive du ciel dans un bruit assourdissant, c'est toi."
+  ],
+  [
+   "bombs",
+   "Sur le Vietnam, le Laos et le Cambodge, ton pays va larguer plus de {7|sept} millions de tonnes de bombes. Bien plus que pendant toute la Seconde Guerre mondiale."
+  ],
+  [
+   "orange",
+   "Des avions arrosent la jungle de produits chimiques, comme l'agent orange. Des décennies après, des familles en souffrent encore."
+  ],
+  [
+   "protest",
+   "Chez toi, des milliers de jeunes manifestent. En mai {1970|mille neuf cent soixante-dix}, à Kent State, la garde nationale tire sur des étudiants. Quatre morts."
+  ],
+  [
+   "home",
+   "Un an plus tard, tu rentres enfin. Pas de parade. Pas d'applaudissements. Certains détournent même le regard."
+  ],
+  [
+   "night",
+   "Et la nuit, au moindre bruit d'hélicoptère, tu es de nouveau là-bas."
+  ],
+  [
+   "saigon",
+   "En {1975|mille neuf cent soixante-quinze}, Saigon tombe. Des hélicoptères évacuent les derniers Américains depuis les toits."
+  ],
+  [
+   "toll",
+   "Le bilan ? Plus de {58000|cinquante-huit mille} Américains morts. Et côté vietnamien, entre un et trois millions de vies."
+  ],
+  [
+   "end",
+   "Alors réponds honnêtement. Si ton anniversaire était sorti ce soir-là, est-ce que tu serais parti ? Ou est-ce que tu aurais fui ?"
+  ]
+ ]
+}
