@@ -21,6 +21,12 @@ Règles validées par le propriétaire :
 - Aucun texte à l'écran hors du contenu de la vidéo. Pas d'images choquantes.
 - TikTok via Buffer, étiquette IA activée, 3 vidéos par jour aux créneaux 09h30 / 12h30 / 19h00 (Paris), demandé le 28/12.
 
+## Couche documentaire (doc.js, demandée le 28/12) : obligatoire dans chaque nouvelle vidéo
+- scene.js importe `makeDoc` de doc.js (mode d'emploi en tête du fichier) : recadrages toutes les 2,5 s, particules,
+  et 6 à 8 plans pleins par vidéo (cartes, chiffres animés, graphiques en barres, anneaux, frises, bonshommes), calés sur les mots.
+- Ajouter DOC.events aux bruitages, DOC.cuts(cuts) à info.cuts et DOC.draw(t) juste avant les sous-titres.
+- Chaque chiffre affiché doit être vérifié, comme le texte. Raconter l'histoire, sans jamais donner de choix au spectateur.
+
 ## Style 3D et musique de référence (validés par le propriétaire le 28/12/2026 : « c'est le type de 3d que je veux »)
 - Chaque nouvelle vidéo reprend ce style : lire d'abord modeles/enfant_a_gaza.js (intérieur, rue, camp, pluie, personnages,
   sous-titres, miniature) et modeles/espace_et_ville.js (Terre, atmosphère, astéroïde, ville, onde de choc ; textures
