@@ -91,7 +91,7 @@ export async function makeDoc(g, meta, cards, opt = {}) {
       wrap(c.label, 540, 1185, 50, '#d3def5');
     },
     timeline(c, u) {
-      const n = c.items.length, step = n > 1 ? Math.min(360, 720 / (n - 1)) : 0, k = out(u / 1);
+      const n = c.items.length, step = n > 1 ? Math.min(300, 600 / (n - 1)) : 0, k = out(u / 1);
       box(195, 500, 10, (step * (n - 1) + 40) * k, 5, '#35507e');
       c.items.forEach(([year, label], i) => {
         const y = 520 + i * step, q = out((u - i * .18) / .35), on = i === c.on; if (q <= 0) return;
