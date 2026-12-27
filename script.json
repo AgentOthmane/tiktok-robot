@@ -1,85 +1,81 @@
 {
- "slug": "sans-combinaison-espace",
- "publish_at": "2026-12-29 19:00",
- "caption": "Dans l'espace sans combinaison : il te reste 15 secondes\nTon corps n'explose pas, mais ce qui arrive est pire que tu crois. Tu partirais quand même ?\n#science #espace #nasa #apprendresurtiktok",
- "pulse": [
-  "hook",
-  "test",
-  "leak",
-  "dark",
-  "soyuz"
- ],
- "soft": [
-  "back",
-  "alone",
-  "thin",
-  "end"
- ],
+ "slug": "habitant-coree-du-nord",
+ "caption": "Dans la peau d'un habitant de Corée du Nord\nUne série regardée en cachette peut tout faire basculer. Tu tiendrais combien de temps là-bas ?\n#coreedunord #geopolitique #monde #histoire",
+ "publish_at": "2026-12-29 09:30",
+ "mood": "tension",
+ "cover_ms": 500,
  "scenes": [
   [
    "hook",
-   "Tu es dans l'espace, sans combinaison. Il te reste quinze secondes avant de perdre connaissance."
+   "Ici, partager une série étrangère peut te coûter la vie. Et toi, tu es né dans ce pays."
   ],
   [
-   "films",
-   "Oublie les films. Ton corps n'explose pas. Et tu ne gèles pas d'un seul coup."
+   "night",
+   "Tu vis en Corée du Nord. La nuit, vu de l'espace, ton pays est presque entièrement noir, coincé entre les lumières de la Chine et de la Corée du Sud."
   ],
   [
-   "danger",
-   "Le vrai danger, c'est que tout autour de toi, il n'y a plus de pression. Plus d'air. Plus rien."
+   "propaganda",
+   "Depuis que tu es petit, la propagande t'entoure. Les dirigeants sont célébrés partout, avec des statues géantes."
   ],
   [
-   "lungs",
-   "Ton premier réflexe serait de bloquer ta respiration. Surtout pas. L'air enfermé dans tes poumons gonflerait, et pourrait les déchirer."
+   "net",
+   "Internet, comme le reste du monde le connaît, n'existe pas pour toi."
   ],
   [
-   "boil",
-   "Ensuite, l'eau se met à bouillir à la température de ton corps. Pas à cause de la chaleur. À cause du vide."
+   "radio",
+   "Ta radio est bloquée sur les stations de l'État. Ta télé aussi. Et des contrôleurs peuvent venir vérifier chez toi."
   ],
   [
-   "swell",
-   "Et ton corps se met à gonfler. Sans rien pour le serrer, il pourrait presque doubler de volume. Mais ta peau, elle, tient le coup."
+   "phone",
+   "Appeler à l'étranger ? Un téléphone non autorisé est interdit."
   ],
   [
-   "real",
-   "Tu crois que c'est impossible ? Un homme l'a presque vécu."
+   "usb",
+   "Un jour, un ami te glisse une clé. Dedans, une série de Corée du Sud. Rien qu'en la gardant, tu risques des années de travaux forcés."
   ],
   [
-   "test",
-   "Le quatorze décembre {1966|mille neuf cent soixante-six}, à Houston, {Jim|Djim} LeBlanc teste une combinaison de la {NASA|naza} dans une chambre à vide."
+   "share",
+   "Et si tu la partages, l'ONU l'affirme : des personnes ont été exécutées pour ça."
   ],
   [
-   "leak",
-   "Soudain, le tuyau qui la maintient sous pression se détache. En quelques secondes, il se retrouve presque dans le vide."
+   "meeting",
+   "Chaque semaine, tu dois assister à une séance d'autocritique. Tu avoues tes fautes. Et tu dénonces celles des autres."
   ],
   [
-   "dark",
-   "La dernière chose dont il se souvient ? Sa salive qui se met à bouillonner sur sa langue. Puis, le noir."
+   "songbun",
+   "Ta vie est classée avant même ta naissance. Loyal, hésitant, ou hostile. Selon le passé de ta famille, certaines études, certains métiers et certaines villes te sont fermés."
   ],
   [
-   "back",
-   "Autour de lui, on fait revenir l'air en urgence. En moins d'une minute et demie, la pression est assez remontée. Il reprend connaissance. Et le plus fou, c'est qu'il n'a gardé aucune séquelle."
+   "capital",
+   "Vivre dans la capitale, Pyongyang, est un privilège réservé aux familles les mieux vues."
   ],
   [
-   "glove",
-   "En {1960|mille neuf cent soixante}, pendant une montée à plus de {30|trente} kilomètres d'altitude, le gant droit de {Joe|Djo} {Kittinger|Kitinnegueur} perd sa pression. Sa main gonfle au double de sa taille. Il saute quand même. Quelques heures plus tard, sa main est redevenue normale."
+   "three",
+   "Pire : la faute d'une seule personne peut retomber sur trois générations."
   ],
   [
-   "soyuz",
-   "D'autres n'ont pas eu cette chance. En {1971|mille neuf cent soixante et onze}, au retour sur Terre, une valve s'ouvre dans la capsule Soyouz {11|onze}. L'air s'échappe. À l'atterrissage, les trois cosmonautes sont retrouvés sans vie. Ce sont les seuls humains morts dans l'espace."
+   "famine",
+   "Dans les années {1990|mille neuf cent quatre-vingt-dix}, une famine a tué des centaines de milliers d'habitants."
   ],
   [
-   "alone",
-   "Dans le vrai espace, personne ne serait là pour rouvrir la porte. Sans oxygène, ton cerveau s'éteint. Et au bout de quelques minutes, c'est fini."
+   "border",
+   "Alors, partir ? C'est interdit sans autorisation. Au sud, la frontière est l'une des plus militarisées du monde."
   ],
   [
-   "thin",
-   "Ta vie tient à une fine couche d'air, autour d'une seule planète."
+   "families",
+   "La guerre de Corée s'est arrêtée en {1953|mille neuf cent cinquante-trois}, sans traité de paix. Des familles coupées en deux ne se sont jamais revues."
+  ],
+  [
+   "river",
+   "Beaucoup tentent leur chance par le nord, à travers un fleuve, vers la Chine. S'ils sont repris, c'est la prison, et parfois pire."
+  ],
+  [
+   "un",
+   "En {2025|deux mille vingt-cinq}, l'ONU a conclu qu'aucune autre population au monde ne subit de telles restrictions."
   ],
   [
    "end",
-   "Alors, tu partirais quand même dans l'espace ?"
+   "Et pourtant, certains continuent de regarder ces séries, lumière éteinte. Toi, tu prendrais le risque ?"
   ]
- ],
- "cover_ms": 97311
+ ]
 }
