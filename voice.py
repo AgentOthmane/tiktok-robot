@@ -3,7 +3,7 @@ import os
 from piper import PiperVoice, SynthesisConfig
 S=json.load(open('script.json')); L=S['scenes']
 VOICE=PiperVoice.load(os.environ.get('VOICE','/home/claude/voice/fr_FR-tom-medium/vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx'))
-CFG=SynthesisConfig(length_scale=.76,noise_scale=.6,noise_w_scale=.8)
+CFG=SynthesisConfig(length_scale=.79,noise_scale=.6,noise_w_scale=.8)
 def parse(t):
     spoken=[];words=[]
     for m in re.finditer(r'\{([^|}]*)\|([^}]*)\}([.,?!:]*)|(\S+)',t):

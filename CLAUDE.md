@@ -10,7 +10,7 @@ Règles validées par le propriétaire :
 - Thèmes : géopolitique, histoire, géographie, science (dont espace et « et si ») et monde (précisé le 28/12) ;
   des sujets qui choquent ou surprennent.
 - Fin sans proposition ni question aux spectateurs (pas de « tu choisirais quoi ? », « dis-moi en commentaire ») : on raconte et on conclut.
-- Voix Piper « Tom A » (réglages dans voice.py), assez sombre et un peu plus posée (28/12), pauses aux virgules et aux points.
+- Voix Piper « Tom A » (réglages dans voice.py), assez sombre, posée mais dynamique, qui donne envie d’écouter (28/12), pauses aux virgules et aux points.
 - Musique de fond différente à chaque vidéo, stylée et assortie au sujet et à son ambiance (demandé le 28/12), discrète :
   pas forte mais on doit l'entendre (environ 16 dB sous la voix, réglage du 28/12).
 - Animations 3D poussées, rendu le plus professionnel possible (demandé le 28/12) : lumières, halos, particules,
