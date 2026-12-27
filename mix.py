@@ -78,12 +78,15 @@ def E(t,k,v):
         for d in (0,.13,.31): add(fx,t+d,shot(),.42*v)
     elif k=='door': h('Latch, heavy',.45)
     elif k=='fan': a(fanw(1.9),.35)
+    elif k=='wind': a(fade(nz(3.6,120,1400)*(.6+.4*np.sin(2*np.pi*.8*tt(3.6))),.4,1),.34)
+    elif k=='wave': a(fade(nz(3.4,60,2600)*np.sin(np.pi*tt(3.4)/3.4)**3,.1,.2),.45)
+    elif k=='rumble': a(fade(nz(3.5,18,110),.3,1.2),.55)
 for t,k,v in I['events']: E(t,k,v)
 # transition whooshes on the picture cuts (soft, under the voice)
 W=['Whoosh, fast and medium','Swish, medium','Whoosh, fast and hard','Zip in, medium','Whoosh, medium and medium']
 for i,t in enumerate(I['cuts'][1:]): hit(fx,t+.02,S(W[i%len(W)]),.17 if i%6 in(1,4) else .11)
-# score: slow minor pads + piano-like motif, war section adds a pulse
-start={m['id']:m['a'] for m in meta}; mu=np.zeros(N); beat=60/(68+H%24)
+# score: slow minor pads + piano-like motif; scenes listed in script.json 'pulse' add a beat, 'soft' ones stay gentle
+SC=json.load(open('script.json')); mu=np.zeros(N); beat=60/(68+H%24)
 def note(f,d,dec):
     t=tt(d); return (np.sin(2*np.pi*f*t)+.4*np.sin(4*np.pi*f*t)*np.exp(-t*3)+.15*np.sin(6*np.pi*f*t)*np.exp(-t*5))*np.exp(-t*dec)*np.minimum(1,t*120)
 def pad(fs,d):
@@ -92,8 +95,8 @@ PROG=[[[110,130.81,164.81],[87.31,110,130.81],[130.81,164.81,196],[98,123.47,146
 CH=[[f*KEY for f in c] for c in PROG[(H>>16)%4]]
 T=0;b=0
 while T<dur:
-    c=CH[(b//4)%4]; war=start['jungle']<T<start['protest'] or start['saigon']<T<start['toll']
-    soft=start['village']<T<start['bombs'] or T>start['home']
+    c=CH[(b//4)%4]; cur=next((m['id'] for m in meta if m['a']<=T<m['b']),meta[-1]['id'])
+    war=cur in SC.get('pulse',[]); soft=cur in SC.get('soft',[])
     if b%4==0: add(mu,T,pad(c,min(beat*4+.6,dur-T)),.2)
     add(mu,T,note(c[[0,2,1,2][b%4]]*4,1.4,3),.11 if soft else .07)
     if b%8 in(3,6): add(mu,T+beat/2,note(c[2]*4,1.2,3.5),.07)

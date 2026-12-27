@@ -1,98 +1,95 @@
 {
- "slug": "vietnam-14-septembre",
- "caption": "Ton anniversaire vient de t'envoyer à la guerre. Toi, tu serais parti ? 🪖\n#histoire #vietnam #guerreduvietnam #apprendresurtiktok\nVoix : Piper « Tom » (AGPLv3)",
+ "slug": "et-si-la-terre-arretait-de-tourner",
+ "publish_at": "2026-12-28 12:30",
+ "caption": "Et si la Terre s'arrêtait d'un coup ? 🌍\nTu préfères être au pôle Nord ou dans la station spatiale ce jour-là ? Dis-moi en commentaire.\n#science #espace #etsi #apprendresurtiktok\nVoix : Piper « Tom » (AGPLv3)",
+ "pulse": [
+  "fly",
+  "city",
+  "wind",
+  "sea"
+ ],
+ "soft": [
+  "pole",
+  "space",
+  "relief",
+  "moon"
+ ],
  "scenes": [
   [
    "hook",
-   "Tu as {19|dix-neuf} ans. Et ton anniversaire, à lui seul, vient de t'envoyer à la guerre."
+   "En ce moment, tu fonces à près de {1100|mille cent} kilomètres heure. Si la Terre s'arrête d'un coup, toi, tu continues."
   ],
   [
-   "hook2",
-   "Pas d'entretien, pas de choix. Juste une petite capsule bleue, tirée au hasard."
+   "spin",
+   "Tu ne sens rien, parce que tout avance avec toi. Ta maison, la mer, l'air que tu respires. À l'équateur, on file même à {1670|mille six cent soixante-dix} kilomètres heure."
   ],
   [
-   "tease",
-   "Et le pire, c'est que rien ne t'attend au retour."
+   "stop",
+   "Maintenant, imagine. Il est midi. Et la planète se bloque. Net."
   ],
   [
-   "date",
-   "Nous sommes le {1er|premier} décembre {1969|mille neuf cent soixante-neuf}. Tu es né le {14|quatorze} septembre {1950|mille neuf cent cinquante}."
+   "fly",
+   "Le sol s'arrête. Mais pas ce qu'il y a dessus. Comme dans une voiture qui percute un mur, tout continue vers l'est."
   ],
   [
-   "jar",
-   "À la télévision, un homme plonge la main dans un bocal rempli de {366|trois cent soixante-six} capsules. Une pour chaque jour de l'année."
+   "city",
+   "Les voitures, les arbres, les maisons : tout ce qui n'est pas solidement ancré est arraché."
   ],
   [
-   "draw",
-   "Et la toute première qu'il tire, c'est ton anniversaire."
+   "wind",
+   "Et l'air non plus ne s'arrête pas. Un vent plus rapide qu'un avion de ligne balaie la surface. Aucune tornade jamais mesurée n'approche ça."
   ],
   [
-   "flight",
-   "Quelques mois plus tard, tu débarques au Vietnam, à plus de {13000|treize mille} kilomètres de chez toi."
+   "sea",
+   "Les océans continuent eux aussi sur leur lancée. Des tsunamis gigantesques déferlent sur les continents."
   ],
   [
-   "split",
-   "Le pays est coupé en deux. Au nord, un régime communiste. Au sud, un allié que ton pays veut sauver à tout prix."
+   "pole",
+   "Près des pôles, le sol bouge à peine. C'est là que tu aurais le plus de chances. Pour l'instant."
   ],
   [
-   "count",
-   "Ta mission ? Survivre {365|trois cent soixante-cinq} jours. Chaque soir, tu en barres un. Et tu écris à ta mère que tout va bien."
+   "space",
+   "Là-haut, les astronautes de la station spatiale regardent. La gravité n'a pas changé, alors ils restent en orbite."
   ],
   [
-   "jungle",
-   "La chaleur t'écrase. La pluie ne s'arrête pas. Tes pieds pourrissent dans tes bottes. Et ton ennemi reste invisible."
+   "day",
+   "Et pour les survivants, le cauchemar commence. Un seul jour dure désormais une année entière."
   ],
   [
-   "ambush",
-   "Chaque bruit dans les feuilles peut être le dernier. Tu ne dors plus vraiment. Tu attends."
+   "sun",
+   "Six mois de soleil sans coucher, qui grille tout. Puis six mois de nuit glaciale."
   ],
   [
-   "tunnels",
-   "Parce que l'ennemi est parfois sous tes pieds. Dans la région de Cu Chi, {250|deux cent cinquante} kilomètres de tunnels cachent des combattants, des hôpitaux et des cuisines."
+   "bulge",
+   "Ensuite, la mer déménage. Aujourd'hui, la rotation gonfle la Terre à l'équateur : environ {21|vingt et un} kilomètres de plus qu'aux pôles."
   ],
   [
-   "trail",
-   "Les armes descendent du nord par la piste Ho Chi Minh, à travers le Laos et le Cambodge."
+   "slide",
+   "Sans rotation, plus rien ne retient l'eau autour de ce renflement. Les océans glissent vers le nord et vers le sud."
   ],
   [
-   "village",
-   "Puis un soir, tu entres dans un village. Et là, un enfant te regarde."
+   "map",
+   "Résultat : deux océans immenses autour des pôles, et un continent géant autour de l'équateur."
   ],
   [
-   "child",
-   "Pour lui, le monstre qui arrive du ciel dans un bruit assourdissant, c'est toi."
+   "france",
+   "La France ? Sous l'eau. Comme presque toute l'Europe."
   ],
   [
-   "bombs",
-   "Sur le Vietnam, le Laos et le Cambodge, ton pays va larguer plus de {7|sept} millions de tonnes de bombes. Bien plus que pendant toute la Seconde Guerre mondiale."
+   "shield",
+   "Et le champ magnétique qui nous protège des particules du Soleil pourrait s'affaiblir."
   ],
   [
-   "orange",
-   "Des avions arrosent la jungle de produits chimiques, comme l'agent orange. Des décennies après, des familles en souffrent encore."
+   "relief",
+   "Respire. Aucune force connue ne peut stopper la Terre d'un coup."
   ],
   [
-   "protest",
-   "Chez toi, des milliers de jeunes manifestent. En mai {1970|mille neuf cent soixante-dix}, à Kent State, la garde nationale tire sur des étudiants. Quatre morts."
-  ],
-  [
-   "home",
-   "Un an plus tard, tu rentres enfin. Pas de parade. Pas d'applaudissements. Certains détournent même le regard."
-  ],
-  [
-   "night",
-   "Et la nuit, au moindre bruit d'hélicoptère, tu es de nouveau là-bas."
-  ],
-  [
-   "saigon",
-   "En {1975|mille neuf cent soixante-quinze}, Saigon tombe. Des hélicoptères évacuent les derniers Américains depuis les toits."
-  ],
-  [
-   "toll",
-   "Le bilan ? Plus de {58000|cinquante-huit mille} Américains morts. Et côté vietnamien, entre un et trois millions de vies."
+   "moon",
+   "Mais elle ralentit vraiment. À cause de la Lune, la journée s'allonge d'environ {1,7|un virgule sept} milliseconde par siècle."
   ],
   [
    "end",
-   "Alors réponds honnêtement. Si ton anniversaire était sorti ce soir-là, est-ce que tu serais parti ? Ou est-ce que tu aurais fui ?"
+   "Alors dis-moi. Si ça arrivait dans dix secondes, où voudrais-tu être ? Près d'un pôle, ou dans l'espace ?"
   ]
  ]
 }
