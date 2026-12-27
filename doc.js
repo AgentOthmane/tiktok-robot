@@ -1,5 +1,5 @@
 /* Couche documentaire commune, dessinée par-dessus la scène et sous les sous-titres :
-   recadrages toutes les 2,5 s, particules, et plans pleins (chiffres, graphiques, frises, cartes).
+   recadrages toutes les 3,5 s, particules, et plans pleins (chiffres, graphiques, frises, cartes).
    Usage dans scene.js :
      import {makeDoc} from './doc.js';
      const DOC=await makeDoc(g,meta,CARDS,{particles:'dust'});
@@ -155,8 +155,8 @@ export async function makeDoc(g, meta, cards, opt = {}) {
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.shadowBlur = 0; g.setLineDash([]);
     const c = list.find(c => t >= c.a && t < c.b);
     if (!c) {
-      /* nouveau cadrage toutes les 2,5 s, avec une lente avancée */
-      const step = Math.floor(t / 2.5), q = t / 2.5 - step, v = step % 4;
+      /* nouveau cadrage toutes les 3,5 s, avec une lente avancée */
+      const step = Math.floor(t / 3.5), q = t / 3.5 - step, v = step % 4;
       const z = [1.0, 1.13, 1.05, 1.17][v] + q * .035;
       if (step > 0 && z > 1.001) reframe(z, [.5, .3, .7, .5][v], .42);
       particles(t);

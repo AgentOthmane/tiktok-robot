@@ -15,14 +15,15 @@ Règles validées par le propriétaire :
   pas forte mais on doit l'entendre (environ 16 dB sous la voix, réglage du 28/12).
 - Animations 3D poussées, rendu le plus professionnel possible (demandé le 28/12) : lumières, halos, particules,
   mouvements de caméra cinéma, décors détaillés.
-- Style documentaire au montage hyper dynamique : nouveau plan toutes les 2 à 3 secondes, cartes 2D et 3D, animations 2D/3D,
+- Style documentaire au montage dynamique, sans être épuisant (précisé le 28/12) : un plan toutes les 2 s dans les 5 premières
+  secondes, puis toutes les 3 à 4 s avec la caméra toujours en mouvement, plus long sur les moments forts ; cartes 2D et 3D, animations 2D/3D,
   statistiques et graphiques animés (pas seulement de la 3D), effets spéciaux, bruitages variés et alternés calés sur les mots.
 - Scènes 3D avec plus de mouvement et moins de vide : premier plan, fond, objets et éléments animés dans chaque plan.
 - Aucun texte à l'écran hors du contenu de la vidéo. Pas d'images choquantes.
 - TikTok via Buffer, étiquette IA activée, 3 vidéos par jour aux créneaux 09h30 / 12h30 / 19h00 (Paris), demandé le 28/12.
 
 ## Couche documentaire (doc.js, demandée le 28/12) : obligatoire dans chaque nouvelle vidéo
-- scene.js importe `makeDoc` de doc.js (mode d'emploi en tête du fichier) : recadrages toutes les 2,5 s, particules,
+- scene.js importe `makeDoc` de doc.js (mode d'emploi en tête du fichier) : recadrages toutes les 3,5 s, particules,
   et 6 à 8 plans pleins par vidéo (cartes, chiffres animés, graphiques en barres, anneaux, frises, bonshommes), calés sur les mots.
 - Ajouter DOC.events aux bruitages, DOC.cuts(cuts) à info.cuts et DOC.draw(t) juste avant les sous-titres.
 - Chaque chiffre affiché doit être vérifié, comme le texte. Raconter l'histoire, sans jamais donner de choix au spectateur.
