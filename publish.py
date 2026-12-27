@@ -2,7 +2,7 @@
 """Upload out/video.mp4 to Buffer and schedule it on TikTok. Needs BUFFER_API_KEY."""
 import os, sys, json, base64, datetime as dt, urllib.request
 from zoneinfo import ZoneInfo
-SLOTS = [(7, 0), (12, 30), (19, 0)]          # Paris time
+SLOTS = [(12, 30), (19, 0)]          # Paris time
 def next_slot(now, margin=20):
     paris = now.astimezone(ZoneInfo('Europe/Paris'))
     for day in (0, 1, 2):
