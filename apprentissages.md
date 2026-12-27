@@ -3,13 +3,14 @@ Mis à jour chaque dimanche à partir de stats.json (et des captures TikTok Stud
 La production quotidienne lit ce fichier avant de choisir les sujets et d'écrire.
 
 ## Leçons à appliquer
-(Aucune pour l'instant : pas assez de vidéos pour conclure.)
+- Demande du propriétaire (28/12) : des sujets qui choquent ou surprennent et qui retiennent les gens jusqu'au bout
+  (géopolitique, géographie, science, histoire, monde…). Pas de sujets « vie quotidienne » (travail, argent, société) à l'essai.
 
 ## Essai en cours (un ou deux changements à la fois)
-- Du 30/12 au 10/01 : environ un jour sur deux, un des deux sujets touche la vie quotidienne (travail, diplômes, argent, société),
-  avec des faits vérifiés et un ton neutre. À comparer aux autres sujets.
+(Aucun.)
 
 ## Journal
+### 28/12/2026 — essai « vie quotidienne » annulé par le propriétaire avant tout début.
 ### 28/12/2026 — premier relevé (18 anciennes vidéos du propriétaire, style différent du robot)
 - Vues : de 6 000 à 347 000, médiane autour de 23 000.
 - La plus vue (347 000) parle des diplômes et du travail ; les quatre autres au-dessus de 100 000 parlent de crise, d'isolement,
