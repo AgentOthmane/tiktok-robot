@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 90
     env:
       VOICE: models/vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx
-      ASR: models/sherpa-onnx-streaming-zipformer-fr-2023-04-14/
+      ASR: models/
       SFX: node_modules/@fastmotion/sfx/
     steps:
       - uses: actions/checkout@v4
