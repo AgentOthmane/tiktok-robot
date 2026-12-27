@@ -1,5 +1,5 @@
 # Robot vidéos TikTok (français)
-Chaque jour : choisir des sujets de géopolitique, d'histoire ou de géographie qui font rester,
+Chaque jour : choisir des sujets de géopolitique, d'histoire, de géographie, de science ou du monde qui font rester,
 vérifier chaque fait avec des sources, réécrire script.json et scene.js, contrôler les images (cues.py), pousser sur main.
 
 Règles validées par le propriétaire :
@@ -7,7 +7,8 @@ Règles validées par le propriétaire :
 - Accroche directe, pas mystérieuse (demandé le 28/12) : la première phrase dit tout de suite de quoi parle la vidéo, avec ce qui choque,
   puis le récit commence. Exemples donnés par le propriétaire : « Quelle est la journée d'un enfant à Gaza ? »,
   « Et si la Terre s'arrêtait d'un coup ? ».
-- Thèmes : géopolitique, histoire, géographie, c'est tout (28/12).
+- Thèmes : géopolitique, histoire, géographie, science (dont espace et « et si ») et monde (précisé le 28/12) ;
+  des sujets qui choquent ou surprennent.
 - Fin sans proposition ni question aux spectateurs (pas de « tu choisirais quoi ? », « dis-moi en commentaire ») : on raconte et on conclut.
 - Voix Piper « Tom A » (réglages dans voice.py), assez sombre et un peu plus posée (28/12), pauses aux virgules et aux points.
 - Musique de fond différente à chaque vidéo, stylée et assortie au sujet et à son ambiance (demandé le 28/12), discrète :
@@ -38,7 +39,7 @@ scene.js contient les scènes, les plans (CUT) et les bruitages (ev) liés aux m
 
 ## Production quotidienne (3 vidéos par jour, sans validation)
 Pour chacun des 3 créneaux du lendemain encore vides (09:30, 12:30, 19:00 Paris), l'une après l'autre :
-1. Choisir un sujet absent de sujets.md , parmi géopolitique, histoire et géographie ; varier les trois dans la journée.
+1. Choisir un sujet absent de sujets.md , parmi géopolitique, histoire, géographie, science et monde ; varier dans la journée.
 2. Vérifier chaque fait avec des sources web ; en cas de doute, retirer le fait. Sujets sensibles : faits établis, ton neutre.
 3. Écrire script.json avec "publish_at": "AAAA-MM-JJ HH:MM" et scene.js adapté au sujet.
 4. Installer les dépendances (voir setup.sh), lancer voice.py puis cues.py et regarder les images ; corriger.
