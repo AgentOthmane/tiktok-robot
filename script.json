@@ -1,81 +1,97 @@
 {
- "slug": "habitant-coree-du-nord",
- "caption": "Vivre en Corée du Nord\nPropagande, surveillance, classement des familles : le quotidien dans le pays le plus fermé.\n#coreedunord #geopolitique #monde #histoire",
- "publish_at": "2026-12-28 09:30",
- "mood": "tension",
- "cover_ms": 103185,
+ "slug": "et-si-la-terre-arretait-de-tourner",
+ "publish_at": "2026-12-28 12:30",
+ "caption": "Et si la Terre arrêtait de tourner d'un coup ?\nVents plus rapides qu'un avion, tsunamis géants, un jour d'un an : voici ce qui se passerait.\n#science #espace #etsi #geographie",
+ "pulse": [
+  "fly",
+  "city",
+  "wind",
+  "sea"
+ ],
+ "soft": [
+  "pole",
+  "space",
+  "relief",
+  "moon"
+ ],
  "scenes": [
   [
    "hook",
-   "Comment vit-on en Corée du Nord, un pays où partager une série étrangère peut te coûter la vie ? Et toi, tu es né dans ce pays."
+   "Et si la Terre s'arrêtait de tourner d'un coup ? Toi, en ce moment, tu fonces à près de {1100|mille cent} kilomètres heure. La planète s'arrête, mais toi, tu continues."
   ],
   [
-   "night",
-   "Tu vis en Corée du Nord. La nuit, vu de l'espace, ton pays est presque entièrement noir, coincé entre les lumières de la Chine et de la Corée du Sud."
+   "spin",
+   "Tu ne sens rien, parce que tout avance avec toi. Ta maison, la mer, l'air que tu respires. À l'équateur, on file même à {1670|mille six cent soixante-dix} kilomètres heure."
   ],
   [
-   "propaganda",
-   "Depuis que tu es petit, la propagande t'entoure. Les dirigeants sont célébrés partout, avec des statues géantes."
+   "stop",
+   "Maintenant, imagine. Il est midi. Et la planète se bloque. Net."
   ],
   [
-   "net",
-   "Internet, comme le reste du monde le connaît, n'existe pas pour toi."
+   "fly",
+   "Le sol s'arrête. Mais pas ce qu'il y a dessus. Comme dans une voiture qui percute un mur, tout continue vers l'est."
   ],
   [
-   "radio",
-   "Ta radio est bloquée sur les stations de l'État. Ta télé aussi. Et des contrôleurs peuvent venir vérifier chez toi."
+   "city",
+   "Les voitures, les arbres, les maisons : tout ce qui n'est pas solidement ancré est arraché."
   ],
   [
-   "phone",
-   "Appeler à l'étranger ? Un téléphone non autorisé est interdit."
+   "wind",
+   "Et l'air non plus ne s'arrête pas. Un vent plus rapide qu'un avion de ligne balaie la surface. Aucune tornade jamais mesurée n'approche ça."
   ],
   [
-   "usb",
-   "Un jour, un ami te glisse une clé. Dedans, une série de Corée du Sud. Rien qu'en la gardant, tu risques des années de travaux forcés."
+   "sea",
+   "Les océans continuent eux aussi sur leur lancée. Des tsunamis gigantesques déferlent sur les continents."
   ],
   [
-   "share",
-   "Et si tu la partages, l'ONU l'affirme : des personnes ont été exécutées pour ça."
+   "pole",
+   "Près des pôles, le sol bouge à peine. C'est là que tu aurais le plus de chances. Pour l'instant."
   ],
   [
-   "meeting",
-   "Chaque semaine, tu dois assister à une séance d'autocritique. Tu avoues tes fautes. Et tu dénonces celles des autres."
+   "space",
+   "Là-haut, les astronautes de la station spatiale regardent. La gravité n'a pas changé, alors ils restent en orbite."
   ],
   [
-   "songbun",
-   "Ta vie est classée avant même ta naissance. Loyal, hésitant, ou hostile. Selon le passé de ta famille, certaines études, certains métiers et certaines villes te sont fermés."
+   "day",
+   "Et pour les survivants, le cauchemar commence. Un seul jour dure désormais une année entière."
   ],
   [
-   "capital",
-   "Vivre dans la capitale, Pyongyang, est un privilège réservé aux familles les mieux vues."
+   "sun",
+   "Six mois de soleil sans coucher, qui grille tout. Puis six mois de nuit glaciale."
   ],
   [
-   "three",
-   "Pire : la faute d'une seule personne peut retomber sur trois générations."
+   "bulge",
+   "Ensuite, la mer déménage. Aujourd'hui, la rotation gonfle la Terre à l'équateur : environ {21|vingt et un} kilomètres de plus qu'aux pôles."
   ],
   [
-   "famine",
-   "Dans les années {1990|mille neuf cent quatre-vingt-dix}, une famine a tué des centaines de milliers d'habitants."
+   "slide",
+   "Sans rotation, plus rien ne retient l'eau autour de ce renflement. Les océans glissent vers le nord et vers le sud."
   ],
   [
-   "border",
-   "Alors, partir ? C'est interdit sans autorisation. Au sud, la frontière est l'une des plus militarisées du monde."
+   "map",
+   "Résultat : deux océans immenses autour des pôles, et un continent géant autour de l'équateur."
   ],
   [
-   "families",
-   "La guerre de Corée s'est arrêtée en {1953|mille neuf cent cinquante-trois}, sans traité de paix. Des familles coupées en deux ne se sont jamais revues."
+   "france",
+   "La France ? Sous l'eau. Comme presque toute l'Europe."
   ],
   [
-   "river",
-   "Beaucoup tentent leur chance par le nord, à travers un fleuve, vers la Chine. S'ils sont repris, c'est la prison, et parfois pire."
+   "shield",
+   "Et le champ magnétique qui nous protège des particules du Soleil pourrait s'affaiblir."
   ],
   [
-   "un",
-   "En {2025|deux mille vingt-cinq}, l'ONU a conclu qu'aucune autre population au monde ne subit de telles restrictions."
+   "relief",
+   "Respire. Aucune force connue ne peut stopper la Terre d'un coup."
+  ],
+  [
+   "moon",
+   "Mais elle ralentit vraiment. À cause de la Lune, la journée s'allonge d'environ {1,7|un virgule sept} milliseconde par siècle."
   ],
   [
    "end",
-   "Et pourtant, certains continuent de regarder ces séries, lumière éteinte, en sachant exactement ce qu'ils risquent."
+   "Et pourtant, en ce moment même, tu tournes avec elle, à toute vitesse, sans rien sentir."
   ]
- ]
+ ],
+ "mood": "epique",
+ "cover_ms": 103490
 }
