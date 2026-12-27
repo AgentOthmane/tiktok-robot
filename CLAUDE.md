@@ -26,5 +26,5 @@ Pour chacun des 2 créneaux du lendemain (12:30, 19:00 Paris), l'une après l'au
 - Ligne 1 : un titre court et accrocheur (60 caractères maximum), différent à chaque vidéo.
 - Ligne 2 : une ou deux phrases de description qui donnent envie de commenter.
 - Puis 3 à 5 hashtags liés au sujet, jamais plus.
-- Dernière ligne : la mention de la voix.
+- Aucune mention de la voix ni du logiciel dans la légende (demandé par le propriétaire).
 - Le message du commit de chaque vidéo est son nom dans l'onglet Actions : « JJ/MM HHhMM - Titre de la vidéo » (date et heure de publication, Paris).
