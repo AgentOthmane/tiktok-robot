@@ -1,97 +1,99 @@
 {
- "slug": "et-si-la-terre-arretait-de-tourner",
- "publish_at": "2026-12-28 12:30",
- "caption": "Et si la Terre arrêtait de tourner d'un coup ?\nVents plus rapides qu'un avion, tsunamis géants, un jour d'un an : voici ce qui se passerait.\n#science #espace #etsi #geographie",
+ "slug": "dans-la-peau-pompei",
+ "publish_at": "2026-12-28 19:00",
+ "caption": "Le dernier jour à Pompéi\nL'an 79 : le Vésuve explose et ensevelit une ville entière sous la cendre.\n#histoire #pompei #volcan #italie",
  "pulse": [
-  "fly",
-  "city",
-  "wind",
-  "sea"
+  "boom",
+  "cloud",
+  "dark",
+  "choice",
+  "stay",
+  "surge"
  ],
  "soft": [
-  "pole",
-  "space",
-  "relief",
-  "moon"
+  "silence",
+  "bury",
+  "cast",
+  "count"
  ],
  "scenes": [
   [
    "hook",
-   "Et si la Terre s'arrêtait de tourner d'un coup ? Toi, en ce moment, tu fonces à près de {1100|mille cent} kilomètres heure. La planète s'arrête, mais toi, tu continues."
+   "Comment s'est passé le dernier jour à Pompéi, la ville ensevelie par un volcan ? Le matin, tu achètes ton pain. Et il te reste moins de vingt-quatre heures à vivre."
   ],
   [
-   "spin",
-   "Tu ne sens rien, parce que tout avance avec toi. Ta maison, la mer, l'air que tu respires. À l'équateur, on file même à {1670|mille six cent soixante-dix} kilomètres heure."
+   "intro",
+   "Tu vis à Pompéi, en l'an {79|soixante-dix-neuf}. Une ville riche et bruyante, près de la baie de Naples."
   ],
   [
-   "stop",
-   "Maintenant, imagine. Il est midi. Et la planète se bloque. Net."
+   "life",
+   "Il y a des boutiques, des bains, un amphithéâtre, et au moins dix mille habitants."
   ],
   [
-   "fly",
-   "Le sol s'arrête. Mais pas ce qu'il y a dessus. Comme dans une voiture qui percute un mur, tout continue vers l'est."
+   "mount",
+   "Au-dessus de toi, une montagne tranquille. La plupart des gens ignorent que c'est un volcan."
   ],
   [
-   "city",
-   "Les voitures, les arbres, les maisons : tout ce qui n'est pas solidement ancré est arraché."
+   "quake",
+   "Il y a dix-sept ans, un séisme a ravagé la ville. Certains murs sont encore en réparation."
   ],
   [
-   "wind",
-   "Et l'air non plus ne s'arrête pas. Un vent plus rapide qu'un avion de ligne balaie la surface. Aucune tornade jamais mesurée n'approche ça."
+   "boom",
+   "Et soudain, la montagne explose."
   ],
   [
-   "sea",
-   "Les océans continuent eux aussi sur leur lancée. Des tsunamis gigantesques déferlent sur les continents."
+   "cloud",
+   "Une colonne de cendres monte à des kilomètres dans le ciel. De l'autre côté de la baie, un garçon de dix-sept ans, Pline le Jeune, la regarde. Il la comparera à un pin parasol."
   ],
   [
-   "pole",
-   "Près des pôles, le sol bouge à peine. C'est là que tu aurais le plus de chances. Pour l'instant."
+   "dark",
+   "Puis le jour devient nuit. Des pierres ponces pleuvent sur ta tête."
   ],
   [
-   "space",
-   "Là-haut, les astronautes de la station spatiale regardent. La gravité n'a pas changé, alors ils restent en orbite."
+   "choice",
+   "Dans les rues, certains commencent à fuir, la tête protégée. D'autres s'enferment chez eux pour attendre."
   ],
   [
-   "day",
-   "Et pour les survivants, le cauchemar commence. Un seul jour dure désormais une année entière."
+   "stay",
+   "Certains choisissent d'attendre. Mais les pierres s'entassent. Des mètres. Sous le poids, des toits s'effondrent."
   ],
   [
-   "sun",
-   "Six mois de soleil sans coucher, qui grille tout. Puis six mois de nuit glaciale."
+   "night",
+   "La nuit passe. On n'y voit plus rien. Tu te dis que le pire est peut-être fini."
   ],
   [
-   "bulge",
-   "Ensuite, la mer déménage. Aujourd'hui, la rotation gonfle la Terre à l'équateur : environ {21|vingt et un} kilomètres de plus qu'aux pôles."
+   "surge",
+   "Mais au matin, une avalanche brûlante de gaz et de cendres dévale la montagne. Personne ne peut courir assez vite."
   ],
   [
-   "slide",
-   "Sans rotation, plus rien ne retient l'eau autour de ce renflement. Les océans glissent vers le nord et vers le sud."
+   "silence",
+   "Pompéi se tait."
   ],
   [
-   "map",
-   "Résultat : deux océans immenses autour des pôles, et un continent géant autour de l'équateur."
+   "bury",
+   "La ville disparaît sous des mètres de cendres et de pierres. Et pendant des siècles, on l'oublie."
   ],
   [
-   "france",
-   "La France ? Sous l'eau. Comme presque toute l'Europe."
+   "dig",
+   "Puis en {1748|mille sept cent quarante-huit}, on commence à creuser. On retrouve des rues, des fresques, des graffitis. Comme si les habitants venaient de partir."
   ],
   [
-   "shield",
-   "Et le champ magnétique qui nous protège des particules du Soleil pourrait s'affaiblir."
+   "cast",
+   "Et dans la cendre, d'étranges vides. Au siècle suivant, on y coule du plâtre. Des silhouettes apparaissent. Des gens, figés dans leur dernier instant."
   ],
   [
-   "relief",
-   "Respire. Aucune force connue ne peut stopper la Terre d'un coup."
+   "count",
+   "Plus d'un millier de victimes ont été retrouvées. Et environ un tiers de la ville dort encore sous terre."
   ],
   [
-   "moon",
-   "Mais elle ralentit vraiment. À cause de la Lune, la journée s'allonge d'environ {1,7|un virgule sept} milliseconde par siècle."
+   "today",
+   "Le plus fou ? Le Vésuve n'est pas éteint. Sa dernière éruption date de {1944|mille neuf cent quarante-quatre}. Et des centaines de milliers de personnes vivent aujourd'hui dans sa zone rouge."
   ],
   [
    "end",
-   "Et pourtant, en ce moment même, tu tournes avec elle, à toute vitesse, sans rien sentir."
+   "En une journée, une ville entière s'est arrêtée. Et le volcan qui l'a ensevelie veille toujours sur la baie de Naples."
   ]
  ],
- "mood": "epique",
- "cover_ms": 103491
+ "mood": "tension",
+ "cover_ms": 106140
 }
