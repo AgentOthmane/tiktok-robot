@@ -1,77 +1,97 @@
 {
- "slug": "enfant-a-gaza",
- "publish_at": "2026-12-29 12:30",
- "caption": "La journée d'un enfant à Gaza\nLes frappes, la tente, le froid, l'eau et l'école : le quotidien d'un enfant de huit ans.\n#gaza #enfants #geopolitique #monde",
+ "slug": "et-si-la-terre-arretait-de-tourner",
+ "publish_at": "2026-12-28 12:30",
+ "caption": "Et si la Terre arrêtait de tourner d'un coup ?\nVents plus rapides qu'un avion, tsunamis géants, un jour d'un an : voici ce qui se passerait.\n#science #espace #etsi #geographie",
  "pulse": [
-  "war",
-  "bang",
-  "ceasefire"
+  "fly",
+  "city",
+  "wind",
+  "sea"
  ],
  "soft": [
-  "toll",
-  "orphan",
-  "school",
-  "mind",
-  "night2",
-  "end"
+  "pole",
+  "space",
+  "relief",
+  "moon"
  ],
  "scenes": [
   [
    "hook",
-   "Quelle est la journée d'un enfant à Gaza ? Elle commence la nuit. Et tu dors habillé, au cas où il faudrait courir."
+   "Et si la Terre s'arrêtait de tourner d'un coup ? Toi, en ce moment, tu fonces à près de {1100|mille cent} kilomètres heure. La planète s'arrête, mais toi, tu continues."
   ],
   [
-   "war",
-   "Tu as huit ans. Tu vis à Gaza. La guerre a commencé en octobre {2023|deux mille vingt-trois}, après l'attaque du {Hamas|amasse} contre Israël, qui a tué environ {1 200|mille deux cents} personnes. Depuis, les bombardements israéliens ont détruit des quartiers entiers."
+   "spin",
+   "Tu ne sens rien, parce que tout avance avec toi. Ta maison, la mer, l'air que tu respires. À l'équateur, on file même à {1670|mille six cent soixante-dix} kilomètres heure."
   ],
   [
-   "bang",
-   "Un bruit dans le ciel. Tes parents se taisent. Le sol tremble. Tu ne sais pas où ça va tomber. Personne ne le sait."
+   "stop",
+   "Maintenant, imagine. Il est midi. Et la planète se bloque. Net."
   ],
   [
-   "ceasefire",
-   "Un cessez-le-feu a été annoncé en octobre {2025|deux mille vingt-cinq}. Mais les frappes et les tirs n'ont pas cessé. Selon l'{UNICEF|unicéfe}, à la mi-décembre {2026|deux mille vingt-six}, plus de {380|trois cent quatre-vingts} enfants avaient été tués depuis cette annonce."
+   "fly",
+   "Le sol s'arrête. Mais pas ce qu'il y a dessus. Comme dans une voiture qui percute un mur, tout continue vers l'est."
   ],
   [
-   "toll",
-   "Et depuis le début de la guerre, plus de {20 000|vingt mille} enfants auraient été tués. Des dizaines de milliers ont été blessés."
+   "city",
+   "Les voitures, les arbres, les maisons : tout ce qui n'est pas solidement ancré est arraché."
   ],
   [
-   "tent",
-   "Ta maison, c'est peut-être une tente. Environ {1 400 000|un million quatre cent mille} personnes vivent sous des tentes ou des abris de fortune. Ta chambre, c'est quelques mètres de toile, partagés avec toute ta famille."
+   "wind",
+   "Et l'air non plus ne s'arrête pas. Un vent plus rapide qu'un avion de ligne balaie la surface. Aucune tornade jamais mesurée n'approche ça."
   ],
   [
-   "winter",
-   "Et c'est ton quatrième hiver de guerre. La pluie traverse la toile. Ton matelas est trempé. Tes vêtements aussi. Tes cahiers aussi."
+   "sea",
+   "Les océans continuent eux aussi sur leur lancée. Des tsunamis gigantesques déferlent sur les continents."
   ],
   [
-   "cold",
-   "Depuis novembre, des enfants sont morts à cause du froid, des inondations et des abris qui cèdent."
+   "pole",
+   "Près des pôles, le sol bouge à peine. C'est là que tu aurais le plus de chances. Pour l'instant."
   ],
   [
-   "water",
-   "Le matin, il faut aller chercher de l'eau. Pour beaucoup de familles, en avoir assez est un combat de chaque jour."
+   "space",
+   "Là-haut, les astronautes de la station spatiale regardent. La gravité n'a pas changé, alors ils restent en orbite."
   ],
   [
-   "orphan",
-   "Et peut-être que tu n'as plus tes deux parents. Selon l'{UNICEF|unicéfe}, {60 000|soixante mille} enfants de Gaza ont perdu leur père, leur mère, ou les deux."
+   "day",
+   "Et pour les survivants, le cauchemar commence. Un seul jour dure désormais une année entière."
   ],
   [
-   "school",
-   "Ton école ? Près de {98 %|quatre-vingt-dix-huit pour cent} des bâtiments scolaires sont abîmés ou détruits. Pourtant, certains jours, tu retrouves une classe sous une bâche. Pendant une heure, tu redeviens un enfant."
+   "sun",
+   "Six mois de soleil sans coucher, qui grille tout. Puis six mois de nuit glaciale."
   ],
   [
-   "mind",
-   "Mais à l'intérieur, tout ne va pas bien. Près de neuf enfants interrogés sur dix disent avoir besoin d'une aide psychologique."
+   "bulge",
+   "Ensuite, la mer déménage. Aujourd'hui, la rotation gonfle la Terre à l'équateur : environ {21|vingt et un} kilomètres de plus qu'aux pôles."
   ],
   [
-   "night2",
-   "Puis la nuit revient. Tu gardes tes chaussures près de toi. Et tu écoutes le ciel."
+   "slide",
+   "Sans rotation, plus rien ne retient l'eau autour de ce renflement. Les océans glissent vers le nord et vers le sud."
+  ],
+  [
+   "map",
+   "Résultat : deux océans immenses autour des pôles, et un continent géant autour de l'équateur."
+  ],
+  [
+   "france",
+   "La France ? Sous l'eau. Comme presque toute l'Europe."
+  ],
+  [
+   "shield",
+   "Et le champ magnétique qui nous protège des particules du Soleil pourrait s'affaiblir."
+  ],
+  [
+   "relief",
+   "Respire. Aucune force connue ne peut stopper la Terre d'un coup."
+  ],
+  [
+   "moon",
+   "Mais elle ralentit vraiment. À cause de la Lune, la journée s'allonge d'environ {1,7|un virgule sept} milliseconde par siècle."
   ],
   [
    "end",
-   "Voilà la journée d'un enfant à Gaza. Et demain, elle recommence."
+   "Et pourtant, en ce moment même, tu tournes avec elle, à toute vitesse, sans rien sentir."
   ]
  ],
- "cover_ms": 102501
+ "mood": "epique",
+ "cover_ms": 103492
 }

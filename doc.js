@@ -163,7 +163,7 @@ export async function makeDoc(g, meta, cards, opt = {}) {
       /* nouveau cadrage toutes les 3,5 s, avec une lente avancée */
       const step = Math.floor(t / 3.5), q = t / 3.5 - step, v = step % 4;
       const z = [1.0, 1.035, 1.01, 1.045][v] + q * .015;
-      if (step > 0 && z > 1.001) reframe(z, [.5, .46, .54, .5][v], .48);
+      if (opt.reframe !== false && step > 0 && z > 1.001) reframe(z, [.5, .46, .54, .5][v], .48);
       particles(t);
     } else {
       const u = t - c.a, d = c.b - c.a;
