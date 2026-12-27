@@ -1,75 +1,85 @@
 {
- "slug": "passager-titanic",
- "publish_at": "2026-12-27 19:30",
- "caption": "Dans la peau d'un passager du Titanic\nIl reste 2 h 40 et pas assez de canots pour tout le monde. Toi, tu aurais fait quoi ?\n#titanic #histoire #danslapeau #apprendresurtiktok",
+ "slug": "sans-combinaison-espace",
+ "publish_at": "2026-12-29 19:00",
+ "caption": "Dans l'espace sans combinaison : il te reste 15 secondes\nTon corps n'explose pas, mais ce qui arrive est pire que tu crois. Tu partirais quand même ?\n#science #espace #nasa #apprendresurtiktok",
  "pulse": [
-  "hit",
-  "sink",
-  "boats",
-  "last"
+  "hook",
+  "test",
+  "leak",
+  "dark",
+  "soyuz"
  ],
  "soft": [
-  "water",
-  "dawn",
+  "back",
+  "alone",
+  "thin",
   "end"
  ],
  "scenes": [
   [
    "hook",
-   "Il est {23 h 40|vingt-trois heures quarante}. Tu es sur le Titanic. Il te reste deux heures et quarante minutes."
+   "Tu es dans l'espace, sans combinaison. Il te reste quinze secondes avant de perdre connaissance."
   ],
   [
-   "depart",
-   "Quatre jours plus tôt, le {10|dix} avril {1912|mille neuf cent douze}, tu quittes Southampton. Direction New York. C'est le premier voyage du plus célèbre paquebot du monde. À bord, des familles entières partent commencer une nouvelle vie."
+   "films",
+   "Oublie les films. Ton corps n'explose pas. Et tu ne gèles pas d'un seul coup."
   ],
   [
-   "warn",
-   "Le {14|quatorze} avril, la mer est calme. La radio a reçu plusieurs alertes aux icebergs. Mais le navire file à près de {40|quarante} kilomètres heure, en pleine nuit."
+   "danger",
+   "Le vrai danger, c'est que tout autour de toi, il n'y a plus de pression. Plus d'air. Plus rien."
   ],
   [
-   "hit",
-   "Soudain, un guetteur voit une masse sombre droit devant. Trop tard. L'iceberg racle la coque. Toi, tu sens à peine une secousse."
+   "lungs",
+   "Ton premier réflexe serait de bloquer ta respiration. Surtout pas. L'air enfermé dans tes poumons gonflerait, et pourrait les déchirer."
   ],
   [
-   "flood",
-   "Sous tes pieds, l'eau envahit déjà les compartiments de l'avant. Trop de compartiments. Le Titanic ne peut plus flotter."
+   "boil",
+   "Ensuite, l'eau se met à bouillir à la température de ton corps. Pas à cause de la chaleur. À cause du vide."
   ],
   [
-   "boats",
-   "Tu montes sur le pont. Il y a {2 200|deux mille deux cents} personnes à bord, et seulement vingt canots. De la place pour environ {1 178|mille cent soixante-dix-huit} personnes."
+   "swell",
+   "Et ton corps se met à gonfler. Sans rien pour le serrer, il pourrait presque doubler de volume. Mais ta peau, elle, tient le coup."
   ],
   [
-   "empty",
-   "Et le pire ? Au début, des canots partent à moitié vides. Beaucoup ne veulent pas quitter un navire aussi grand pour une petite barque en pleine nuit."
+   "real",
+   "Tu crois que c'est impossible ? Un homme l'a presque vécu."
   ],
   [
-   "first",
-   "Les femmes et les enfants d'abord. Si tu es un homme, ta chance s'éloigne. Si tu dors en troisième classe, les canots sont loin."
+   "test",
+   "Le quatorze décembre {1966|mille neuf cent soixante-six}, à Houston, {Jim|Djim} LeBlanc teste une combinaison de la {NASA|naza} dans une chambre à vide."
   ],
   [
-   "sink",
-   "Le pont s'incline. Les musiciens jouent encore. L'avant disparaît sous l'eau. L'arrière se dresse vers le ciel."
+   "leak",
+   "Soudain, le tuyau qui la maintient sous pression se détache. En quelques secondes, il se retrouve presque dans le vide."
   ],
   [
-   "last",
-   "À {2 h 20|deux heures vingt}, le navire se brise et sombre. Puis les lumières ne sont plus là. Il ne reste que la nuit."
+   "dark",
+   "La dernière chose dont il se souvient ? Sa salive qui se met à bouillonner sur sa langue. Puis, le noir."
   ],
   [
-   "water",
-   "L'eau est à environ {-2 °C|moins deux degrés}. Le froid te coupe le souffle. En quelques minutes, tes mains ne répondent plus."
+   "back",
+   "Autour de lui, on fait revenir l'air en urgence. En moins d'une minute et demie, la pression est assez remontée. Il reprend connaissance. Et le plus fou, c'est qu'il n'a gardé aucune séquelle."
   ],
   [
-   "dawn",
-   "Vers {4 h|quatre heures} du matin, un navire arrive, le Carpathia. Il recueille environ {700|sept cents} survivants. Environ {1 500|mille cinq cents} personnes ne reviendront jamais."
+   "glove",
+   "En {1960|mille neuf cent soixante}, pendant une montée à plus de {30|trente} kilomètres d'altitude, le gant droit de {Joe|Djo} {Kittinger|Kitinnegueur} perd sa pression. Sa main gonfle au double de sa taille. Il saute quand même. Quelques heures plus tard, sa main est redevenue normale."
   ],
   [
-   "wreck",
-   "L'épave n'a été retrouvée qu'en {1985|mille neuf cent quatre-vingt-cinq}, à près de {3 800|trois mille huit cents} mètres de profondeur."
+   "soyuz",
+   "D'autres n'ont pas eu cette chance. En {1971|mille neuf cent soixante et onze}, au retour sur Terre, une valve s'ouvre dans la capsule Soyouz {11|onze}. L'air s'échappe. À l'atterrissage, les trois cosmonautes sont retrouvés sans vie. Ce sont les seuls humains morts dans l'espace."
+  ],
+  [
+   "alone",
+   "Dans le vrai espace, personne ne serait là pour rouvrir la porte. Sans oxygène, ton cerveau s'éteint. Et au bout de quelques minutes, c'est fini."
+  ],
+  [
+   "thin",
+   "Ta vie tient à une fine couche d'air, autour d'une seule planète."
   ],
   [
    "end",
-   "Et toi ? Tu serais monté dans le premier canot, ou tu aurais attendu ?"
+   "Alors, tu partirais quand même dans l'espace ?"
   ]
  ],
- "cover_ms": 90765
+ "cover_ms": 97311
 }
