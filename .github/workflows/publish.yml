@@ -9,7 +9,7 @@ on:
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     env:
       VOICE: models/vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx
       ASR: models/
