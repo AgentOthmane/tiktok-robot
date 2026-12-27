@@ -10,3 +10,5 @@ done.flag
 __pycache__
 meta.json
 info.json
+package.json
+package-lock.json
