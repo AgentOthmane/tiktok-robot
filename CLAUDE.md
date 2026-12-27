@@ -30,5 +30,5 @@ Pour chacun des 2 créneaux du lendemain (12:30, 19:00 Paris), l'une après l'au
 - Le message du commit de chaque vidéo est son nom dans l'onglet Actions : « JJ/MM HHhMM - Titre de la vidéo » (date et heure de publication, Paris).
 
 ## Miniature (couverture sur le profil, demandée par le propriétaire)
-- Chaque vidéo commence par une image de couverture pendant environ 0,8 s : le visuel le plus fort du sujet et un titre de 2 à 5 mots, très gros, centré (lisible dans la grille du profil, qui rogne le haut et le bas), même style d'une vidéo à l'autre.
+- Chaque vidéo commence par une image de couverture pendant environ 0,8 s : le visuel le plus fort du sujet et le sujet de la vidéo résumé clairement, sans accroche ni jeu de mots (ex. « Guerre du Vietnam », « Et si la Terre s'arrêtait de tourner ? »), très gros, centré (lisible dans la grille du profil, qui rogne le haut et le bas), même style d'une vidéo à l'autre.
 - La dessiner dans scene.js sans retarder la voix ni l'accroche. script.json contient "cover_ms" (instant de cette image, en millisecondes ; 500 par défaut), envoyé à Buffer par publish.py. Vérifier cette image avant de pousser.
