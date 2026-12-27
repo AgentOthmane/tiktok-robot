@@ -1,77 +1,86 @@
 {
- "slug": "enfant-a-gaza",
- "publish_at": "2026-12-29 12:30",
- "caption": "La journée d'un enfant à Gaza\nLes frappes, la tente, le froid, l'eau et l'école : le quotidien d'un enfant de huit ans.\n#gaza #enfants #geopolitique #monde",
+ "slug": "sans-combinaison-espace",
+ "publish_at": "2026-12-29 19:00",
+ "caption": "Sans combinaison dans l'espace : 15 secondes\nPoumons, salive, gonflement : voici ce que le vide fait vraiment à un corps humain.\n#science #espace #nasa #apprendresurtiktok",
  "pulse": [
-  "war",
-  "bang",
-  "ceasefire"
+  "hook",
+  "test",
+  "leak",
+  "dark",
+  "soyuz"
  ],
  "soft": [
-  "toll",
-  "orphan",
-  "school",
-  "mind",
-  "night2",
+  "back",
+  "alone",
+  "thin",
   "end"
  ],
  "scenes": [
   [
    "hook",
-   "Quelle est la journée d'un enfant à Gaza ? Elle commence la nuit. Et tu dors habillé, au cas où il faudrait courir."
+   "Que se passe-t-il si tu sors dans l'espace sans combinaison ? Il te reste quinze secondes avant de perdre connaissance."
   ],
   [
-   "war",
-   "Tu as huit ans. Tu vis à Gaza. La guerre a commencé en octobre {2023|deux mille vingt-trois}, après l'attaque du {Hamas|amasse} contre Israël, qui a tué environ {1 200|mille deux cents} personnes. Depuis, les bombardements israéliens ont détruit des quartiers entiers."
+   "films",
+   "Oublie les films. Ton corps n'explose pas. Et tu ne gèles pas d'un seul coup."
   ],
   [
-   "bang",
-   "Un bruit dans le ciel. Tes parents se taisent. Le sol tremble. Tu ne sais pas où ça va tomber. Personne ne le sait."
+   "danger",
+   "Le vrai danger, c'est que tout autour de toi, il n'y a plus de pression. Plus d'air. Plus rien."
   ],
   [
-   "ceasefire",
-   "Un cessez-le-feu a été annoncé en octobre {2025|deux mille vingt-cinq}. Mais les frappes et les tirs n'ont pas cessé. Selon l'{UNICEF|unicéfe}, à la mi-décembre {2026|deux mille vingt-six}, plus de {380|trois cent quatre-vingts} enfants avaient été tués depuis cette annonce."
+   "lungs",
+   "Ton premier réflexe serait de bloquer ta respiration. Surtout pas. L'air enfermé dans tes poumons gonflerait, et pourrait les déchirer."
   ],
   [
-   "toll",
-   "Et depuis le début de la guerre, plus de {20 000|vingt mille} enfants auraient été tués. Des dizaines de milliers ont été blessés."
+   "boil",
+   "Ensuite, l'eau se met à bouillir à la température de ton corps. Pas à cause de la chaleur. À cause du vide."
   ],
   [
-   "tent",
-   "Ta maison, c'est peut-être une tente. Environ {1 400 000|un million quatre cent mille} personnes vivent sous des tentes ou des abris de fortune. Ta chambre, c'est quelques mètres de toile, partagés avec toute ta famille."
+   "swell",
+   "Et ton corps se met à gonfler. Sans rien pour le serrer, il pourrait presque doubler de volume. Mais ta peau, elle, tient le coup."
   ],
   [
-   "winter",
-   "Et c'est ton quatrième hiver de guerre. La pluie traverse la toile. Ton matelas est trempé. Tes vêtements aussi. Tes cahiers aussi."
+   "real",
+   "Tu crois que c'est impossible ? Un homme l'a presque vécu."
   ],
   [
-   "cold",
-   "Depuis novembre, des enfants sont morts à cause du froid, des inondations et des abris qui cèdent."
+   "test",
+   "Le quatorze décembre {1966|mille neuf cent soixante-six}, à Houston, {Jim|Djim} LeBlanc teste une combinaison de la {NASA|naza} dans une chambre à vide."
   ],
   [
-   "water",
-   "Le matin, il faut aller chercher de l'eau. Pour beaucoup de familles, en avoir assez est un combat de chaque jour."
+   "leak",
+   "Soudain, le tuyau qui la maintient sous pression se détache. En quelques secondes, il se retrouve presque dans le vide."
   ],
   [
-   "orphan",
-   "Et peut-être que tu n'as plus tes deux parents. Selon l'{UNICEF|unicéfe}, {60 000|soixante mille} enfants de Gaza ont perdu leur père, leur mère, ou les deux."
+   "dark",
+   "La dernière chose dont il se souvient ? Sa salive qui se met à bouillonner sur sa langue. Puis, le noir."
   ],
   [
-   "school",
-   "Ton école ? Près de {98 %|quatre-vingt-dix-huit pour cent} des bâtiments scolaires sont abîmés ou détruits. Pourtant, certains jours, tu retrouves une classe sous une bâche. Pendant une heure, tu redeviens un enfant."
+   "back",
+   "Autour de lui, on fait revenir l'air en urgence. En moins d'une minute et demie, la pression est assez remontée. Il reprend connaissance. Et le plus fou, c'est qu'il n'a gardé aucune séquelle."
   ],
   [
-   "mind",
-   "Mais à l'intérieur, tout ne va pas bien. Près de neuf enfants interrogés sur dix disent avoir besoin d'une aide psychologique."
+   "glove",
+   "En {1960|mille neuf cent soixante}, pendant une montée à plus de {30|trente} kilomètres d'altitude, le gant droit de {Joe|Djo} {Kittinger|Kitinnegueur} perd sa pression. Sa main gonfle au double de sa taille. Il saute quand même. Quelques heures plus tard, sa main est redevenue normale."
   ],
   [
-   "night2",
-   "Puis la nuit revient. Tu gardes tes chaussures près de toi. Et tu écoutes le ciel."
+   "soyuz",
+   "D'autres n'ont pas eu cette chance. En {1971|mille neuf cent soixante et onze}, au retour sur Terre, une valve s'ouvre dans la capsule Soyouz {11|onze}. L'air s'échappe. À l'atterrissage, les trois cosmonautes sont retrouvés sans vie. Ce sont les seuls humains morts dans l'espace."
+  ],
+  [
+   "alone",
+   "Dans le vrai espace, personne ne serait là pour rouvrir la porte. Sans oxygène, ton cerveau s'éteint. Et au bout de quelques minutes, c'est fini."
+  ],
+  [
+   "thin",
+   "Ta vie tient à une fine couche d'air, autour d'une seule planète."
   ],
   [
    "end",
-   "Voilà la journée d'un enfant à Gaza. Et demain, elle recommence."
+   "Voilà ce que le vide fait à un corps humain. Ici, sur Terre, chaque respiration te protège sans que tu le saches."
   ]
  ],
- "cover_ms": 102503
+ "cover_ms": 107788,
+ "mood": "mystere"
 }
