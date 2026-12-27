@@ -13,6 +13,19 @@ Règles validées par le propriétaire :
 - Aucun texte à l'écran hors du contenu de la vidéo. Pas d'images choquantes.
 - TikTok via Buffer, étiquette IA activée, créneaux 12h30 / 19h00 (Paris).
 
+## Style 3D et musique de référence (validés par le propriétaire le 28/12/2026 : « c'est le type de 3d que je veux »)
+- Chaque nouvelle vidéo reprend ce style : lire d'abord modeles/enfant_a_gaza.js (intérieur, rue, camp, pluie, personnages,
+  sous-titres, miniature) et modeles/espace_et_ville.js (Terre, atmosphère, astéroïde, ville, onde de choc ; textures
+  day.jpg, lights.jpg, clouds.jpg fabriquées par tex.py ; exemple visuel seulement, sans window.info ni miniature).
+- Obligatoire : three.js avec ombres douces, halos (UnrealBloomPass), brume, ciel en shader, textures, particules,
+  caméra en mouvement continu, un décor différent et détaillé pour chaque plan. Plus de plans plats à l'ancienne,
+  sauf cartes et chiffres quand le sujet les demande.
+- Contrat de scene.js : window.info {cuts, end, events}, window.render(t), window.ready, miniature à la fin.
+- script.json contient "mood" : "triste", "tension", "epique" ou "mystere", selon le sujet (musique générée par mix.py).
+- Personnages en figurines lisses ; un enfant qui dort doit clairement dormir ; jamais d'image choquante.
+- Avant de pousser : vérifier les images (cues.py) pour la luminosité sur téléphone et les objets hors champ.
+  La fabrication est plus longue (environ 1 h) : rester sous les 180 minutes du workflow.
+
 Fichiers : script.json {slug, caption, scenes:[[id, texte]]}, syntaxe {affiché|prononcé}.
 scene.js contient les scènes, les plans (CUT) et les bruitages (ev) liés aux mots : à adapter à chaque sujet.
 

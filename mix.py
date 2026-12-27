@@ -85,6 +85,39 @@ for t,k,v in I['events']: E(t,k,v)
 # transition whooshes on the picture cuts (soft, under the voice)
 W=['Whoosh, fast and medium','Swish, medium','Whoosh, fast and hard','Zip in, medium','Whoosh, medium and medium']
 for i,t in enumerate(I['cuts'][1:]): hit(fx,t+.02,S(W[i%len(W)]),.17 if i%6 in(1,4) else .11)
+# Ambiances cinema (champ "mood" de script.json) : triste, tension, epique, mystere. Sans "mood" : ancienne musique.
+def cinema(mood):
+    mu=np.zeros(N); r_=np.random.default_rng(H%2**32)
+    def filt(x,lo,hi):
+        X=np.fft.rfft(x);f=np.fft.rfftfreq(len(x),1/SR);X*=1/(1+(f/hi)**4)/(1+(lo/(f+1e-6))**4);return np.fft.irfft(X,len(x))
+    def piano(f,d=2.6):
+        t=tt(d);x=sum(a*np.sin(2*np.pi*f*k*(1+.0004*k*k)*t)*np.exp(-t*(1.3+k*.7)) for k,a in enumerate((1,.45,.22,.12,.06),1));return x*np.minimum(1,t*180)
+    def strings(f,d,cut):
+        t=tt(d);x=sum(2*((f*(1+k)*t+r_.random())%1)-1 for k in (-.006,-.002,.002,.006))/4;return fade(filt(x,50,cut),min(.6,d/3),min(.7,d/3))
+    def drum():
+        t=tt(.7);return np.sin(2*np.pi*np.cumsum(52+90*np.exp(-t*28))/SR)*np.exp(-t*6)+filt(r_.standard_normal(len(t)),80,900)*np.exp(-t*22)*.5
+    semi=lambda n:146.8*KEY*2**(n/12)
+    bpm,cut={'triste':(72,1400),'tension':(100,1100),'epique':(112,2400),'mystere':(64,900)}[mood]
+    beat=60/(bpm+H%9); roots=[[0,-4,3,-5],[0,5,-2,3],[0,-7,-4,-5],[0,3,-4,-2]][(H>>12)%4]
+    motif=[[12,19,15,None,14,19,24,None],[24,22,19,None,15,17,19,None],[12,15,19,22,19,15,14,None],[19,None,15,12,None,14,15,None]][(H>>20)%4]
+    T_=0.;b=0
+    while T_<dur:
+        root=roots[(b//4)%4]
+        if b%4==0:
+            d=min(beat*4+.5,dur-T_)
+            if d>.3:
+                for n,g_ in ((root-12,.5),(root,.35),(root+3,.25),(root+7,.25)): add(mu,T_,strings(semi(n),d,cut),g_)
+        n=motif[b%8]
+        if mood in('triste','mystere') and n is not None: add(mu,T_,piano(semi(n+(root if mood=='mystere' else 0))),.4 if mood=='triste' else .3)
+        if mood=='tension':
+            for q in range(4): add(mu,T_+q*beat/4,strings(semi(root),.16,1800),.55 if q==0 else .3)
+            if b%2==0: add(mu,T_,drum(),.35)
+        if mood=='epique':
+            for q in range(2): add(mu,T_+q*beat/2,strings(semi((n if n is not None else 12)+0),.3,2600),.3)
+            add(mu,T_,drum(),.5 if b%2==0 else .25)
+        if mood=='mystere' and b%8==0: add(mu,T_,np.sin(2*np.pi*semi(root-24)*tt(min(beat*8,dur-T_)))*fade(np.ones(int(min(beat*8,dur-T_)*SR)),1,1),.3)
+        T_+=beat;b+=1
+    return mu
 # score: slow minor pads + piano-like motif; scenes listed in script.json 'pulse' add a beat, 'soft' ones stay gentle
 SC=json.load(open('script.json')); mu=np.zeros(N); beat=60/(68+H%24)
 def note(f,d,dec):
@@ -104,6 +137,7 @@ while T<dur:
         for q in range(4): add(mu,T+q*beat/4,note(c[0]/2,.16,22),.3 if q==0 else .14)
         t=tt(.35); add(mu,T,np.sin(2*np.pi*np.cumsum(48+80*np.exp(-t*30))/SR)*np.exp(-t*11),.4)
     b+=1;T+=beat
+if SC.get('mood') in ('triste','tension','epique','mystere'): mu=cinema(SC['mood'])
 with wave.open('vo.wav') as f: vo=np.frombuffer(f.readframes(f.getnframes()),np.int16).astype(float)/32768
 vo=np.pad(vo,(0,max(0,N-len(vo))))[:N]; vo*=.92/np.abs(vo).max()
 k=int(.25*SR); env=np.clip(np.convolve((np.abs(vo)>.02).astype(float),np.ones(k)/k,'same')*2,0,1)

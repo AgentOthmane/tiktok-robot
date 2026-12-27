@@ -3,6 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 python3 voice.py
+[ -f day.jpg ] || python3 tex.py
 python3 cues.py 1 >/dev/null
 python3 mix.py
 rm -f part*.mp4 p_*.jpg done.flag
