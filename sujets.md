@@ -6,3 +6,4 @@
 - Dans la peau d'un passager du Titanic (histoire, 27/12/2026 19h30)
 - Dans l'espace sans combinaison (science, 29/12/2026 19h00)
 - Dans la peau d'un habitant de Corée du Nord (géopolitique, 29/12/2026 09h30)
+- Tuvalu, le pays que la mer menace d'avaler (29/12/2026 09h30)

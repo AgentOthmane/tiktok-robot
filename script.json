@@ -1,86 +1,73 @@
 {
- "slug": "sans-combinaison-espace",
- "publish_at": "2026-12-29 19:00",
- "caption": "Sans combinaison dans l'espace : 15 secondes\nPoumons, salive, gonflement : voici ce que le vide fait vraiment à un corps humain.\n#science #espace #nasa #apprendresurtiktok",
- "pulse": [
-  "hook",
-  "test",
-  "leak",
-  "dark",
-  "soyuz"
- ],
- "soft": [
-  "back",
-  "alone",
-  "thin",
-  "end"
- ],
+ "slug": "tuvalu-le-pays-face-a-la-mer",
+ "publish_at": "2026-12-29 09:30",
+ "mood": "triste",
+ "cover_ms": 93789,
+ "caption": "Tuvalu, le pays que la mer menace d'avaler\nNeuf petites îles du Pacifique, à deux mètres au-dessus de l'eau, préparent l'impensable.\n#tuvalu #geographie #monde #climat",
  "scenes": [
   [
    "hook",
-   "Que se passe-t-il si tu sors dans l'espace sans combinaison ? Il te reste quinze secondes avant de perdre connaissance."
+   "Que fait un pays quand la mer menace de l'avaler ? C'est ce que vit Tuvalu, dans l'océan Pacifique."
   ],
   [
-   "films",
-   "Oublie les films. Ton corps n'explose pas. Et tu ne gèles pas d'un seul coup."
+   "where",
+   "Tuvalu, ce sont neuf petites îles de corail, entre Hawaï et l'Australie. Environ {11 000|onze mille} habitants."
   ],
   [
-   "danger",
-   "Le vrai danger, c'est que tout autour de toi, il n'y a plus de pression. Plus d'air. Plus rien."
+   "size",
+   "Toutes les terres réunies font à peine {26|vingt-six} kilomètres carrés."
   ],
   [
-   "lungs",
-   "Ton premier réflexe serait de bloquer ta respiration. Surtout pas. L'air enfermé dans tes poumons gonflerait, et pourrait les déchirer."
+   "low",
+   "En moyenne, le sol est à environ deux mètres au-dessus de la mer. Le point le plus haut ne dépasse pas cinq mètres."
   ],
   [
-   "boil",
-   "Ensuite, l'eau se met à bouillir à la température de ton corps. Pas à cause de la chaleur. À cause du vide."
+   "capital",
+   "Plus de la moitié des habitants vivent au même endroit, sur l'atoll de Funafuti, la capitale. Ici, pas de montagne où se réfugier."
   ],
   [
-   "swell",
-   "Et ton corps se met à gonfler. Sans rien pour le serrer, il pourrait presque doubler de volume. Mais ta peau, elle, tient le coup."
+   "rise",
+   "Et la mer monte. Selon la {NASA|naza}, elle a gagné environ quinze centimètres en trente ans. Une fois et demie plus vite que la moyenne mondiale."
   ],
   [
-   "real",
-   "Tu crois que c'est impossible ? Un homme l'a presque vécu."
+   "flood",
+   "Les grandes marées inondent des terres. Et l'eau salée s'infiltre dans les réserves d'eau douce."
   ],
   [
-   "test",
-   "Le quatorze décembre {1966|mille neuf cent soixante-six}, à Houston, {Jim|Djim} LeBlanc teste une combinaison de la {NASA|naza} dans une chambre à vide."
+   "future",
+   "La {NASA|naza} prévient : d'ici {2050|deux mille cinquante}, une grande partie du territoire pourrait se retrouver sous le niveau de la marée haute."
   ],
   [
-   "leak",
-   "Soudain, le tuyau qui la maintient sous pression se détache. En quelques secondes, il se retrouve presque dans le vide."
+   "century",
+   "Et à la fin du siècle, sans nouvelles protections, il pourrait y avoir plus de cent jours d'inondation par an."
   ],
   [
-   "dark",
-   "La dernière chose dont il se souvient ? Sa salive qui se met à bouillonner sur sa langue. Puis, le noir."
+   "treaty",
+   "Alors, en {2023|deux mille vingt-trois}, Tuvalu signe un accord avec l'Australie. Chaque année, {280|deux cent quatre-vingts} personnes peuvent aller s'y installer."
   ],
   [
-   "back",
-   "Autour de lui, on fait revenir l'air en urgence. En moins d'une minute et demie, la pression est assez remontée. Il reprend connaissance. Et le plus fou, c'est qu'il n'a gardé aucune séquelle."
+   "ballot",
+   "Au premier tirage au sort, en {2025|deux mille vingt-cinq}, plus de {8 000|huit mille} personnes sont inscrites. La grande majorité du pays."
   ],
   [
-   "glove",
-   "En {1960|mille neuf cent soixante}, pendant une montée à plus de {30|trente} kilomètres d'altitude, le gant droit de {Joe|Djo} {Kittinger|Kitinnegueur} perd sa pression. Sa main gonfle au double de sa taille. Il saute quand même. Quelques heures plus tard, sa main est redevenue normale."
+   "stay",
+   "Mais partir n'est pas la seule réponse. Sur place, on renforce les côtes et les bâtiments. Car pour ses habitants, cette terre, c'est leur langue, leurs ancêtres et toute leur histoire."
   ],
   [
-   "soyuz",
-   "D'autres n'ont pas eu cette chance. En {1971|mille neuf cent soixante et onze}, au retour sur Terre, une valve s'ouvre dans la capsule Soyouz {11|onze}. L'air s'échappe. À l'atterrissage, les trois cosmonautes sont retrouvés sans vie. Ce sont les seuls humains morts dans l'espace."
+   "law",
+   "Tuvalu a aussi changé sa Constitution : le pays continuera d'exister, même si ses terres disparaissent."
   ],
   [
-   "alone",
-   "Dans le vrai espace, personne ne serait là pour rouvrir la porte. Sans oxygène, ton cerveau s'éteint. Et au bout de quelques minutes, c'est fini."
+   "digital",
+   "Et il veut devenir la première nation numérique, en recréant ses îles et sa culture dans un monde virtuel."
   ],
   [
-   "thin",
-   "Ta vie tient à une fine couche d'air, autour d'une seule planète."
+   "tv",
+   "Un détail étonnant : les adresses internet en point {TV|té vé} appartiennent à Tuvalu, et elles lui rapportent de l'argent."
   ],
   [
    "end",
-   "Voilà ce que le vide fait à un corps humain. Ici, sur Terre, chaque respiration te protège sans que tu le saches."
+   "Neuf petites îles au milieu du Pacifique, qui se préparent à rester un pays, même sans terre."
   ]
- ],
- "cover_ms": 107788,
- "mood": "mystere"
+ ]
 }
