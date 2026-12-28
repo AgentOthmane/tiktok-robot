@@ -328,5 +328,20 @@
    "totalTimeWatched": 41.5,
    "averageTimeWatched": 9.69
   }
+ },
+ "6b319bd7ff2c8162da989a90": {
+  "date": "2026-12-28T18:00:00.000Z",
+  "titre": "Le dernier jour à Pompéi",
+  "maj": "2026-12-27T23:14:31.678Z",
+  "metrics": {
+   "reactions": 0,
+   "comments": 0,
+   "engagementRate": 0,
+   "views": 0,
+   "shares": 0,
+   "reach": 0,
+   "totalTimeWatched": 0,
+   "averageTimeWatched": 0
+  }
  }
 }
