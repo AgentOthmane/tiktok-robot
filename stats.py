@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Read the sent TikTok posts and their metrics from Buffer into stats.json. Needs BUFFER_API_KEY.
-The repository is public, so only figures that are visible on TikTok anyway are written."""
+The repository is public: the owner agreed (28/12/2026) that watch time and reach are written too."""
 import json, os
 from publish import gql
-PUBLIC = ('view', 'like', 'reaction', 'comment', 'share', 'save', 'engagement')
+KEEP = ('view', 'like', 'reaction', 'comment', 'share', 'save', 'engagement', 'watch', 'reach')
 def main():
     org = gql('query { account { organizations { id } } }')['account']['organizations'][0]['id']
     channels = gql('query($i: ChannelsInput!) { channels(input: $i) { id service } }', {'i': {'organizationId': org}})['channels']
@@ -19,7 +19,7 @@ def main():
             m = {x['type']: x['value'] for x in n.get('metrics') or []}
             kinds |= set(m)
             old[n['id']] = {'date': n['dueAt'], 'titre': (n['text'] or '').split('\n')[0], 'maj': n['metricsUpdatedAt'],
-                            'metrics': {k: v for k, v in m.items() if any(p in k.lower() for p in PUBLIC) and 'time' not in k.lower()}}
+                            'metrics': {k: v for k, v in m.items() if any(p in k.lower() for p in KEEP)}}
         if not r['pageInfo']['hasNextPage']:
             break
         after = r['pageInfo']['endCursor']

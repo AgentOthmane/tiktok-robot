@@ -121,4 +121,6 @@ en gardant les mots horodatés, tester sur une branche, puis passer sur main. En
 Chaque jour, écrire resumes/AAAA-MM-JJ.md (français simple, 15 lignes au plus, tutoiement) : chiffres, ce qui marche ou non,
 ce qui a été changé et pourquoi, vidéos programmées, problèmes, et ce qui demande son accord.
 
-Le dépôt est public : n'y écrire que des chiffres visibles sur TikTok.
+Le dépôt est public. Accord du propriétaire (28/12) : y écrire aussi le temps moyen regardé, le temps total et la portée
+donnés par Buffer (« tout utiliser »). Utiliser le temps moyen regardé comme premier indicateur de rétention, avec la durée
+de chaque vidéo. Rien d'autre de privé (identifiants, adresses, messages).

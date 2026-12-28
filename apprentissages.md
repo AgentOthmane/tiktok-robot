@@ -7,7 +7,8 @@ La production quotidienne lit ce fichier avant de choisir les sujets et d'écrir
   — géopolitique, histoire, géographie, science et monde. Accroche directe qui annonce le sujet. Pas de proposition à la fin.
 
 ## Essai en cours (un ou deux changements à la fois)
-(Aucun.)
+Priorité : les 5 premières secondes. Le 28/12, les vidéos du robot sont regardées en moyenne 10 à 13 s sur environ 100 s
+(Corée du Nord 378 vues, 13 s ; Vietnam 264 vues, 11 s ; Titanic 234 vues, 10 s ; chiffres à quelques heures, à revoir).
 
 ## Journal
 ### 28/12/2026 — essai « vie quotidienne » annulé par le propriétaire avant tout début.
