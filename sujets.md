@@ -7,3 +7,5 @@
 - Dans l'espace sans combinaison (science, 29/12/2026 19h00)
 - Dans la peau d'un habitant de Corée du Nord (géopolitique, 29/12/2026 09h30)
 - Tuvalu, le pays que la mer menace d'avaler (29/12/2026 09h30)
+- 29/12 11h00 (carrousel) : catastrophes qu'un pouvoir a voulu cacher (Tchernobyl, Kychtym, grande famine en Chine, Minamata)
+- 29/12 15h30 (carrousel) : expériences sur des humains sans leur dire (Tuskegee, MK-Ultra, Totsk, Guatemala)
