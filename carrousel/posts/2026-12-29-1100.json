@@ -1,0 +1,54 @@
+{
+ "publish_at": "2026-12-29 11:00",
+ "caption": "Ces catastrophes qu'un pouvoir a voulu cacher\nTchernobyl, Kychtym, la grande famine en Chine, Minamata : quand le silence a aggravé le drame.\n#histoire #geopolitique #monde #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "DES CATASTROPHES",
+  "QU’UN POUVOIR",
+  "A VOULU CACHER"
+ ],
+ "cover_prompt": "a dim Cold War archive room, stacks of sealed folders tied with string on a heavy desk, a green lamp, tall window showing factory chimneys under a grey winter sky",
+ "subjects": [
+  {
+   "label": "Tchernobyl, URSS, 1986",
+   "label_prompt": "a damaged Soviet nuclear power station at night, faint blue glow rising from a broken reactor hall, red and white chimney, dark pine forest",
+   "text_prompt": "an abandoned Soviet amusement park in spring, a rusty yellow ferris wheel, empty concrete apartment blocks behind, weeds in the cracked pavement",
+   "texts": [
+    "26 avril 1986. Un réacteur nucléaire explose. À 3 km, les habitants de Pripiat ne sont pas prévenus.",
+    "Pendant 36 heures, la ville continue de vivre sous la radiation. Personne n’est évacué.",
+    "Le monde s’inquiète quand des capteurs s’affolent… en Suède. Moscou n’avoue que le 28 avril."
+   ]
+  },
+  {
+   "label": "Kychtym, URSS, 1957",
+   "label_prompt": "a secret Soviet industrial plant hidden in a vast Ural forest, a huge grey dust cloud rising above the trees at dusk, barbed wire fence in the foreground",
+   "text_prompt": "an empty Russian wooden village in autumn, open doors, an abandoned cart on a muddy road, families walking away seen from far behind",
+   "texts": [
+    "Dans l’Oural, une cuve de déchets nucléaires explose. L’usine est secrète, elle n’est sur aucune carte.",
+    "Des villages entiers sont évacués puis rasés. Les habitants partent sans savoir pourquoi.",
+    "270 000 personnes vivaient dans la zone touchée. L’URSS ne reconnaît la catastrophe qu’en 1989."
+   ]
+  },
+  {
+   "label": "La grande famine\nChine, 1959",
+   "label_y": 0.34,
+   "label_prompt": "a lone Chinese peasant seen from behind standing in dry empty fields, distant mountains, pale sun, 1959",
+   "text_prompt": "a large state granary full of stacked grain sacks guarded behind a closed wooden gate, an empty village path outside, China 1950s, evening",
+   "texts": [
+    "Le pouvoir annonce des récoltes record. Les chiffres sont très largement gonflés.",
+    "L’État réquisitionne le grain et continue d’en exporter, pendant que les campagnes meurent de faim.",
+    "Au moins 15 millions de morts selon les estimations. La Chine n’a jamais publié de bilan précis."
+   ]
+  },
+  {
+   "label": "Minamata, Japon\nannées 1950",
+   "label_prompt": "a Japanese fishing village bay with wooden boats and drying nets, a stray cat sitting alone on the quay, misty mountains, 1950s",
+   "text_prompt": "a Japanese chemical factory with pipes pouring murky water into a dark bay, smoking chimneys, grey rainy sky, 1950s",
+   "texts": [
+    "Des chats se mettent à convulser. Puis des habitants perdent la vue, l’ouïe et le contrôle de leur corps.",
+    "Une usine rejette du mercure dans la baie. Son propre médecin la met en cause : ses essais sont étouffés.",
+    "Les rejets continuent jusqu’en 1968. Des milliers de victimes seront reconnues, beaucoup d’autres refusées."
+   ]
+  }
+ ]
+}
