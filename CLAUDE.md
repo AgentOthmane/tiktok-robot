@@ -24,8 +24,16 @@ Règles validées par le propriétaire :
 - Aucun texte à l'écran hors du contenu de la vidéo. Pas d'images choquantes.
 - TikTok via Buffer, étiquette IA activée, 3 vidéos par jour aux créneaux 09h30 / 12h30 / 19h00 (Paris), demandé le 28/12.
 
+## Construire les plans (demandé le 28/12 : « des scènes qui n'ont pas de sens », plus réaliste et plus vivant)
+- Avant tout code, écrire le découpage : pour chaque phrase, l'image qui montre exactement ce qui est dit. Si l'image ne
+  s'explique pas sans le son, la remplacer. Une idée par plan.
+- Une action visible dans chaque plan 3D (quelqu'un marche, court, regarde, porte ; la mer, la fumée, la foule bougent),
+  pas des figurines immobiles.
+- 2 à 4 plans en vue subjective (POV) par vidéo : on voit avec les yeux de la personne (mains, chemin, ce qu'elle regarde).
+- Transitions par raccord : sur le geste, le regard (plan sur la personne puis ce qu'elle voit) ou la forme.
+
 ## Couche documentaire (doc.js, demandée le 28/12) : obligatoire dans chaque nouvelle vidéo
-- scene.js importe `makeDoc` de doc.js (mode d'emploi en tête du fichier) : recadrages toutes les 3,5 s, particules,
+- scene.js importe `makeDoc` de doc.js (mode d'emploi en tête du fichier) : particules (aucun recadrage automatique),
   et 6 à 8 plans pleins par vidéo (cartes, chiffres animés, graphiques en barres, anneaux, frises, bonshommes), calés sur les mots.
 - Ajouter DOC.events aux bruitages, DOC.cuts(cuts) à info.cuts et DOC.draw(t) juste avant les sous-titres.
 - Chaque chiffre affiché doit être vérifié, comme le texte. Raconter l'histoire, sans jamais donner de choix au spectateur.
