@@ -1,3 +1,4 @@
-chargement 40 s
-pose 1: 9.9 s d'audio en 66 s
-pose 2: 10.5 s d'audio en 71 s
+aigue 1: dessinée
+aigue 2: dessinée
+copie aigue 1: 12.4 s d'audio en 87 s
+copie aigue 2: 13.3 s d'audio en 94 s
