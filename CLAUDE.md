@@ -19,7 +19,10 @@ Règles validées par le propriétaire :
   de glissement, de rotation, de découpe en bandes, de traînées, de rayures ni d'image secouée. Seule la caméra bouge, en douceur.
 - Style documentaire au montage dynamique, sans être épuisant (précisé le 28/12) : un plan toutes les 2 s dans les 5 premières
   secondes, puis toutes les 3 à 4 s avec la caméra toujours en mouvement, plus long sur les moments forts ; cartes 2D et 3D, animations 2D/3D,
-  statistiques et graphiques animés (pas seulement de la 3D), effets spéciaux, bruitages variés et alternés calés sur les mots.
+  statistiques et graphiques animés (pas seulement de la 3D), effets spéciaux, bruitages variés (voir « Bruitages »).
+- Bruitages (demandé le 28/12 : « beaucoup moins, et plus intelligent ») : seulement quand l'image montre ce qui fait le son
+  (explosion, foule, pluie, page de carte, coup de marteau). Rien d'automatique sur les coupes. 6 à 10 par vidéo au maximum,
+  jamais le même deux fois de suite ; un silence avant un moment fort vaut mieux qu'un effet.
 - Scènes 3D avec plus de mouvement et moins de vide : premier plan, fond, objets et éléments animés dans chaque plan.
 - Aucun texte à l'écran hors du contenu de la vidéo. Pas d'images choquantes.
 - TikTok via Buffer, étiquette IA activée, 3 vidéos par jour aux créneaux 09h30 / 12h30 / 19h00 (Paris), demandé le 28/12.
@@ -31,6 +34,11 @@ Règles validées par le propriétaire :
   pas des figurines immobiles.
 - 2 à 4 plans en vue subjective (POV) par vidéo : on voit avec les yeux de la personne (mains, chemin, ce qu'elle regarde).
 - Transitions par raccord : sur le geste, le regard (plan sur la personne puis ce qu'elle voit) ou la forme.
+
+## Direction artistique validée le 28/12 (« la DA c'est bien ») : modeles/pompei_documentaire.js
+- La lire avant d'écrire une scène : elle prime sur les anciens modèles pour le style. Alterner 3D vivante (passants,
+  vues subjectives avec les mains) et documentaire 2D sur parchemin (carte qui zoome, frise, coupe, figurines, sablier).
+  Coupes franches. C'est un extrait de 34 s : la vidéo complète garde 1 min 30 à 2 min et sa miniature.
 
 ## Couche documentaire (doc.js, demandée le 28/12) : obligatoire dans chaque nouvelle vidéo
 - scene.js importe `makeDoc` de doc.js (mode d'emploi en tête du fichier) : particules (aucun recadrage automatique),

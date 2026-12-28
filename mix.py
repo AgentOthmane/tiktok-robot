@@ -81,10 +81,11 @@ def E(t,k,v):
     elif k=='wind': a(fade(nz(3.6,120,1400)*(.6+.4*np.sin(2*np.pi*.8*tt(3.6))),.4,1),.34)
     elif k=='wave': a(fade(nz(3.4,60,2600)*np.sin(np.pi*tt(3.4)/3.4)**3,.1,.2),.45)
     elif k=='rumble': a(fade(nz(3.5,18,110),.3,1.2),.55)
-for t,k,v in I['events']: E(t,k,v)
-# transition whooshes on the picture cuts (soft, under the voice)
-W=['Whoosh, fast and medium','Swish, medium','Whoosh, fast and hard','Zip in, medium','Whoosh, medium and medium']
-for i,t in enumerate(I['cuts'][1:]): hit(fx,t+.02,S(W[i%len(W)]),.17 if i%6 in(1,4) else .11)
+# Bruitages : seulement les événements voulus par la scène (rien d'automatique sur les coupes), et jamais le même deux fois de près.
+last={}
+for t,k,v in sorted(I['events'],key=lambda e:e[0]):
+    if t-last.get(k,-99)<(10 if k in('crowd','rain','wind','birds','jungle') else 25): continue
+    last[k]=t; E(t,k,v)
 # Ambiances cinema (champ "mood" de script.json) : triste, tension, epique, mystere. Sans "mood" : ancienne musique.
 def cinema(mood):
     mu=np.zeros(N); r_=np.random.default_rng(H%2**32)
