@@ -1,0 +1,24 @@
+name: test-qwen
+on:
+  push:
+    branches: [test-qwen]
+    paths: [qwen-test/gen.py, .github/workflows/test-qwen.yml]
+permissions:
+  contents: write
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg sox
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts soundfile
+      - run: python qwen-test/gen.py
+      - if: always()
+        run: |
+          git config user.name test-voix
+          git config user.email test-voix@users.noreply.github.com
+          git add qwen-test/*.mp3 qwen-test/resultat.txt 2>/dev/null || true
+          git commit -qm "Extraits Qwen3" && git push -q || echo "rien à enregistrer"
