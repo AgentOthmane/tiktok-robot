@@ -1,0 +1,38 @@
+# Essai demandé par le propriétaire : fabrique images et voix, ne publie rien.
+name: essai-video2
+on:
+  push:
+    branches: [essai-video]
+    paths: ['essai2/**', '.github/workflows/essai-video2.yml']
+permissions:
+  contents: write
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo fallocate -l 8G /swapx && sudo chmod 600 /swapx && sudo mkswap /swapx && sudo swapon /swapx
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q diffusers transformers accelerate peft safetensors pillow
+      - run: python essai2/images.py ${{ matrix.i }}
+      - uses: actions/upload-artifact@v4
+        with: { name: 'img-${{ matrix.i }}', path: img/ }
+  ranger:
+    needs: image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: img-*, merge-multiple: true, path: resultat2/img }
+      - run: |
+          git checkout -q -b essai-video-resultat2
+          git config user.name essai-video
+          git config user.email essai-video@users.noreply.github.com
+          git add -f resultat2
+          git commit -qm "Essai : images et voix"
+          git push -qf origin essai-video-resultat2
