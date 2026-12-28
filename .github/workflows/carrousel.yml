@@ -1,0 +1,98 @@
+name: carrousel
+# push d'un fichier carrousel/posts/*.json : fabrique les images (rien n'est publié).
+# Envoi à Buffer : seulement à la demande, après contrôle des images (workflow_dispatch avec « post »).
+on:
+  workflow_dispatch:
+    inputs:
+      post: { description: 'nom du carrousel à programmer (sans .json)', required: true }
+  push:
+    branches: [main, carrousel-essai]
+    paths: ['carrousel/posts/*.json']
+permissions:
+  contents: write
+jobs:
+  liste:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.l.outputs.matrix }}
+      posts: ${{ steps.l.outputs.posts }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: l
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- carrousel/posts > liste.txt
+          else
+            git ls-files carrousel/posts > liste.txt
+          fi
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          posts = [os.path.basename(l.strip())[:-5] for l in open('liste.txt') if l.strip().endswith('.json')]
+          print('posts=' + ' '.join(posts))
+          print('matrix=' + json.dumps({'include': [{'post': p, 'i': i} for p in posts for i in range(9)]}))
+          PY
+  image:
+    needs: liste
+    if: needs.liste.outputs.posts != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.liste.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo fallocate -l 8G /swapx && sudo chmod 600 /swapx && sudo mkswap /swapx && sudo swapon /swapx
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q diffusers transformers accelerate peft safetensors pillow
+      - run: python carrousel/images.py "${{ matrix.post }}" "${{ matrix.i }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'img-${{ matrix.post }}-${{ matrix.i }}', path: img/ }
+  montage:
+    needs: [liste, image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: img-*, merge-multiple: true, path: img }
+      - run: pip install -q pillow
+      - run: for p in ${{ needs.liste.outputs.posts }}; do python carrousel/compose.py "$p"; done
+      - name: Ranger les images sur la branche carrousel-images
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 -b carrousel-images "$url" dest || { git init -q -b carrousel-images dest; git -C dest remote add origin "$url"; }
+          cp -r sortie/. dest/
+          cd dest
+          git config user.name robot-carrousel
+          git config user.email robot-carrousel@users.noreply.github.com
+          git add -A
+          git commit -qm "Images ${{ needs.liste.outputs.posts }}"
+          for n in 1 2 3 4 5; do git push -q origin carrousel-images && exit 0; git pull -q --rebase origin carrousel-images; done
+          exit 1
+  envoi:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: envoi-carrousel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Envoyer à Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PYTHONPATH: .
+          POST: ${{ inputs.post }}
+        run: |
+          git fetch -q --depth 1 origin carrousel-images
+          sha=$(git rev-parse FETCH_HEAD)
+          python3 carrousel/envoyer.py "$POST" "$sha"

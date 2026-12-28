@@ -1,0 +1,54 @@
+{
+ "publish_at": "2026-12-29 15:30",
+ "caption": "Des expériences menées sur des humains sans leur dire\nTuskegee, MK-Ultra, Totsk, Guatemala : des programmes d'État restés cachés pendant des années.\n#histoire #science #geopolitique #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "DES EXPÉRIENCES",
+  "MENÉES SUR DES",
+  "HUMAINS SANS",
+  "LEUR DIRE"
+ ],
+ "cover_prompt": "a long empty corridor of an old government hospital, a single half-open door with cold light spilling out, green tiled walls, 1950s",
+ "subjects": [
+  {
+   "label": "Tuskegee, États-Unis\n1932 à 1972",
+   "label_prompt": "a small rural wooden clinic in Alabama cotton country, 1930s, a group of Black farmers in hats waiting on the porch seen from behind, warm dusty light",
+   "text_prompt": "a vintage doctor's table with a closed leather medical bag, glass syringes and a stack of patient files, window with cotton fields, 1940s",
+   "texts": [
+    "600 hommes noirs sont suivis par les services de santé américains. 399 ont la syphilis.",
+    "On leur dit qu’ils sont soignés pour du « mauvais sang ». La pénicilline arrive : on ne la leur propose pas.",
+    "L’étude dure 40 ans, jusqu’à un article de presse en 1972. Les excuses officielles datent de 1997."
+   ]
+  },
+  {
+   "label": "MK-Ultra, CIA\n1953 à 1973",
+   "label_prompt": "a 1950s American office at night, a man in a suit seen from behind at a desk, a small glass vial under a desk lamp, venetian blinds",
+   "text_prompt": "a filing cabinet drawer open and empty, shredded and burnt paper in a metal bin, dark government basement, 1973",
+   "texts": [
+    "La CIA cherche à contrôler les esprits. Elle donne du LSD à des gens qui ne sont pas au courant.",
+    "En 1953, le scientifique Frank Olson est drogué à son insu. Il meurt quelques jours plus tard.",
+    "En 1973, le directeur de la CIA ordonne de détruire les dossiers. L’affaire éclate en 1975."
+   ]
+  },
+  {
+   "label": "Totsk, URSS, 1954",
+   "label_prompt": "a distant mushroom cloud rising over a vast empty steppe, a line of trenches in the foreground, 1954",
+   "text_prompt": "a column of Soviet soldiers with gas masks seen from behind marching into a dusty scorched plain, burnt trees, hazy orange sky",
+   "texts": [
+    "14 septembre 1954. L’armée soviétique lâche une bombe atomique pendant un exercice militaire.",
+    "Environ 45 000 soldats sont sur place. Puis des troupes reçoivent l’ordre d’avancer dans la zone.",
+    "Les participants doivent garder le secret pendant 25 ans. Beaucoup ignoraient les risques."
+   ]
+  },
+  {
+   "label": "Guatemala\n1946 à 1948",
+   "label_prompt": "an old colonial prison courtyard in Guatemala with volcanoes behind, high stone walls, 1940s, overcast",
+   "text_prompt": "a sealed cardboard box of old research records on a shelf in a dim university archive, a single ray of light",
+   "texts": [
+    "Des médecins américains infectent volontairement des prisonniers et des malades psychiatriques.",
+    "Objectif : tester des traitements contre des maladies sexuellement transmissibles. Les victimes ne sont pas informées.",
+    "Le scandale n’est découvert qu’en 2010, par une historienne. Barack Obama présente ses excuses."
+   ]
+  }
+ ]
+}
