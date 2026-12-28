@@ -1,5 +1,5 @@
 # Carnet : ce qui marche sur le compte
-Mis à jour chaque dimanche à partir de stats.json (et des captures TikTok Studio du propriétaire s'il en envoie).
+Mis à jour chaque jour, sans validation, à partir de stats.json, de concurrents.md (et des captures TikTok Studio du propriétaire s'il en envoie).
 La production quotidienne lit ce fichier avant de choisir les sujets et d'écrire.
 
 ## Leçons à appliquer
