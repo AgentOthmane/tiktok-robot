@@ -131,7 +131,7 @@ en gardant les mots horodatés, tester sur une branche, puis passer sur main. En
   et à la fin le logo (10 images, maximum de Buffer). Chaque fait vérifié avec des sources web.
 - Chaque image est différente (demande du propriétaire) : 9 descriptions de peinture distinctes par carrousel, jamais reprises
   d'un carrousel précédent. Pas de personnage réel reconnaissable, rien de choquant à voir.
-- Buffer ne peut pas activer l'étiquette IA sur un post photo : la mention « Illustration IA » ajoutée par compose.py reste.
+- Aucune mention ajoutée sur les images : le propriétaire active lui-même l'étiquette IA (demandé le 29/12).
 - Pousser le fichier sur main (message « JJ/MM HHhMM - Carrousel : titre ») : le workflow « carrousel » fabrique les images
   (environ 15 min) sur la branche carrousel-images, sans rien publier.
 - Contrôler AAAA-MM-JJ-HHMM/planche.jpg sur cette branche (texte lisible, pas de texte ni de déformation dans les peintures).

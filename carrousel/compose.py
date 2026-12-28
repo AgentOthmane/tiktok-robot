@@ -16,13 +16,6 @@ def art(i, bright=1.0):
     im = ImageOps.fit(Image.open(f"img/{post}__{i}.jpg").convert("RGB"), (W, H), Image.LANCZOS)
     return ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(0.85)).enhance(bright)
 
-def mention(im):
-    # TikTok demande de signaler les images faites par IA, et Buffer ne peut pas activer l'étiquette sur les photos
-    d = ImageDraw.Draw(im); f = font(30, "SemiBold")
-    d.text((42, 212), "Illustration IA", font=f, fill=(0, 0, 0))
-    d.text((40, 210), "Illustration IA", font=f, fill=(225, 225, 225))
-    return im
-
 def wrap(d, text, f, width):
     lines, cur = [], ""
     for w in text.split():
@@ -61,12 +54,12 @@ def cover():
     while any(d.textlength(t, font=font(size, "ExtraBold")) > 960 for t in P["subtitle"]): size -= 2
     for i, t in enumerate(P["subtitle"]):
         centered(d, 880 + i*108, t, size)
-    return mention(im)
+    return im
 
 slides = [cover()]
 for n, s in enumerate(P["subjects"]):
-    slides.append(mention(blocks(art(1 + 2*n), [s["label"]], size=58, center=s.get("label_y", 0.5))))
-    slides.append(mention(blocks(art(2 + 2*n, 0.55), s["texts"], size=42)))
+    slides.append(blocks(art(1 + 2*n), [s["label"]], size=58, center=s.get("label_y", 0.5)))
+    slides.append(blocks(art(2 + 2*n, 0.55), s["texts"], size=42))
 logo = Image.open("carrousel/logo.png").convert("RGB")
 bg = logo.getpixel((logo.width-8, 8))
 end = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(end)
