@@ -1,0 +1,4 @@
+chargement 34 s
+grave: 12.7 s d'audio en 102 s
+intense: 11.4 s d'audio en 89 s
+femme: 10.6 s d'audio en 83 s
