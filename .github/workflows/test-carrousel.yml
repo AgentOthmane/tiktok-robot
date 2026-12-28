@@ -20,5 +20,5 @@ jobs:
         run: |
           git config user.name test-images
           git config user.email test-images@users.noreply.github.com
-          git add carrousel-test/*.jpg carrousel-test/resultat.txt 2>/dev/null || true
+          git add -f carrousel-test/*.jpg carrousel-test/resultat.txt
           git commit -qm "Images du carrousel d'essai" && git push -q || echo "rien à enregistrer"
