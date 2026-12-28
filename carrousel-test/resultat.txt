@@ -1,0 +1,6 @@
+chargement 117 s
+0-couverture: 320 s
+1-tchernobyl: 325 s
+2-kychtym: 319 s
+3-famine: 307 s
+4-minamata: 312 s
