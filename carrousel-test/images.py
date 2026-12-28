@@ -7,11 +7,11 @@ STYLE = ("oil painting, muted desaturated colors, soft overcast light, cinematic
          "painterly brush strokes, atmospheric, highly detailed, ")
 NEG = ""
 IMAGES = {
-    "0-couverture": "an old world map spread on a wooden table, a red thread drawing a winding border, candle light",
-    "1-baarle": "a narrow Dutch Belgian village street with brick houses, a dashed white border line painted across the pavement and into a front door",
-    "2-diomede": "two rocky flat-topped islands in a frozen grey sea, pack ice between them, low winter sun",
-    "3-faisans": "a tiny wooded island in the middle of a calm river, French and Spanish riverside towns on both banks, green hills",
-    "4-birtawil": "an empty rocky desert with dry mountains, one small weathered flag planted in the sand, vast sky",
+    "0-couverture": "a dark wall of locked filing cabinets and a single classified folder under a lamp, a silhouette of an industrial city behind a window",
+    "1-tchernobyl": "a nuclear power plant with a red and white chimney under a heavy sky, an abandoned Soviet ferris wheel in the foreground",
+    "2-kychtym": "an empty Russian rural village with wooden houses in the Ural mountains, a distant grey smoke cloud, closed gate and barbed wire",
+    "3-famine": "cracked dry empty rice fields in rural China, a lone peasant seen from behind, an empty bowl on the ground, 1960",
+    "4-minamata": "a Japanese fishing village bay, wooden boats and nets, a chemical factory with smoking pipes across the dark water, 1950s",
 }
 t0 = time.time()
 def note(s):
