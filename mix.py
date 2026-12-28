@@ -142,7 +142,7 @@ with wave.open('vo.wav') as f: vo=np.frombuffer(f.readframes(f.getnframes()),np.
 vo=np.pad(vo,(0,max(0,N-len(vo))))[:N]; vo*=.92/np.abs(vo).max()
 k=int(.25*SR); env=np.clip(np.convolve((np.abs(vo)>.02).astype(float),np.ones(k)/k,'same')*2,0,1)
 rms=lambda x:np.sqrt((x[np.abs(x)>1e-4]**2).mean())
-mu*=rms(vo)/rms(mu)*10**(-16/20)   # background music 16 dB under the voice
+mu*=rms(vo)/rms(mu)*10**(-9/20)   # musique 9 dB sous la voix : on doit bien l'entendre
 mix=vo*1.05+mu+fx*(1-.3*env)*.75
 mix=np.tanh(mix); mix*=.93/np.abs(mix).max(); mix[-SR//2:]*=np.linspace(1,0,SR//2)
 with wave.open('audio.wav','wb') as f: f.setnchannels(1);f.setsampwidth(2);f.setframerate(SR);f.writeframes((mix*32000).astype(np.int16).tobytes())

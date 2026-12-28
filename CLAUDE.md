@@ -12,9 +12,11 @@ Règles validées par le propriétaire :
 - Fin sans proposition ni question aux spectateurs (pas de « tu choisirais quoi ? », « dis-moi en commentaire ») : on raconte et on conclut.
 - Voix Piper « Tom A » (réglages dans voice.py), assez sombre, posée mais dynamique, qui donne envie d’écouter (28/12), pauses aux virgules et aux points.
 - Musique de fond différente à chaque vidéo, stylée et assortie au sujet et à son ambiance (demandé le 28/12), discrète :
-  pas forte mais on doit l'entendre (environ 16 dB sous la voix, réglage du 28/12).
+  pas forte mais on doit l'entendre (environ 9 dB sous la voix, réglage du 28/12 après écoute).
 - Animations 3D poussées, rendu le plus professionnel possible (demandé le 28/12) : lumières, halos, particules,
   mouvements de caméra cinéma, décors détaillés.
+- Transitions propres (demandé le 28/12, « on dirait que ça bug ») : coupes franches ; jamais de zoom brusque à chaque plan,
+  de glissement, de rotation, de découpe en bandes, de traînées, de rayures ni d'image secouée. Seule la caméra bouge, en douceur.
 - Style documentaire au montage dynamique, sans être épuisant (précisé le 28/12) : un plan toutes les 2 s dans les 5 premières
   secondes, puis toutes les 3 à 4 s avec la caméra toujours en mouvement, plus long sur les moments forts ; cartes 2D et 3D, animations 2D/3D,
   statistiques et graphiques animés (pas seulement de la 3D), effets spéciaux, bruitages variés et alternés calés sur les mots.
