@@ -134,6 +134,8 @@ en gardant les mots horodatés, tester sur une branche, puis passer sur main. En
 - Aucune mention ajoutée sur les images : le propriétaire active lui-même l'étiquette IA (demandé le 29/12).
 - Pousser le fichier sur main (message « JJ/MM HHhMM - Carrousel : titre ») : le workflow « carrousel » fabrique les images
   (environ 15 min) sur la branche carrousel-images, sans rien publier.
+  Une machine peut lâcher en route (vu le 29/12) : relancer les seuls jobs ratés avec
+  gh api -X POST repos/AgentOthmane/tiktok-robot/actions/runs/{id}/rerun-failed-jobs
 - Contrôler AAAA-MM-JJ-HHMM/planche.jpg sur cette branche (texte lisible, pas de texte ni de déformation dans les peintures).
   Image ratée : changer sa description et repousser. Puis programmer :
   gh api repos/AgentOthmane/tiktok-robot/actions/workflows/carrousel.yml/dispatches -f ref=main -f 'inputs[post]=AAAA-MM-JJ-HHMM'
