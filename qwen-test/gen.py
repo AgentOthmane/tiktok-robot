@@ -4,9 +4,9 @@ from qwen_tts import Qwen3TTSModel
 TEXT = ("Et si ton pays disparaissait sous la mer ? C'est la question que se posent les habitants de Tuvalu. "
         "Neuf petites îles perdues au milieu du Pacifique, à deux mètres au-dessus de l'eau.")
 VOICES = {
-    "grave": "A French man in his thirties, native French accent. Deep, dark voice. Calm but dynamic documentary narrator, captivating, with short pauses.",
-    "intense": "A French male storyteller, native French accent. Low, warm and intense voice, building suspense, energetic pace, very natural and expressive.",
-    "femme": "A French woman, native French accent. Low, serious voice, documentary narrator, calm but engaging and natural.",
+    "normal 1": "A French man aged 25 to 30, native French from France. Normal everyday speaking voice, medium pitch, relaxed and clear. No dramatic effect.",
+    "normal 2": "A young French man around 27, native French accent. He talks naturally, like explaining something to a friend. Medium pitch, natural pace.",
+    "normal 3": "A French man in his late twenties, Parisian native accent. Ordinary neutral voice, slightly lively, very natural, not an announcer.",
 }
 torch.manual_seed(1)
 t = time.time()
