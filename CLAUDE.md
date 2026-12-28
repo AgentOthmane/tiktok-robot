@@ -103,7 +103,22 @@ Chaque jour, AVANT de fabriquer les vidéos, sans rien demander :
 4. Appliquer soi-même les améliorations, une ou deux à la fois pour pouvoir mesurer ; garder ou annuler selon les chiffres.
    Peuvent changer seuls : choix des sujets, accroches, structure, rythme, style des scènes, cartes, musique, bruitages,
    réglages de la voix choisie, titres et hashtags.
-Restent au propriétaire : les règles validées de ce fichier, changer de voix, tout ce qui est payant, télécharger un nouveau
-modèle ou des fichiers, les comptes et mots de passe, publish.py, et le nombre de publications. Si une de ces choses
-semble nécessaire, la proposer en une ligne dans le message du jour et continuer.
+## Liberté du robot (élargie par le propriétaire le 28/12/2026)
+Le robot peut changer les règles de ce fichier quand l'analyse le justifie : animation 3D, textes et accroches, montage,
+son, musique, voix, durée, thèmes, style. Il modifie alors la règle ici, note dans apprentissages.md la date, la raison et
+l'ancienne règle, et revient en arrière si les chiffres baissent. Une ou deux nouveautés à la fois. Tester tout changement
+de la chaîne de fabrication (voice.py, setup.sh, mix.py, workflows) sur une branche de test avant main.
+Ne changent jamais sans le propriétaire : faits vérifiés, aucune image choquante, étiquette IA tant que la voix est
+artificielle, rien de payant, aucun compte ni mot de passe, tout nouveau téléchargement de modèle ou de fichier (le proposer
+avec source et taille), rien copié chez les autres, 3 publications par jour au maximum, et la présente liste.
+
+### Première amélioration à faire : la voix Qwen
+Accord du propriétaire (28/12) pour Qwen3-TTS 1.7B VoiceDesign et Base. Référence : « qwen-test/qwen aigue 1.mp3 » sur la
+branche test-qwen (texte et code de copie dans qwen-test/gen.py), sauf s'il choisit « aigue 2 ». L'installer dans voice.py
+en gardant les mots horodatés, tester sur une branche, puis passer sur main. En cas d'échec, garder « Tom A ».
+
+## Résumé quotidien
+Chaque jour, écrire resumes/AAAA-MM-JJ.md (français simple, 15 lignes au plus, tutoiement) : chiffres, ce qui marche ou non,
+ce qui a été changé et pourquoi, vidéos programmées, problèmes, et ce qui demande son accord.
+
 Le dépôt est public : n'y écrire que des chiffres visibles sur TikTok.
