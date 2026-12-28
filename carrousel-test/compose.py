@@ -26,7 +26,7 @@ def wrap(d, text, f, width):
 def blocks(im, paras, size=44, gap=56, center=0.5):
     # cadres blancs arrondis autour de chaque ligne, comme le texte TikTok des anciens posts
     d = ImageDraw.Draw(im); f = font(size, "SemiBold"); lh = int(size * 1.42)
-    groups = [wrap(d, p, f, 820) for p in paras]
+    groups = [[l for part in p.split("\n") for l in wrap(d, part, f, 820)] for p in paras]
     total = sum(len(g) * lh for g in groups) + gap * (len(groups) - 1)
     y = int(H * center - total / 2)
     for g in groups:
@@ -61,11 +61,11 @@ SUJETS = [
   "Dans l’Oural, une cuve de déchets nucléaires explose. L’usine est secrète, elle n’est sur aucune carte.",
   "Des villages entiers sont évacués puis rasés. Les habitants partent sans savoir pourquoi.",
   "270 000 personnes vivaient dans la zone touchée. L’URSS ne reconnaît la catastrophe qu’en 1989."]),
- ("3-famine", "La grande famine, Chine, 1959", [
+ ("3-famine", "La grande famine\nChine, 1959", [
   "Le pouvoir annonce des récoltes record. Les chiffres sont très largement gonflés.",
   "L’État réquisitionne le grain et continue d’en exporter, pendant que les campagnes meurent de faim.",
   "Au moins 15 millions de morts selon les estimations. La Chine n’a jamais publié de bilan précis."]),
- ("4-minamata", "Minamata, Japon, années 1950", [
+ ("4-minamata", "Minamata, Japon\nannées 1950", [
   "Des chats se mettent à convulser. Puis des habitants perdent la vue, l’ouïe et le contrôle de leur corps.",
   "Une usine rejette du mercure dans la baie. Son propre médecin la met en cause : ses essais sont étouffés.",
   "Les rejets continuent jusqu’en 1968. Des milliers de victimes seront reconnues, beaucoup d’autres refusées."]),
@@ -73,12 +73,20 @@ SUJETS = [
 
 slides = [cover()]
 for name, label, paras in SUJETS:
-    slides.append(blocks(art(name), [label], size=58, center=0.5))
+    slides.append(blocks(art(name), [label], size=58, center=0.34 if "famine" in name else 0.5))
     slides.append(blocks(art(name, 0.55), paras, size=42))
-end = Image.new("RGB", (W, H), (238, 236, 230)); d = ImageDraw.Draw(end); navy = (24, 48, 72)
-d.text((W/2, 780), "ABONNE-", font=font(170, "Black"), fill=navy, anchor="mm")
-d.text((W/2, 960), "TOI !", font=font(170, "Black"), fill=navy, anchor="mm")
-d.text((W/2, 1180), "ARCHIVES DU MONDE", font=font(62, "ExtraBold"), fill=navy, anchor="mm")
+logo = Image.open("carrousel-test/logo.png").convert("RGB")
+bg = logo.getpixel((logo.width-8, 8))
+end = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(end)
+d.text((W/2, 430), "ABONNE-TOI !", font=font(112, "Black"), fill=(20, 50, 75), anchor="mm")
+# le fichier du logo rogne le cercle extérieur : on le redessine en entier
+S, cx, cy = 4, 431, 427
+canvas = Image.new("RGB", (900*S, 900*S), bg)
+mask = Image.new("L", logo.size, 0)
+ImageDraw.Draw(mask).ellipse((cx-423, cy-423, cx+423, cy+423), fill=255)
+canvas.paste(logo.resize((logo.width*S, logo.height*S), Image.LANCZOS), ((450-cx)*S, (450-cy)*S), mask.resize((logo.width*S, logo.height*S)))
+ImageDraw.Draw(canvas).ellipse(((450-440)*S, (450-440)*S, (450+440)*S, (450+440)*S), outline=(16, 48, 74), width=19*S)
+end.paste(canvas.resize((960, 960), Image.LANCZOS), ((W-960)//2, 630))
 slides.append(end)
 for i, s in enumerate(slides, 1):
     s.save(f"{DIR}/slide-{i:02d}.jpg", quality=92)
