@@ -2,13 +2,16 @@
  "6b3116f27b4f623d927189d7": {
   "date": "2026-12-27T13:47:30.843Z",
   "titre": "Ton anniversaire vient de t'envoyer à la guerre. Toi, tu serais parti ? 🪖",
-  "maj": "2026-12-27T13:47:30.763Z",
+  "maj": "2026-12-28T10:18:59.234Z",
   "metrics": {
-   "reactions": 0,
-   "comments": 0,
-   "engagementRate": 0,
-   "views": 0,
-   "shares": 0
+   "reactions": 10,
+   "comments": 1,
+   "engagementRate": 4.17,
+   "views": 264,
+   "shares": 0,
+   "reach": 0,
+   "totalTimeWatched": 53.75,
+   "averageTimeWatched": 10.54
   }
  },
  "6b30f297ed9b15156a3ac6ea": {
@@ -20,7 +23,10 @@
    "comments": 18,
    "engagementRate": 3.22,
    "views": 16914,
-   "shares": 7
+   "shares": 7,
+   "reach": 0,
+   "totalTimeWatched": 8158.95,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6e9": {
@@ -32,7 +38,10 @@
    "comments": 14,
    "engagementRate": 3.22,
    "views": 28163,
-   "shares": 21
+   "shares": 21,
+   "reach": 25100,
+   "totalTimeWatched": 12984.07,
+   "averageTimeWatched": 26.94
   }
  },
  "6b30f297ed9b15156a3ac6e8": {
@@ -44,7 +53,10 @@
    "comments": 42,
    "engagementRate": 3.6,
    "views": 52761,
-   "shares": 96
+   "shares": 96,
+   "reach": 46677,
+   "totalTimeWatched": 28064.78,
+   "averageTimeWatched": 31.04
   }
  },
  "6b30f297ed9b15156a3ac6e7": {
@@ -56,7 +68,10 @@
    "comments": 13,
    "engagementRate": 3,
    "views": 6459,
-   "shares": 5
+   "shares": 5,
+   "reach": 0,
+   "totalTimeWatched": 1943.72,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6e6": {
@@ -68,7 +83,10 @@
    "comments": 21,
    "engagementRate": 2.79,
    "views": 15049,
-   "shares": 14
+   "shares": 14,
+   "reach": 0,
+   "totalTimeWatched": 4992.72,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6e5": {
@@ -80,7 +98,10 @@
    "comments": 7,
    "engagementRate": 3.44,
    "views": 31035,
-   "shares": 24
+   "shares": 24,
+   "reach": 0,
+   "totalTimeWatched": 13867.58,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6e4": {
@@ -92,7 +113,10 @@
    "comments": 3,
    "engagementRate": 3.53,
    "views": 6140,
-   "shares": 3
+   "shares": 3,
+   "reach": 0,
+   "totalTimeWatched": 3004.13,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6e3": {
@@ -104,7 +128,10 @@
    "comments": 8,
    "engagementRate": 2.38,
    "views": 17246,
-   "shares": 32
+   "shares": 32,
+   "reach": 15616,
+   "totalTimeWatched": 6281.85,
+   "averageTimeWatched": 21.04
   }
  },
  "6b30f297ed9b15156a3ac6e2": {
@@ -116,7 +143,10 @@
    "comments": 19,
    "engagementRate": 3.41,
    "views": 34444,
-   "shares": 33
+   "shares": 33,
+   "reach": 0,
+   "totalTimeWatched": 21326.55,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6e1": {
@@ -128,7 +158,10 @@
    "comments": 152,
    "engagementRate": 1.73,
    "views": 346825,
-   "shares": 435
+   "shares": 435,
+   "reach": 0,
+   "totalTimeWatched": 117523.05,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6e0": {
@@ -140,7 +173,10 @@
    "comments": 38,
    "engagementRate": 4.13,
    "views": 161491,
-   "shares": 116
+   "shares": 116,
+   "reach": 0,
+   "totalTimeWatched": 97125.97,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6df": {
@@ -152,7 +188,10 @@
    "comments": 27,
    "engagementRate": 1.13,
    "views": 106802,
-   "shares": 34
+   "shares": 34,
+   "reach": 0,
+   "totalTimeWatched": 35458.32,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6de": {
@@ -164,7 +203,10 @@
    "comments": 45,
    "engagementRate": 1.5,
    "views": 178710,
-   "shares": 104
+   "shares": 104,
+   "reach": 0,
+   "totalTimeWatched": 90571.28,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6dd": {
@@ -176,7 +218,10 @@
    "comments": 8,
    "engagementRate": 3.33,
    "views": 14701,
-   "shares": 19
+   "shares": 19,
+   "reach": 12976,
+   "totalTimeWatched": 5781.87,
+   "averageTimeWatched": 23.06
   }
  },
  "6b30f297ed9b15156a3ac6dc": {
@@ -188,7 +233,10 @@
    "comments": 3,
    "engagementRate": 3.23,
    "views": 6771,
-   "shares": 9
+   "shares": 9,
+   "reach": 0,
+   "totalTimeWatched": 2587.83,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6db": {
@@ -200,7 +248,10 @@
    "comments": 34,
    "engagementRate": 2.1,
    "views": 33963,
-   "shares": 21
+   "shares": 21,
+   "reach": 0,
+   "totalTimeWatched": 11548.88,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6da": {
@@ -212,7 +263,10 @@
    "comments": 6,
    "engagementRate": 2.54,
    "views": 9203,
-   "shares": 12
+   "shares": 12,
+   "reach": 0,
+   "totalTimeWatched": 3316.85,
+   "averageTimeWatched": 0
   }
  },
  "6b30f297ed9b15156a3ac6d9": {
@@ -224,7 +278,55 @@
    "comments": 31,
    "engagementRate": 3.5,
    "views": 128608,
-   "shares": 61
+   "shares": 61,
+   "reach": 0,
+   "totalTimeWatched": 75597.07,
+   "averageTimeWatched": 0
+  }
+ },
+ "6b319eb365381f754b6bc0d3": {
+  "date": "2026-12-28T08:30:00.000Z",
+  "titre": "Vivre en Corée du Nord",
+  "maj": "2026-12-28T10:18:59.234Z",
+  "metrics": {
+   "reactions": 8,
+   "comments": 0,
+   "engagementRate": 2.38,
+   "views": 378,
+   "shares": 1,
+   "reach": 0,
+   "totalTimeWatched": 70.57,
+   "averageTimeWatched": 13.32
+  }
+ },
+ "6b31962a7b4f623d92a595f2": {
+  "date": "2026-12-28T11:30:00.000Z",
+  "titre": "Et si la Terre arrêtait de tourner d'un coup ?",
+  "maj": "2026-12-27T22:50:18.374Z",
+  "metrics": {
+   "reactions": 0,
+   "comments": 0,
+   "engagementRate": 0,
+   "views": 0,
+   "shares": 0,
+   "reach": 0,
+   "totalTimeWatched": 0,
+   "averageTimeWatched": 0
+  }
+ },
+ "6b312fd14276e63d63940bdf": {
+  "date": "2026-12-27T18:30:00.000Z",
+  "titre": "Dans la peau d'un passager du Titanic",
+  "maj": "2026-12-28T10:18:59.234Z",
+  "metrics": {
+   "reactions": 21,
+   "comments": 0,
+   "engagementRate": 8.97,
+   "views": 234,
+   "shares": 0,
+   "reach": 0,
+   "totalTimeWatched": 41.5,
+   "averageTimeWatched": 9.69
   }
  }
 }
