@@ -134,6 +134,18 @@ def eclipse(img, t, a, dur):
         title(o, a, "Plus aucune", "*éclipse*", size=76)
     return ov
 
+@shot(A('p4', 'jour', -.5))
+def daysky(img, t, a, dur):
+    u = ease((a-.4)/1.8)
+    vgrad(img, [(0, mix((60,120,220), (90,160,250), u)), (1, mix((20,44,96), (60,120,210), u))]); d = ImageDraw.Draw(img)
+    d.ellipse([84, 160, 132, 208], fill=WHITE)
+    x = 108+150*u
+    if x < 190: d.ellipse([x-24, 160, x+24, 208], fill=(8,14,30))
+    village(d, t)
+    def ov(o):
+        title(o, a, "Plus de *nuit*", "en plein jour", size=72)
+    return ov
+
 def tilted(img, t, ang, a, ghost=None):
     night(img, t, bottom=(12,26,60), ymax=384); globe(img, 20+a*25, 0, 108, 228, 62)
     d = ImageDraw.Draw(img)
