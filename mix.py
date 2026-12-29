@@ -78,6 +78,7 @@ def E(t,k,v):
         for d in (0,.13,.31): add(fx,t+d,shot(),.42*v)
     elif k=='door': h('Latch, heavy',.45)
     elif k=='fan': a(fanw(1.9),.35)
+    elif k in byname: h(k,.4)                    # tout son de la bibliothèque, par son nom
     elif k=='wind': a(fade(nz(3.6,120,1400)*(.6+.4*np.sin(2*np.pi*.8*tt(3.6))),.4,1),.34)
     elif k=='wave': a(fade(nz(3.4,60,2600)*np.sin(np.pi*tt(3.4)/3.4)**3,.1,.2),.45)
     elif k=='rumble': a(fade(nz(3.5,18,110),.3,1.2),.55)
