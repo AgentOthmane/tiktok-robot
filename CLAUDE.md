@@ -28,7 +28,7 @@ Règles validées par le propriétaire :
 ## Format des vidéos (demandé le 29/12 au soir : « voilà ça sera mon nouveau format ») : pixel_scene.py
 Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y revenir sans demande du propriétaire.
 - Pixel 2D, bleu foncé et noir, texte blanc et accent bleu clair. Même montage que les anciennes vidéos du propriétaire :
-  un titre court en haut (2 lignes au plus, un mot en accent), pas de sous-titres mot à mot, plans de 3 à 4 s (6 s au plus),
+  un titre court en haut (2 lignes au plus, un mot en accent), pas de sous-titres mot à mot, scènes longues qui évoluent,
   cartes qui zooment, étiquettes reliées, cartouches chiffrés, texte pixel, scènes pixel animées (personnages, mer, ciel).
 - pixel_scene.py est la vidéo du jour : à réécrire pour chaque sujet (modèle : la version sur main). Décors réutilisables (personnage, mer, navire, horloge, station) : pixel/decors.py.
   Cadre : pixel/base.py (@shot, @cover, SFX, minutage sur les mots avec A('p2','mot')) ; dessin : pixel/engine.py
@@ -49,9 +49,11 @@ Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y re
 - L'image suit la voix (demandé le 29/12, après la vidéo ONU ratée) : chaque plan et chaque texte apparaît sur le mot qui le dit
   (A('p2','mot'), pas un délai au hasard). Lire la liste des plans de `check` : aucun plan qui coupe une phrase avant que ses
   éléments soient affichés. Si l'image ou les textes n'ont pas le temps de suivre, allonger la vidéo (plus de texte).
-  Aucun plan ne doit rester longtemps sans nouveauté (demandé le 30/12, remplace « ne pas ajouter de plans ») : plans de
-  2 à 4 s ; au-delà, changer de plan, ajouter par-dessus la même image un chiffre ou un cartouche, ou animer davantage.
-  Le premier plan surtout doit être court (moins de 3 s). `check` marque « LONG » les plans de plus de 4,2 s.
+  Rythme (demandé le 30/12, « les changements sont trop rapides », remplace les plans de 2 à 4 s) : comme les anciennes vidéos du
+  propriétaire, 10 à 15 images fortes pour 2 min, chacune tenue 5 à 17 s. C'est DANS l'image que les choses arrivent, sur les mots :
+  compteur qui monte, objets qui apparaissent un à un, lumières qui s'éteignent, trajet qui se dessine, tampon, cartouches, titre
+  qui change à chaque phrase. Décors détaillés (personnages, bâtiments, objets), et on revient à un décor déjà vu (avant / après).
+  `check` marque « LONG » au-delà de 22 s ; contrôler aussi des images toutes les 3 s : quelque chose doit avoir changé.
 - Fabrication : voice.py puis pixel_scene.py render puis mix.py (make.sh). Contrôle local sans voix possible
   (minutage estimé). Il faut `npm install world-atlas @fastmotion/sfx`. Ne pas lancer cues.py (ancien format).
 

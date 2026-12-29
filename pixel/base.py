@@ -67,7 +67,7 @@ def main():
         thumbs = []
         for i, (a0, name, fn) in enumerate(SHOTS):
             a1 = SHOTS[i+1][0] if i+1 < len(SHOTS) else END
-            print(i, name, round(a0, 2), round(a1-a0, 2), 'LONG' if a1-a0 > 4.2 else '')
+            print(i, name, round(a0, 2), round(a1-a0, 2), 'LONG' if a1-a0 > 22 else '')
             im, o = frame(a0+(a1-a0)*.9); thumbs.append(im.resize((360, 640)))
         thumbs.append(cover_frame()[0].resize((360, 640)))
         for p in range(0, len(thumbs), 10):
