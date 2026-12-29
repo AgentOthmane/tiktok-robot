@@ -1,6 +1,5 @@
-"""Le chat de Schrödinger (science). python3 pixel_scene.py check | render muet.mp4"""
+"""La réserve mondiale de graines du Svalbard (géographie, science). python3 pixel_scene.py check | render muet.mp4"""
 import os, sys, math, random
-import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pixel'))
 from base import *
 from decors import *
@@ -28,373 +27,358 @@ def poly(img, pts, ramp=RAMP_BLUE, b=6): shaded(img, lambda d: d.polygon(pts, fi
 def tube(img, a, b, r, ramp=RAMP_BLUE): shaded(img, lambda d: capsule(d, a, b, r), ramp, bevel=max(1.5, r*.7))
 def cross(d, x, y, r, col=WHITE, w=3):
     d.line([x-r, y-r, x+r, y+r], fill=col, width=w); d.line([x-r, y+r, x+r, y-r], fill=col, width=w)
+import numpy as np
 # ---------- décors du sujet ----------
-def cat(img, x, y, s=1.0, t=0, ramp=RAMP_BLUE, eyes=True):
-    """Chat assis ; y = sol."""
+def snow(img, t, n=70, seed=2):
+    d = ImageDraw.Draw(img); r = random.Random(seed)
+    for i in range(n):
+        x = (r.random()*W+math.sin(t+i)*4+t*6) % W; y = (r.random()*H+t*(10+r.random()*18)) % H
+        d.point((x, y), fill=WHITE if i % 3 == 0 else (150,200,255))
+def aurora(img, t):
+    d = ImageDraw.Draw(img)
+    for k, col in enumerate(((30,80,150), (50,120,200), (90,170,240))):
+        for x in range(0, W, 3):
+            y = 96+k*12+math.sin(x/34+t*.5+k)*16; d.line([x, y, x, y+8+6*math.sin(x/11+t+k*2)], fill=col)
+def door(img, x, y, s, t, open_=0.0):
+    """Porte en béton qui sort de la pente ; y = sol."""
     P = lambda dx, dy: (x+dx*s, y+dy*s)
-    sw = math.sin(t*2.2)*6
-    tube(img, P(12, -6), P(30, -10), 4*s, ramp); tube(img, P(30, -10), P(33+sw*.5, -34), 3.5*s, ramp)
-    box(img, lambda d: d.ellipse([*P(-18, -40), *P(18, 4)], fill=255), ramp, 9*s)
-    for sx in (-1, 1): poly(img, [P(sx*17, -50), P(sx*16, -76), P(sx*3, -62)], ramp, 3)
-    box(img, lambda d: d.ellipse([*P(-19, -68), *P(19, -34)], fill=255), ramp, 9*s)
-    for sx in (-1, 1): tube(img, P(sx*7, -12), P(sx*8, 1), 4*s, ramp)
+    poly(img, [P(-20,0), P(-14,-66), P(12,-74), P(20,0)], RAMP_ICE, 5)
+    poly(img, [P(-14,-66), P(12,-74), P(10,-52), P(-13,-48)], RAMP_BLUE, 3)
     d = ImageDraw.Draw(img)
-    if eyes:
-        blink = (t % 3.1) < .14
-        for sx in (-1, 1):
-            if blink: d.line([*P(sx*11, -52), *P(sx*4, -52)], fill=WHITE)
-            else:
-                d.ellipse([*P(sx*7.5-4, -56), *P(sx*7.5+4, -49)], fill=WHITE); d.line([*P(sx*7.5, -56), *P(sx*7.5, -49)], fill=INK, width=max(1, int(2*s)))
-    d.polygon([P(-3, -46), P(3, -46), P(0, -43)], fill=ICE)
+    for k in range(10):
+        if (k+int(t*5)) % 3 == 0: d.point(P(-10+k*2, -60+(k % 4)*2), fill=WHITE)
+    d.rectangle([*P(-9,-32), *P(9,0)], fill=(10,22,50), outline=INK)
+    if open_ > 0: d.rectangle([*P(-9*open_,-32), *P(9*open_,0)], fill=(226,240,255))
+    else: d.line([*P(0,-32), *P(0,0)], fill=(60,108,188))
+def mountain(img, t, open_=0.0, dx=0):
+    night(img, t, bottom=(30,66,134), ymax=200); aurora(img, t)
+    poly(img, [(-30,330),(30,226),(62,246),(112,150),(150,214),(176,196),(246,330)], RAMP_DARK, 16)
+    poly(img, [(112,150),(90,193),(104,186),(114,198),(126,184),(141,199)], RAMP_ICE, 5)
+    poly(img, [(-20,384),(-20,318),(60,300),(130,314),(240,292),(240,384)], RAMP_ICE, 20)
+    door(img, 108+dx, 318, 1.15, t, open_); snow(img, t)
+def seedbox(img, x, y, s=1.0, ramp=RAMP_BLUE):
+    rect(img, x-14*s, y-18*s, x+14*s, y, ramp, 4, 2); d = ImageDraw.Draw(img)
+    d.rectangle([x-14*s, y-12*s, x+14*s, y-10*s], fill=(12,26,58)); d.rectangle([x-6*s, y-8*s, x+6*s, y-3*s], fill=(226,240,255))
+def wheat(img, x, y, t, s=1.0, grow=1.0):
+    d = ImageDraw.Draw(img); h = 70*s*grow; sw = math.sin(t*1.5+x)*3
+    d.line([x, y, x+sw, y-h], fill=(90,150,240), width=max(1, int(2*s)))
+    for k in range(6):
+        if grow*7 > k:
+            yy = y-h+k*7*s; xx = x+sw*(1-k/10)
+            for sx in (-1, 1): sphere(img, xx+sx*4*s, yy, 3.4*s, RAMP_ICE)
+    sphere(img, x+sw, y-h-4*s, 3.4*s*grow, RAMP_ICE)
+def sprout(img, x, y, s, t):
+    d = ImageDraw.Draw(img); top = (x+math.sin(t*1.4)*2*s, y-40*s); tube(img, (x, y), top, 2.5*s, RAMP_BLUE)
     for sx in (-1, 1):
-        for k in (-1, 1): d.line([*P(sx*6, -43), *P(sx*27, -44+k*4)], fill=(150,200,255))
-def ghost(img, x, y, s, t, alpha=.55):
-    """Le même chat en double, effacé : l'autre état (jamais montré mort)."""
-    base = img.copy(); cat(base, x, y, s, t, RAMP_ICE, eyes=False); img.paste(Image.blend(img, base, clamp(alpha)))
-def atom(img, x, y, r, t, orbit=True):
-    cluster(img, x, y, r, ball=max(3, r*.45), seed=4)
-    if orbit:
-        d = ImageDraw.Draw(img)
+        poly(img, [top, (top[0]+sx*14*s, top[1]-14*s), (top[0]+sx*30*s, top[1]-10*s), (top[0]+sx*16*s, top[1]+1)], RAMP_ICE, 5)
+def cutaway(img, t, depth=1.0, lights=3.0, water=0.0, ice=0.0, fixed=False, boxes=True):
+    """Coupe de la montagne : entrée à gauche, tunnel, trois salles à droite."""
+    night(img, t, bottom=(30,66,134), ymax=170)
+    poly(img, [(-20,384),(-20,300),(34,262),(96,168),(150,140),(196,172),(236,160),(236,384)], RAMP_DARK, 18)
+    door(img, 30, 272, .62, t)
+    d = ImageDraw.Draw(img); a, b = (38,266), (112,300); u = clamp(depth)
+    e = (lerp(a[0], b[0], u), lerp(a[1], b[1], u))
+    d.line([a, e], fill=(36,70,140), width=13); d.line([a, e], fill=(9,20,46), width=9)
+    if water > 0:
+        w = (lerp(a[0], b[0], water*.45), lerp(a[1], b[1], water*.45))
+        d.line([(a[0], a[1]+2), (w[0], w[1]+2)], fill=ICE if ice > .5 else (58,122,222), width=5)
+        if ice > .5:
+            for k in range(5): d.point((lerp(a[0], w[0], k/5), lerp(a[1], w[1], k/5)+1), fill=WHITE)
+    if fixed: d.line([a, (lerp(a[0], b[0], .5), lerp(a[1], b[1], .5))], fill=WHITE, width=2)
+    if u >= 1:
         for k in range(3):
-            an = k*1.047; pts = []
-            for i in range(41):
-                u = i/40*6.283; a, b = math.cos(u)*r*2.6, math.sin(u)*r*.9
-                pts.append((x+a*math.cos(an)-b*math.sin(an), y+a*math.sin(an)+b*math.cos(an)))
-            d.line(pts, fill=(58,122,222))
-            px, py = pts[int((t*26+k*13) % 40)]; sphere(img, px, py, max(2, r*.22), RAMP_ICE); d = ImageDraw.Draw(img)
-def steelbox(img, x0, y0, x1, y1, open_=True, ajar=0.0):
-    """Boîte vue de face ; open_ : intérieur visible."""
-    rect(img, x0-6, y0-6, x1+6, y1+8, RAMP_DARK, 6, 5)
+            y0 = 222+k*42; on = lights > k
+            d.line([b, (122, y0+20)], fill=(36,70,140), width=7)
+            d.rounded_rectangle([120, y0, 206, y0+38], 4, fill=(30,62,124) if on else (8,16,40), outline=ICE)
+            if on: d.line([126, y0+3, 200, y0+3], fill=WHITE)
+            if boxes:
+                for i in range(6):
+                    for j in range(2): seedbox(img, 130+i*13, y0+19+j*16, .42, RAMP_ICE if (i+j+k) % 2 else RAMP_BLUE)
+                d = ImageDraw.Draw(img)
+    snow(img, t, 30); return ImageDraw.Draw(img)
+def aisle(img, t, fill=1.0):
+    """Intérieur : rayonnages en perspective."""
+    vgrad(img, [(0, (20,44,96)), (.5, (8,18,44)), (1, (3,7,18))]); spotlight(img, 108, 30, 70, strength=.6)
+    d = ImageDraw.Draw(img); vx, vy = 108, 212
+    for sx in (-1, 1):
+        for k in range(-2, 5):
+            d.line([vx+sx*16, vy+k*11, vx+sx*140, vy+k*96], fill=(58,108,188), width=2)
+        for i in range(5, -1, -1):
+            z = .14+.86*(i/5)**1.5; x = vx+sx*(22+96*z)
+            d.line([x, vy-z*2*96, x, vy+z*4*42], fill=(36,70,140), width=2)
+            for k in range(4):
+                if (5-i)*4+k < 24*fill+(0 if sx < 0 else -1):
+                    s = .28+z*.95; seedbox(img, x-sx*13*s, vy+(k-1.2)*56*z, s, RAMP_BLUE if (i+k) % 2 else RAMP_DARK)
+            d = ImageDraw.Draw(img)
+    d.rectangle([vx-12, vy-20, vx+12, vy+40], fill=(226,240,255) if int(t*2) % 7 else (176,206,245))
+def bank(img, x, y, t):
+    """Banque de graines : bâtiment."""
+    poly(img, [(x-64,y-66),(x,y-102),(x+64,y-66)], RAMP_BLUE, 6); rect(img, x-58, y-66, x+58, y, RAMP_DARK, 7)
     d = ImageDraw.Draw(img)
-    if open_:
-        d.rectangle([x0, y0, x1, y1], fill=(9,20,46))
-        for k in range(1, 6): d.line([x0+(x1-x0)*k/6, y0, x0+(x1-x0)*k/6, y1], fill=(16,34,72))
-        d.line([x0, y1-18, x1, y1-18], fill=(52,96,180)); d.rectangle([x0, y1-17, x1, y1], fill=(12,26,58))
-    else:
-        rect(img, x0, y0, x1, y1, RAMP_BLUE, 9, 4); d = ImageDraw.Draw(img)
-        for px in (x0+7, x1-7):
-            for py in (y0+7, y1-7): sphere(img, px, py, 3, RAMP_ICE)
-    d = ImageDraw.Draw(img)
-    if ajar > 0:
-        h = 22*ajar
-        d.polygon([(x0+8, y0-6), (x1-8, y0-6), (x1+20, y0-6-h*3), (x0-20, y0-6-h*3)], fill=mix((12,26,58), (150,200,255), .5*ajar))
-    rect(img, x0-10, y0-16-30*ajar, x1+10, y0-4-30*ajar, RAMP_BLUE, 4, 3)
-def detector(img, x, y, on, t):
-    rect(img, x-14, y-22, x+14, y, RAMP_DARK, 4); d = ImageDraw.Draw(img)
-    d.ellipse([x-8, y-17, x+8, y-5], fill=(226,240,255) if on and int(t*8) % 2 == 0 else (10,22,50), outline=ICE)
-    if on:
-        for r in (16, 23): d.arc([x-r, y-11-r, x+r, y-11+r], 200, 340, fill=WHITE)
-def hammer(img, x, y, fall):
-    """(x, y) = axe ; fall 0 -> levé, 1 -> abattu."""
-    an = math.radians(lerp(-95, -8, ease(fall))); hx, hy = x+math.cos(an)*30, y+math.sin(an)*30
-    tube(img, (x, y), (hx, hy), 2.5, RAMP_ICE); nx, ny = -math.sin(an), math.cos(an)
-    tube(img, (hx-nx*8, hy-ny*8), (hx+nx*8, hy+ny*8), 5, RAMP_BLUE); sphere(img, x, y, 3.5, RAMP_DARK)
-def flask(img, x, y, broken, t):
-    if broken <= 0:
-        poly(img, [(x-4,y-26),(x+4,y-26),(x+4,y-16),(x+11,y),(x-11,y),(x-4,y-16)], RAMP_ICE, 3)
-        d = ImageDraw.Draw(img); d.rectangle([x-5, y-29, x+5, y-26], fill=(36,70,140)); d.polygon([(x-7,y-8),(x+7,y-8),(x+9,y-2),(x-9,y-2)], fill=(58,122,222))
-    else:
-        d = ImageDraw.Draw(img); r = random.Random(7)
-        for i in range(12):
-            a = x+(r.random()-.5)*34; d.polygon([(a,y),(a+3,y-5-r.random()*5),(a+6,y)], fill=ICE if i % 2 else (58,122,222))
-        smoke(d, x, y-6, t, n=10, col=(120,170,236), rise=56*clamp(broken), spread=10, size=7)
+    for i in range(4):
+        for j in range(2): d.rectangle([x-46+i*27, y-56+j*26, x-34+i*27, y-40+j*26], fill=(226,240,255) if (i+j) % 3 else (58,122,222))
+    d.rectangle([x-8, y-22, x+8, y], fill=(6,11,28), outline=ICE)
+
+SVA = (15.6, 78.2); ALE = (36.9, 36.0); LIB = (35.9, 33.9); MAR = (-6.8, 34.0)
 
 # ---------- scènes ----------
 @shot(0)
 def hook(img, t, a, dur):
-    d = dark(img, t, floor=338, glow=.75, speed=70)
-    steelbox(img, 40, 222, 176, 330, open_=True)
-    alive = since(t, 'p0', 'vivant', -.2)
-    split = since(t, 'p0', 'mort', -.2)
-    u = ease(split/.6) if split > 0 else 0
-    if u > 0: ghost(img, 108+34*u, 322, 1.25, t, .5*u)
-    cat(img, 108-30*u, 322, 1.25, t)
+    boom = since(t, 'p0', 'du', -.2)
+    mountain(img, t, open_=ease(since(t, 'p0', 'cache', -.2)/1.2))
+    if boom > 0:
+        r = random.Random(3)
+        for i in range(int(60*clamp(boom/3.5))):
+            x = 108+(r.random()-.5)*170; y = 372-r.random()*44*clamp(boom/3.5); sphere(img, x, y, 4, RAMP_ICE if i % 2 else RAMP_BLUE)
     def ov(o):
-        if t < A('p0', 'ce', -.2):
-            o.punch([('UN CHAT', 150, False), ('MORT', 230, True), ('ET VIVANT', 140, False)], a+.5, y=170)
+        if t < A('p0', 'du', -.2):
+            o.punch([('SOUS LA GLACE', 130, False), ('NOTRE', 150, False), ('SURVIE', 220, True)], a+.5, y=160)
         else:
-            titles(o, t, (A('p0', 'ce', -.2), "Pas une *blague*"), (A('p0', 'idees', -.4), "Une idée *célèbre*"))
-            o.card('TOUTE LA', 'PHYSIQUE', 540, 470, since(t, 'p0', 'physique', -.2))
+            titles(o, t, (A('p0', 'du', -.2), "Blé, riz, *maïs*"), (A('p0', 'des', -.2), "Des *graines*"))
+            o.card('DES CENTAINES DE', 'MILLIONS', 540, 470, since(t, 'p0', 'centaines', -.2))
     return ov
 
 @shot(A('p1'))
-def atomes(img, t, a, dur):
-    d = dark(img, t, glow=.55)
-    z = since(t, 'p1', 'atomes', -.3)
-    atom(img, 108, 250, 17+5*ease(z/.8 if z > 0 else 0), t)
-    reg = since(t, 'p1', 'suivent', -.2)
-    if reg > 0:
-        for i, (x, y) in enumerate(((34,160),(184,176),(40,330),(176,338))):
-            if reg-i*.25 > 0: atom(img, x+math.sin(t*2+i)*4, y+math.cos(t*1.7+i)*5, 6, t+i)
+def carte(img, t, a, dur):
+    mi = since(t, 'p1', 'a', -.2)
+    cam = camlerp((14, 70, 3.0), (15, 74, 3.3), a/max(2.0, dur*.55))
+    d = draw_map(img, cam, fills={'Norway': (58,122,222)}, atlas=C50); p = cam(*SVA)
+    pin(d, p[0], p[1], t, WHITE)
+    u = clamp(mi/1.2)
+    if u > 0: dashed(d, [cam(16, 69), p, (p[0], max(122, p[1]-40))], WHITE, u, on=4, off=3, width=2, phase=-t*12)
     def ov(o):
-        titles(o, t, (A('p1'), "Tout commence en *1935*"), (A('p1', 'des', -.2), "Le monde des *atomes*"), (A('p1', 'suivent', -.2), "Des règles *étranges*"))
-        if z < 0: o.punch([('1935', 260, True)], a-.3, y=420)
+        titles(o, t, (A('p1'), "Le *Svalbard*"), (A('p1', 'a', -.2), "Vers le *pôle Nord*"), (A('p1', 'cest', -.2), "La *réserve mondiale*"))
+        o.tag('SVALBARD', full(p), (300, p[1]*5+40), since(t, 'p1', 'svalbard', -.2))
+        o.tag('NORVÈGE', full(cam(12, 65)), (260, 1500), since(t, 'p1', 'norvege', -.2))
+        o.pix('PÔLE NORD', 760, 620, 4, ICE, mi-.6)
+        o.card('OUVERTE EN', '2008', 540, 470, since(t, 'p1', '2008', -.2))
     return ov
 
 @shot(A('p2'))
-def deux(img, t, a, dur):
-    d = dark(img, t, floor=334, glow=.5)
-    two = since(t, 'p2', 'deux', -.3); mes = since(t, 'p2', 'mesure', -.4); pick = since(t, 'p2', 'choisit', -.2)
-    u = ease(two/.8) if two > 0 else 0; v = ease(pick/.5) if pick > 0 else 0
-    xl, xr = 108-48*u, 108+48*u
-    if v > 0: xl = lerp(xl, 108, v)
-    if v < 1:
-        base = img.copy(); sphere(base, xr, 252+math.sin(t*3+2)*5*u, 26, RAMP_ICE); img.paste(Image.blend(img, base, (1-v)*(1 if u < .2 else .5+.4*abs(math.sin(t*4)))))
-    base = img.copy(); sphere(base, xl, 252+math.sin(t*3)*5*u*(1-v), 26+4*v, RAMP_BLUE); img.paste(Image.blend(img, base, 1 if u < .2 or v > .5 else .55+.45*abs(math.cos(t*4))))
-    d = ImageDraw.Draw(img)
-    if mes > 0:
-        y = lerp(130, 172, ease(mes/.6))
-        d.ellipse([78, y-16, 138, y+16], fill=(226,240,255), outline=INK, width=2); sphere(img, 108+(math.sin(t*2)*6 if pick < 0 else 0), y, 12, RAMP_BLUE); d = ImageDraw.Draw(img)
-        d.ellipse([104, y-5, 110, y+1], fill=WHITE)
-        for k in range(9): d.line([108+(k-4)*4, y+18, 108+(k-4)*13, y+52], fill=(90,150,240))
+def porte(img, t, a, dur):
+    der = since(t, 'p2', 'derriere', -.2)
+    if der < 0:
+        mountain(img, t)
+        d = ImageDraw.Draw(img); person(d, 70, 326, 1.2, rim=ICE)
+    else:
+        cutaway(img, t, depth=der/max(1.0, A('p2', '130', .3)-A('p2', 'derriere')), lights=0, boxes=False)
     def ov(o):
-        titles(o, t, (A('p2'), "Une *particule*"), (A('p2', 'deux', -.3), "*Deux états* en même temps"), (A('p2', 'mesure', -.4), "On la *mesure*..."), (A('p2', 'choisit', -.2), "Elle *choisit*"))
-        o.card('ÉTAT', 'A', 230, 1560, two if pick < 0 else 0); o.card('ÉTAT', 'B', 850, 1560, two-.3 if pick < 0 else 0)
-        o.card('UN SEUL', 'RÉSULTAT', 540, 1560, pick-.3)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1650, 4, GREY, a-.3)
+        titles(o, t, (A('p2'), "De *l'extérieur*..."), (A('p2', 'derriere', -.2), "*Derrière* la porte"))
+        o.card('JUSTE UNE', 'PORTE', 540, 470, since(t, 'p2', 'porte', -.2) if der < 0 else 0)
+        n = int(130*clamp(der/max(1.0, A('p2', '130', .3)-A('p2', 'derriere'))))
+        if der > 0:
+            o.pix(f'{n} M', 540, 480, 13, WHITE, 1)
+            o.pix('DANS LA MONTAGNE', 540, 590, 5, ICE, since(t, 'p2', 'metres', -.2))
+            o.pix('SCHÉMA SIMPLIFIÉ', 270, 760, 3, GREY, der)
     return ov
 
 @shot(A('p3'))
-def lettres(img, t, a, dur):
-    d = dark(img, t, floor=322, glow=.45, speed=30)
-    ein = since(t, 'p3', 'einstein', -.3); me = since(t, 'p3', 'il', -.2)
-    for x, show in ((40, 9), (178, ein)):
-        if show <= 0: continue
-        person(d, x, 300, 2.6, rim=ICE); rect(img, x-32, 296, x+32, 308, RAMP_BLUE, 3); d = ImageDraw.Draw(img)
-        d.line([x-24, 308, x-24, 350], fill=(40,74,140), width=3); d.line([x+24, 308, x+24, 350], fill=(40,74,140), width=3)
-        d.rectangle([x-10, 289, x+10, 296], fill=(226,240,255))
-    if me > 0:
-        for k in range(3):
-            u = (me*.45+k/3) % 1; x = lerp(50, 166, u if k % 2 == 0 else 1-u); y = 232-math.sin(u*math.pi)*52+k*10
-            rect(img, x-13, y-9, x+13, y+9, RAMP_ICE, 3, 2); d = ImageDraw.Draw(img); d.line([x-12, y-8, x, y+1, x+12, y-8], fill=(36,70,140))
+def salles(img, t, a, dur):
+    stop = since(t, 'p3', 'machines', -.2); cold = since(t, 'p3', 'moins', -.2)
+    lights = 0 if stop > .4 else clamp(a/1.6)*3.2
+    d = cutaway(img, t, lights=lights)
+    x = 70; rect(img, x-7, 276, x+7, 338, RAMP_ICE, 3, 6); sphere(img, x, 338, 11, RAMP_BLUE); d = ImageDraw.Draw(img)
+    lvl = lerp(284, 322, ease(cold/1.2)) if cold > 0 else 284
+    d.rectangle([x-2, lvl, x+2, 334], fill=(36,110,240))
+    if stop > 0:
+        r = random.Random(6)
+        for i in range(int(22*clamp(since(t, 'p3', 'sol', -.2)/1.5))):
+            px, py = 118+r.random()*92, 224+r.random()*150
+            for k in range(3):
+                an = k*1.047; d.line([px-math.cos(an)*4, py-math.sin(an)*4, px+math.cos(an)*4, py+math.sin(an)*4], fill=WHITE)
     def ov(o):
-        titles(o, t, (A('p3'), "Il trouve ça *absurde*"), (A('p3', 'il', -.2), "Des *lettres*"), (A('p3', 'einstein', -.3), "Einstein *se méfie*"))
-        o.tag('SCHRÖDINGER', full((40, 214)), (290, 700), since(t, 'p3', 'schrodinger', -.2))
-        o.tag('EINSTEIN', full((178, 214)), (830, 820), ein)
+        titles(o, t, (A('p3'), "*Trois* grandes salles"), (A('p3', 'il', -.2), "Il y fait *froid*"), (A('p3', 'et', -.2), "Et en cas de *panne* ?"))
+        o.card('TEMPÉRATURE', '-18 °C', 540, 470, cold if stop < 0 else 0)
+        o.card('', 'MACHINES À L\'ARRÊT', 540, 440, stop, size=50)
+        o.card('LE SOL GELÉ', 'GARDE LE FROID', 540, 590, since(t, 'p3', 'sol', -.2), size=50)
+        o.pix('SCHÉMA SIMPLIFIÉ', 270, 760, 3, GREY, a-.3)
     return ov
 
-def scene_box(img, t, n, decay=0.0, detect=0, fall=0.0, broken=0.0, catdim=0.0):
-    """La boîte et ses objets (n : nombre d'objets visibles : chat, atome, détecteur, marteau, flacon)."""
-    d = dark(img, t, floor=346, glow=.55, speed=30)
-    steelbox(img, 12, 186, 204, 338)
-    if n >= 1: cat(img, 46, 328, 1.05, t)
-    if catdim > 0:
-        base = img.copy(); ImageDraw.Draw(base).rectangle([12, 186, 90, 338], fill=(3,7,18)); img.paste(Image.blend(img, base, clamp(catdim)*.8))
-    if n >= 2:
-        if decay < .5: atom(img, 176, 224, 8, t)
-        else:
-            d = ImageDraw.Draw(img)
-            for k in range(10):
-                an = k/10*6.283; q = 6+((t*40+k*3) % 18); d.line([176, 224, 176+math.cos(an)*q, 224+math.sin(an)*q], fill=WHITE if k % 2 else ICE)
-            sphere(img, 176, 224, 5)
-    if n >= 3: detector(img, 176, 298, detect, t)
-    if n >= 4: hammer(img, 146, 298, fall)
-    if n >= 5: flask(img, 116, 324, broken, t)
-
 @shot(A('p4'))
-def boite(img, t, a, dur):
-    ws = [since(t, 'p4', w, -.2) for w in ('chat', 'atome', 'detecteur', 'marteau', 'flacon')]
-    scene_box(img, t, sum(1 for v in ws if v > 0))
+def rayons(img, t, a, dur):
+    aisle(img, t, clamp(a/max(2.0, A('p4', 'et', -.2)-A('p4'))))
+    place = since(t, 'p4', 'reste', -.2)
     def ov(o):
-        titles(o, t, (A('p4'), "Imagine une *boîte*"), (A('p4', 'dedans', -.2), "Dedans, il y a..."))
-        for v, (name, anc, at) in zip(ws, (('CHAT', (230, 1310), (240, 1040)), ('ATOME', (880, 1110), (860, 850)), ('DÉTECTEUR', (880, 1470), (860, 1610)), ('MARTEAU', (730, 1380), (640, 1060)), ('POISON', (580, 1500), (470, 1220)))):
-            o.tag(name, anc, at, v)
-        o.pix('EXPÉRIENCE IMAGINÉE', 540, 470, 5, ICE, a-.5)
+        titles(o, t, (A('p4'), "*Aujourd'hui*"), (A('p4', 'venus', -.2), "Presque *tous les pays*"), (A('p4', 'et', -.2), "Et il reste *de la place*"))
+        n = int(1400000*ease(a/max(1.0, A('p4', 'million', .2)-A('p4'))))
+        o.pix(f'{n:,}'.replace(',', ' '), 540, 440, 11, WHITE, 1)
+        o.pix("ÉCHANTILLONS DE GRAINES", 540, 540, 5, ICE, since(t, 'p4', 'dechantillons', -.3))
+        if place > 0:
+            x0, y0 = 140, 1560; o.d.rectangle([x0, y0, x0+800, y0+60], outline=WHITE+(255,), width=6, fill=(5,8,18,230))
+            o.d.rectangle([x0+8, y0+8, x0+8+784*.31*ease(place/.8), y0+52], fill=ICE+(255,))
+            o.pix('PLACE TOTALE : 4,5 MILLIONS', 540, 1650, 4, WHITE, place-.3)
     return ov
 
 @shot(A('p5'))
-def chaine(img, t, a, dur):
-    desi = since(t, 'p5', 'desintegrer', -.3); sin = since(t, 'p5', 'sinon', -.2)
-    det = since(t, 'p5', 'detecteur', -.2); mar = since(t, 'p5', 'marteau', -.2); cas = since(t, 'p5', 'casse', -.2); mort = since(t, 'p5', 'meurt', -.3)
-    if sin < 0: scene_box(img, t, 5, decay=1 if desi > .2 else 0, detect=det > 0, fall=mar/.5 if mar > 0 else 0, broken=cas/.8 if cas > 0 else 0, catdim=mort/.8 if mort > 0 else 0)
-    else: scene_box(img, t, 5)
+def danger(img, t, a, dur):
+    burn = since(t, 'p5', 'bruler', -.2); flood = since(t, 'p5', 'inondees', -.2); war = since(t, 'p5', 'guerre', -.3)
+    d = dark(img, t, glow=.5, speed=25)
+    d.rectangle([0, 330, W, H], fill=(6,12,28))
+    bank(img, 108, 334, t)
     d = ImageDraw.Draw(img)
-    if a < A('p5', 's', -.2)-A('p5'): clock(d, 108, 140, 26, 12, 60*clamp(a/max(1, A('p5', 'latome', -.2)-A('p5'))))
+    if burn > 0 and flood < 0:
+        for x in (60, 92, 132, 164):
+            for i in range(6):
+                u = (t*1.3+i/6+x*.13) % 1; sphere(img, x+math.sin(t*7+i)*4, 280-u*62, 9*(1-u)+2, RAMP_ICE if i % 2 else RAMP_BLUE)
+        d = ImageDraw.Draw(img); smoke(d, 120, 220, t, n=9, rise=90, spread=30, size=10)
+    if flood > 0:
+        h = 52*ease(flood/.9) if war < 0 else 52*(1-clamp(war/.6))
+        if h > 1:
+            pts = [(x, 336-h+math.sin(x/9+t*4)*3) for x in range(0, W+6, 6)]
+            d.polygon(pts+[(W,H),(0,H)], fill=(36,86,170)); d.line(pts, fill=WHITE)
+    if war > 0:
+        d = ImageDraw.Draw(img)
+        for pts in (((70,268),(84,290),(76,306),(90,334)), ((140,270),(128,292),(142,310),(132,334))): d.line(pts, fill=INK, width=4)
+        for x in (78, 138): smoke(d, x, 268, t+x, n=10, col=(90,110,160), rise=100, spread=22, size=11)
     def ov(o):
-        titles(o, t, (A('p5'), "En *une heure*..."), (A('p5', 's', -.2), "S'il se *désintègre*"), (A('p5', 'sinon', -.2), "*Sinon*, il vit"))
-        o.card('UNE CHANCE SUR', 'DEUX', 540, 470, since(t, 'p5', 'chance', -.2) if desi < 0 else 0)
-        o.pix('1. DÉTECTEUR', 540, 420, 6, ICE, det if mar < 0 and sin < 0 else 0)
-        o.pix('2. MARTEAU', 540, 420, 6, ICE, mar if cas < 0 and sin < 0 else 0)
-        o.pix('3. FLACON CASSÉ', 540, 420, 6, ICE, cas if mort < 0 and sin < 0 else 0)
-        o.card('', 'LE CHAT MEURT', 540, 450, mort if sin < 0 else 0)
-        o.card('', 'LE CHAT VIT', 540, 450, sin)
-        o.pix('EXPÉRIENCE IMAGINÉE', 540, 1650, 4, GREY, a-.3)
+        titles(o, t, (A('p5'), "Mais *pourquoi* ?"), (A('p5', 'parce', -.2), "Des *banques de graines*"), (A('p5', 'bruler', -.2), "Le *feu*"), (A('p5', 'etre', -.2), "L'eau"), (A('p5', 'ou', -.2), "La *guerre*"))
+        o.card('CHAQUE PAYS A', 'SES RÉSERVES', 540, 470, since(t, 'p5', 'chaque', -.2) if burn < 0 else 0)
     return ov
 
 @shot(A('p6'))
-def fermee(img, t, a, dur):
-    d = dark(img, t, floor=348, glow=.6, speed=20)
-    donc = since(t, 'p6', 'donc', -.2); aussi = since(t, 'p6', 'aussi', -.4)
-    if donc < 0:
-        steelbox(img, 44, 236, 172, 334, open_=False)
-        u = .5+.5*math.sin(t*4)
-        base = img.copy(); atom(base, 82, 172, 10, t); img.paste(Image.blend(img, base, .45+.55*u))
-        base = img.copy(); sphere(base, 138, 172, 12, RAMP_DARK); d2 = ImageDraw.Draw(base)
-        for k in range(10):
-            an = k/10*6.283; d2.line([138, 172, 138+math.cos(an)*22, 172+math.sin(an)*22], fill=ICE)
-        img.paste(Image.blend(img, base, .45+.55*(1-u)))
+def coffre(img, t, a, dur):
+    bk = since(t, 'p6', 'ca', -.2)
+    if bk < 0:
+        cam = camlerp((10, 38, .85), (14, 46, 1.0), a/3.0); d = draw_map(img, cam, atlas=C50); p = cam(*SVA)
+        for k, ll in enumerate(((-99,19), (-77,-12), (37,-1), (78,20), (105,34), (-90,15), (8,9))):
+            u = clamp((a-.2-k*.25)/1.6)
+            if u <= 0: continue
+            q = cam(*ll); m = ((p[0]+q[0])/2, (p[1]+q[1])/2-26)
+            dashed(d, [q, m, p], ICE if k % 2 else WHITE, u, on=4, off=3, width=2)
+            x, y = (lerp(q[0], m[0], u*2), lerp(q[1], m[1], u*2)) if u < .5 else (lerp(m[0], p[0], u*2-1), lerp(m[1], p[1], u*2-1))
+            seedbox(img, x, y, .42); d = ImageDraw.Draw(img)
     else:
-        steelbox(img, 24, 200, 192, 334)
-        u = ease(donc/.8)
-        cat(img, 108-40*u, 322, 1.3, t)
-        ghost(img, 108+40*u, 322, 1.3, t, .25+.35*abs(math.sin(t*2)))
+        d = dark(img, t, floor=346, glow=.7, speed=25)
+        box(img, lambda d: d.ellipse([28, 170, 188, 330], fill=255), RAMP_BLUE, 14)
+        box(img, lambda d: d.ellipse([46, 188, 170, 312], fill=255), RAMP_DARK, 9)
+        d = ImageDraw.Draw(img); an = ease((bk-.3)/1.4)*4.7
+        for k in range(4):
+            b = an+k*1.571; tube(img, (108, 250), (108+math.cos(b)*46, 250+math.sin(b)*46), 4, RAMP_ICE); sphere(img, 108+math.cos(b)*46, 250+math.sin(b)*46, 7, RAMP_ICE)
+        sphere(img, 108, 250, 15, RAMP_ICE)
+        for i, x in enumerate((60, 108, 156)):
+            if since(t, 'p6', 'boites', -.2)-i*.3 > 0: seedbox(img, x, 370, 1.2)
     def ov(o):
-        titles(o, t, (A('p6'), "Personne ne *regarde*"), (A('p6', 'donc', -.2), "Alors le *chat* aussi ?"))
-        o.pix('DÉSINTÉGRÉ ?', 540, 640, 6, ICE, since(t, 'p6', 'latome', -.2) if donc < 0 else 0)
-        o.pix('OUI ET NON', 540, 730, 8, WHITE, since(t, 'p6', 'deux', -.3) if donc < 0 else 0)
-        o.card('MORT ET VIVANT', 'EN MÊME TEMPS', 540, 480, aussi)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1660, 4, GREY, a-.3)
+        titles(o, t, (A('p6'), "Ils envoient un *double*"), (A('p6', 'ca', -.2), "Comme un *coffre*"), (A('p6', 'les', -.2), "Ça reste *à eux*"))
+        o.card('LE PAYS QUI DÉPOSE', 'RESTE PROPRIÉTAIRE', 540, 460, since(t, 'p6', 'restent', -.2), size=54)
     return ov
 
 @shot(A('p7'))
-def absurde(img, t, a, dur):
-    d = dark(img, t, floor=330, glow=.55)
-    no = since(t, 'p7', 'peut', -.2); manque = since(t, 'p7', 'manque', -.2)
-    cat(img, 72, 324, 1.5, t); ghost(img, 148, 324, 1.5, t, .5)
-    d = ImageDraw.Draw(img)
-    if no > 0:
-        cross(d, 108, 270, 52*pop(no/.35), WHITE, 7)
-    if manque > 0:
-        for i, (x, y) in enumerate(((48,156),(84,156),(120,156),(156,156))):
-            if i == 2:
-                d.rectangle([x-15, y-15, x+15, y+15], outline=WHITE if int(t*3) % 2 else (58,122,222), width=2)
-            else: rect(img, x-16, y-16, x+16, y+16, RAMP_BLUE, 4); d = ImageDraw.Draw(img)
+def alep(img, t, a, dur):
+    syr = since(t, 'p7', 'en', -.2); ble = since(t, 'p7', 'ble', -.3)
+    if ble < 0:
+        cam = camlerp((24, 38, 3.2), (37.4, 35.4, 13), syr/2.0 if syr > 0 else 0)
+        d = draw_map(img, cam, fills={'Syria': (58,122,222)}); p = cam(*ALE)
+        if syr > 1.0: pin(d, p[0], p[1], t, WHITE)
+    else:
+        d = dark(img, t, floor=344, glow=.7, speed=20)
+        for x, key in ((48, 'ble'), (108, 'dorge'), (168, 'lentilles')):
+            g = since(t, 'p7', key, -.3)
+            if g <= 0: continue
+            if key == 'lentilles':
+                wheat(img, x, 344, t, .7, clamp(g/.8))
+                for i in range(7): sphere(img, x-18+i*6, 338-(i % 2)*6, 7*clamp((g-i*.08)/.3)+.5, RAMP_BLUE)
+            else: wheat(img, x, 344, t, 1.5 if key == 'ble' else 1.25, clamp(g/.8))
     def ov(o):
-        titles(o, t, (A('p7'), "C'était *son but*"), (A('p7', 'un', -.2), "*Impossible* !"), (A('p7', 'il', -.2), "Il manque *une pièce*"))
-        o.pix('?', 600, 780, 18, WHITE, manque-.3)
+        titles(o, t, (A('p7'), "Un jour, il faut *l'ouvrir*"), (A('p7', 'en', -.2), "En *Syrie*"), (A('p7', 'ble', -.3), "Des graines *précieuses*"))
+        if ble < 0:
+            o.punch([('LE COFFRE', 120, False), ("S'OUVRE", 170, True)], since(t, 'p7', 'ouvrir', -.2) if syr < 0 else 0, y=1350)
+            if syr > 1.2: o.tag('ALEP', full(cam(*ALE)), (760, 640), syr-1.2)
+        o.pix('BLÉ', 240, 620, 8, WHITE, ble); o.pix('ORGE', 540, 700, 8, WHITE, since(t, 'p7', 'dorge', -.2)); o.pix('LENTILLES', 830, 800, 6, WHITE, since(t, 'p7', 'lentilles', -.2))
     return ov
 
 @shot(A('p8'))
-def tete(img, t, a, dur):
-    d = dark(img, t, glow=.45, speed=25)
-    poly(img, [(20,384),(26,344),(56,322),(60,300),(46,286),(40,258),(30,248),(42,232),(44,206),(62,184),(96,180),(120,200),(124,232),(112,266),(100,284),(102,316),(136,344),(146,384)], RAMP_DARK, 14)
-    tete_ = since(t, 'p8', 'elle', -.2)
+def sortie(img, t, a, dur):
+    out = since(t, 'p8', 'des', -.2)
+    mountain(img, t, open_=ease(out/.8) if out > 0 else 0, dx=0)
     d = ImageDraw.Draw(img)
-    for i, (x, y, r) in enumerate(((112,190,5),(126,174,8))):
-        if tete_-i*.2 > 0: sphere(img, x, y, r, RAMP_ICE)
-    if tete_-.4 > 0:
-        for x, y, r in ((142,150,30),(176,160,28),(160,132,28),(128,160,22),(186,142,20)): sphere(img, x, y, r, RAMP_ICE)
-        steelbox(img, 134, 140, 182, 178); cat(img, 158, 176, .5, t)
+    if out > 0:
+        for i in range(5):
+            u = clamp((out-.5-i*.55)/1.8)
+            if u <= 0: continue
+            x = 108+u*(70-i*30); y = 320+u*(44-(i % 2)*16); person(d, x+17, y, 1.1, step=math.sin(t*8+i), rim=ICE); seedbox(img, x, y-10, .8); d = ImageDraw.Draw(img)
     def ov(o):
-        titles(o, t, (A('p8'), "*Rassure-toi*"), (A('p8', 'elle', -.2), "Seulement *dans la tête*"))
-        o.card('CETTE EXPÉRIENCE', 'JAMAIS FAITE', 540, 480, since(t, 'p8', 'personne', -.2))
+        titles(o, t, (A('p8'), "La *guerre*"), (A('p8', 'en', -.2), "*2015*"), (A('p8', 'des', -.2), "Des boîtes *ressortent*"))
+        o.card('LES SCIENTIFIQUES', 'BLOQUÉS', 540, 470, since(t, 'p8', 'ne', -.2) if out < 0 and since(t, 'p8', 'en') < 0 else 0)
+        o.punch([('1re FOIS', 190, True)], since(t, 'p8', 'premiere', -.2), y=400)
     return ov
-
-def pair(img, t, collapse, r=30):
-    u = ease(collapse)
-    base = img.copy(); sphere(base, 108-26*(1-u), 250, r, RAMP_BLUE); img.paste(Image.blend(img, base, max(u, .55+.45*abs(math.sin(t*3)))))
-    if u < 1:
-        base = img.copy(); sphere(base, 108+26*(1-u), 250, r, RAMP_ICE); img.paste(Image.blend(img, base, (1-u)*(.55+.45*abs(math.cos(t*3)))))
 
 @shot(A('p9'))
-def fragile(img, t, a, dur):
-    d = dark(img, t, floor=334, glow=.55)
-    air = since(t, 'p9', 'lair', -.2); lum = since(t, 'p9', 'lumiere', -.2); gone = since(t, 'p9', 'disparait', -.2)
-    pair(img, t, gone/.6 if gone > 0 else 0)
-    d = ImageDraw.Draw(img)
-    if air > 0:
-        r = random.Random(8)
-        for i in range(12):
-            u = (t*.5+r.random()) % 1; an = r.random()*6.283; q = lerp(110, 42, u)
-            sphere(img, 108+math.cos(an)*q, 250+math.sin(an)*q, 4, RAMP_DARK)
+def replante(img, t, a, dur):
+    pl = since(t, 'p9', 'ou', -.3); back = since(t, 'p9', 'et', -.2)
+    if pl < 0 or back > 1.0:
+        cam = camlerp((14, 52, 1.9), (16, 55, 2.0), a/dur); d = draw_map(img, cam, atlas=C50, fills={'Lebanon': (226,240,255), 'Morocco': (58,122,222), 'Syria': (30,62,124)})
+        p = cam(*SVA)
+        for ll in (LIB, MAR):
+            q = cam(*ll); m = ((p[0]+q[0])/2+(14 if ll == LIB else -14), (p[1]+q[1])/2)
+            pts = [p, m, q] if back < 0 else [q, m, p]
+            u = clamp(a/1.8) if back < 0 else clamp((back-1.0)/1.8)
+            dashed(d, pts, WHITE, u, on=5, off=3, width=2)
+            x, y = (lerp(pts[0][0], m[0], u*2), lerp(pts[0][1], m[1], u*2)) if u < .5 else (lerp(m[0], pts[2][0], u*2-1), lerp(m[1], pts[2][1], u*2-1))
+            seedbox(img, x, y, .55); d = ImageDraw.Draw(img)
+    else:
+        night(img, t, bottom=(60,110,190), ymax=170); sphere(img, 172, 168, 17, RAMP_ICE)
+        poly(img, [(0,250),(70,228),(140,246),(216,230),(216,384),(0,384)], RAMP_DARK, 14)
         d = ImageDraw.Draw(img)
-    if lum > 0:
-        for k in range(4):
-            u = (t*1.2+k/4) % 1; x0 = -10+u*90; y0 = 120+k*14+u*90
-            d.line([x0, y0, x0+22, y0+22], fill=WHITE, width=2)
+        for k in range(-7, 8): d.line([108+k*9, 252, 108+k*44, H], fill=(36,70,140), width=2)
+        for j, y in enumerate((284, 320, 362)):
+            for i in range(5):
+                sprout(img, 24+i*42+(j % 2)*14, y, (.3+j*.12)*ease((pl+(back if back > 0 else 0)*.3-i*.15-j*.2)/1.0)+.02, t+i)
     def ov(o):
-        titles(o, t, (A('p9'), "La *réponse* d'aujourd'hui"), (A('p9', 'cet', -.2), "Un état *très fragile*"), (A('p9', 'au', -.2), "Au moindre *contact*"))
-        o.tag('AIR', full((160, 290)), (880, 1590), air)
-        o.tag('LUMIÈRE', full((56, 186)), (240, 640), lum)
-        o.card('ÉTAT DOUBLE', 'DISPARU', 540, 480, gone)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1660, 4, GREY, a-.3)
+        titles(o, t, (A('p9'), "Liban et *Maroc*"), (A('p9', 'ou', -.2), "On les *plante*"), (A('p9', 'et', -.2), "Puis elles *reviennent*"))
+        if pl < 0:
+            cam2 = camlerp((14, 52, 1.9), (16, 55, 2.0), a/dur)
+            o.tag('LIBAN', full(cam2(*LIB)), (860, 1600), since(t, 'p9', 'liban', -.2)); o.tag('MAROC', full(cam2(*MAR)), (240, 1620), since(t, 'p9', 'maroc', -.2))
+        o.card('DEUX ANS PLUS TARD', 'DE RETOUR', 540, 470, since(t, 'p9', 'nouvelles', -.2))
     return ov
 
-def _catpts():
-    base = Image.new('RGB', (W, H), (0, 0, 0)); cat(base, 108, 326, 1.9, 1.0, RAMP_ICE, eyes=False)
-    m = np.array(base).sum(2) > 60
-    return [(x-108, y-326) for y in range(150, 334, 7) for x in range(30+(y//7 % 2)*3, 190, 7) if m[y, x]]
-CATPTS = _catpts()
 @shot(A('p10'))
-def milliards(img, t, a, dur):
-    d = dark(img, t, floor=336, glow=.55)
-    touch = since(t, 'p10', 'touchent', -.3); fade_ = since(t, 'p10', 'sefface', -.2)
-    if fade_ < 1.2: ghost(img, 108, 326, 1.9, t, .35*(1-clamp(fade_/1.2)))
-    n = int(len(CATPTS)*clamp(a/max(1.0, A('p10', 'qui', -.3)-A('p10'))))
-    for i, (x, y) in enumerate(CATPTS[:n]): sphere(img, 108+x, 326+y+math.sin(t*5+i)*.8, 3.7, RAMP_BLUE if i % 3 else RAMP_ICE)
-    if touch > 0:
-        d = ImageDraw.Draw(img); r = random.Random(4)
-        for i in range(26):
-            u = (t*.8+r.random()) % 1; an = r.random()*6.283; q = lerp(120, 52, u); x, y = 108+math.cos(an)*q, 262+math.sin(an)*q*1.2
-            d.line([x, y, x+math.cos(an)*7, y+math.sin(an)*7], fill=WHITE)
+def alerte(img, t, a, dur):
+    w = since(t, 'p10', 'de', -.2); g = since(t, 'p10', 'puis', -.2)
+    cutaway(img, t, water=clamp(w/1.6), ice=clamp(g/.5))
+    d = ImageDraw.Draw(img)
+    hot = since(t, 'p10', 'chaleur', -.3)
+    if hot > 0 and g < 0:
+        sphere(img, 48, 172, 17, RAMP_ICE); d = ImageDraw.Draw(img)
+        for k in range(10):
+            an = k/10*6.283+t; d.line([48+math.cos(an)*22, 172+math.sin(an)*22, 48+math.cos(an)*30, 172+math.sin(an)*30], fill=WHITE, width=2)
     def ov(o):
-        titles(o, t, (A('p10'), "Un chat, c'est..."), (A('p10', 'qui', -.3), "Touché *sans arrêt*"), (A('p10', 'son', -.2), "Effacé *aussitôt*"))
-        o.card('DES MILLIARDS DE', "MILLIARDS D'ATOMES", 540, 470, since(t, 'p10', 'milliards', -.2) if touch < 0 else 0, size=58)
-        o.card('ÉTAT DOUBLE', 'EFFACÉ', 540, 470, fade_)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1660, 4, GREY, a-.3)
+        titles(o, t, (A('p10'), "Une *alerte*"), (A('p10', 'quavec', -.3), "La *chaleur*"), (A('p10', 'de', -.2), "De *l'eau* dans le tunnel"), (A('p10', 'puis', -.2), "Elle *gèle*"))
+        o.card('ON L\'APPREND EN', '2017', 540, 470, since(t, 'p10', '2017', -.2) if hot < 0 else 0)
+        o.pix('SCHÉMA SIMPLIFIÉ', 270, 760, 3, GREY, a-.3)
     return ov
 
 @shot(A('p11'))
-def haroche(img, t, a, dur):
-    d = dark(img, t, floor=334, glow=.4, speed=25)
-    piege = since(t, 'p11', 'piege', -.3); obs = since(t, 'p11', 'observe', -.2); nobel = since(t, 'p11', 'prix', -.3)
-    for sx, x in ((1, 26), (-1, 190)):
-        box(img, lambda d: d.ellipse([x-14, 196, x+14, 306], fill=255), RAMP_ICE, 8)
-        rect(img, x-sx*16-6, 300, x-sx*16+6, 338, RAMP_DARK, 3)
+def repare(img, t, a, dur):
+    fx_ = since(t, 'p11', 'norvege', -.2)
+    cutaway(img, t, water=1-clamp(fx_/1.0) if fx_ > 0 else 1, ice=1, fixed=fx_ > 1.0)
     d = ImageDraw.Draw(img)
-    amp = 26*(1-clamp(obs/3.5)) if obs > 0 else 26
-    for s in (1, -1):
-        pts = [(x, 251+s*math.sin((x-40)/136*math.pi*4)*amp*math.cos(t*4)) for x in range(40, 177, 3)]
-        d.line(pts, fill=(58,122,222) if s < 0 else ICE, width=1)
-    if piege > 0:
-        for k in range(4):
-            u = (t*.55+k/4) % 1; x = 40+136*(u*2 if u < .5 else 2-u*2); sphere(img, x, 251+(k-1.5)*12, 5, RAMP_ICE)
-    if nobel > 0:
-        d = ImageDraw.Draw(img); y = lerp(100, 160, ease(nobel/.5))
-        d.polygon([(96,y-36),(108,y-12),(120,y-36),(112,y-36),(108,y-28),(104,y-36)], fill=(58,122,222))
-        sphere(img, 108, y, 19, RAMP_ICE); d = ImageDraw.Draw(img); d.ellipse([96, y-12, 120, y+12], outline=(36,70,140), width=2)
+    if fx_ > 0 and fx_ < 3: person(d, 62, 290, .8, rim=WHITE)
+    ok = since(t, 'p11', 'touchees', -.2)
+    if ok > 0:
+        d.line([138,180,152,196,184,160], fill=WHITE, width=int(7*pop(ok/.35)))
     def ov(o):
-        titles(o, t, (A('p11'), "En petit, *ça marche*"), (A('p11', 'le', -.2), "*Serge Haroche*"), (A('p11', 'observe', -.2), "Il la voit *disparaître*"), (A('p11', 'il', -.2), "Récompensé"))
-        o.tag('MIROIR', full((26, 200)), (170, 880), piege)
-        o.pix('GRAINS DE LUMIÈRE', 540, 1600, 5, WHITE, since(t, 'p11', 'grains', -.2))
-        o.card('PRIX NOBEL', '2012', 540, 470, nobel-.3)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1665, 3, GREY, a-.3)
+        titles(o, t, (A('p11'), "Graines *intactes*"), (A('p11', 'depuis', -.2), "Une entrée *refaite*"))
+        o.card('MAINTENANT', 'ÉTANCHE', 540, 470, since(t, 'p11', 'etanche', -.3))
+        o.pix('SCHÉMA SIMPLIFIÉ', 270, 760, 3, GREY, a-.3)
     return ov
 
 @shot(A('p12'))
-def regard(img, t, a, dur):
-    d = dark(img, t, floor=346, glow=.6, speed=80)
-    look = since(t, 'p12', 'regarde', -.5)
-    steelbox(img, 52, 262, 164, 336, open_=False)
-    h = 6+22*ease(a/1.0)*(1 if look < 0 else 1+.25*ease(look/.4))
-    d = ImageDraw.Draw(img)
-    d.polygon([(56,180),(80,180-h),(108,180-h*1.25),(136,180-h),(160,180),(136,180+h),(108,180+h*1.25),(80,180+h)], fill=(226,240,255), outline=ICE)
-    sphere(img, 108+math.sin(t*1.4)*9*(1 if look < 0 else 0), 180, min(17, h), RAMP_BLUE); d = ImageDraw.Draw(img)
-    d.ellipse([104, 176, 112, 184], fill=INK); d.ellipse([110, 172, 114, 176], fill=WHITE)
-    def ov(o):
-        titles(o, t, (A('p12'), "Une question *ouverte*"), (A('p12', 'que', -.2), "Que se passe-t-il..."), (A('p12', 'au', -.2), "quand on *regarde* ?"))
-        o.punch([('?', 280, True)], look, y=400)
-    return ov
-
-@shot(A('p13'))
 def fin(img, t, a, dur):
-    d = dark(img, t, floor=336, glow=.8, speed=30)
-    steelbox(img, 86, 258, 190, 326, open_=True, ajar=.25+.45*ease(a/dur))
-    cat(img, 138, 318, .8, t)
-    d = ImageDraw.Draw(img); person(d, 38, 340, 2.6, rim=WHITE)
+    d = dark(img, t, floor=344, glow=.85, speed=30)
+    poly(img, [(56,346),(84,326),(108,322),(134,328),(160,346)], RAMP_DARK, 6)
+    sprout(img, 108, 326, 1.2+.8*ease(a/dur), t); snow(img, t, 40)
     def ov(o):
-        titles(o, t, (A('p13'), "Et *toi*..."))
-        o.card('', 'TU OUVRIRAIS ?', 540, 470, since(t, 'p13', 'tu', -.2))
+        titles(o, t, (A('p12'), "Et *toi*..."))
+        o.card('UNE SEULE PLANTE', 'LAQUELLE ?', 540, 470, since(t, 'p12', 'choisirais', -.3))
     return ov
 
 @cover
 def couverture(img):
-    d = dark(img, 1, floor=346, glow=.8)
-    steelbox(img, 40, 232, 176, 338); cat(img, 80, 328, 1.3, 1); ghost(img, 138, 328, 1.3, 1, .5)
-    return lambda o: title(o, 9, "Le chat de", "*Schrödinger*", size=130, y=560)
+    mountain(img, 1, open_=1)
+    return lambda o: title(o, 9, "La réserve", "*de graines*", size=130, y=480)
 
-SFX += [('hook', .1, 'Riser, 2 s, soft', .45), ('atomes', .2, 'Shimmer, medium, sparkle', .35), ('deux', .5, 'Morph', .5), ('lettres', .3, 'Paper slide', .6),
-        ('boite', .1, 'Box opening', .7), ('chaine', 0.6, 'Classic phone ring', 0), ('absurde', .4, 'Error, soft', .5),
-        ('fragile', .2, 'Dissolve', .5), ('haroche', 1.0, 'Ding, high', .4), ('regard', .2, 'Reverse whoosh, medium and soft', .5)]
+SFX += [('hook', 1.6, 'Shop door bell', 0), ('hook', .1, 'Cinematic metal hit, big', .45), ('carte', .1, 'Whoosh, slow and soft', .5),
+        ('salles', .2, 'Switch, heavy', .6), ('rayons', .2, 'Riser, 4 s, soft', .35), ('danger', 1.0, 'Rumble, medium', .7), ('coffre', 3.0, 'Lock, heavy', .7),
+        ('alep', 4.0, 'Shimmer, short, soft', .35), ('sortie', 2.0, 'Latch, heavy', .7), ('alerte', 3.5, 'Drips', .8), ('repare', 2.0, 'Success, soft', .4)]
 SFX[:] = [s for s in SFX if s[3] > 0]
 if __name__ == '__main__': main()
