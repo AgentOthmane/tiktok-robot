@@ -15,3 +15,4 @@
 - 30/12 : villes abandonnées (Centralia, Hashima, Plymouth, Wittenoom)
 - 30/12 : drames évitables (Bhopal, Rana Plaza, Aberfan, Seveso)
 - Et si la Lune disparaissait ? (science, 29/12/2026 19h00)
+- Point Nemo, l'endroit le plus isolé (géographie, 30/12/2026 09h30)
