@@ -373,5 +373,20 @@
    "totalTimeWatched": 22.33,
    "averageTimeWatched": 13.82
   }
+ },
+ "6b33c714ee76f8b08efc5ef7": {
+  "date": "2026-12-29T15:03:35.270Z",
+  "titre": "Et si la Lune disparaissait ?",
+  "maj": "2026-12-29T14:43:32.122Z",
+  "metrics": {
+   "reactions": 0,
+   "comments": 0,
+   "engagementRate": 0,
+   "views": 0,
+   "shares": 0,
+   "reach": 0,
+   "totalTimeWatched": 0,
+   "averageTimeWatched": 0
+  }
  }
 }
