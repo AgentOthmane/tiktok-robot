@@ -41,6 +41,9 @@ Il prime sur les sections de style plus anciennes (direction artistique du 28/12
 - Sous-titres mot à mot, un seul texte principal à la fois. Jamais de faux document présenté comme vrai.
 - Durée : 1 min 05 à 1 min 40 (remplace 1 min 30 à 2 min).
 
+## Couleurs (demandé le 29/12 : « fait les vidéos en bleu foncé et noir »)
+Toutes les vidéos : fonds noirs et bleu foncé, texte blanc, accent bleu clair. Remplace les anciennes palettes (rouge, parchemin, brun).
+
 ## Construire les plans (demandé le 28/12 : « des scènes qui n'ont pas de sens », plus réaliste et plus vivant)
 - Avant tout code, écrire le découpage : pour chaque phrase, l'image qui montre exactement ce qui est dit. Si l'image ne
   s'explique pas sans le son, la remplacer. Une idée par plan.
