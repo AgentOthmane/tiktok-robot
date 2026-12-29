@@ -1,73 +1,43 @@
 {
- "slug": "tuvalu-le-pays-face-a-la-mer",
- "publish_at": "2026-12-29 09:30",
- "mood": "triste",
- "cover_ms": 93789,
- "caption": "Tuvalu, le pays que la mer menace d'avaler\nNeuf petites îles du Pacifique, à deux mètres au-dessus de l'eau, préparent l'impensable.\n#tuvalu #geographie #monde #climat",
+ "slug": "frontieres-absurdes",
+ "mood": "mystere",
  "scenes": [
   [
-   "hook",
-   "Que fait un pays quand la mer menace de l'avaler ? C'est ce que vit Tuvalu, dans l'océan Pacifique."
+   "p0",
+   "Il existe sur Terre un endroit dont aucun pays ne veut. Et ce n'est même pas la frontière la plus bizarre."
   ],
   [
-   "where",
-   "Tuvalu, ce sont neuf petites îles de corail, entre Hawaï et l'Australie. Environ {11 000|onze mille} habitants."
+   "p1",
+   "Il s'appelle Bir Tawil, entre l'Égypte et le Soudan. Environ deux mille kilomètres carrés de désert, et personne pour les réclamer."
   ],
   [
-   "size",
-   "Toutes les terres réunies font à peine {26|vingt-six} kilomètres carrés."
+   "p2",
+   "Pourquoi ? Parce qu'il y a deux tracés de la frontière. Avec l'un, l'Égypte obtient près de la mer Rouge un territoire dix fois plus grand. Avec l'autre, c'est le Soudan."
   ],
   [
-   "low",
-   "En moyenne, le sol est à environ deux mètres au-dessus de la mer. Le point le plus haut ne dépasse pas cinq mètres."
+   "p3",
+   "Alors réclamer Bir Tawil, ce serait accepter le mauvais tracé, et perdre le gros morceau."
   ],
   [
-   "capital",
-   "Plus de la moitié des habitants vivent au même endroit, sur l'atoll de Funafuti, la capitale. Ici, pas de montagne où se réfugier."
+   "p4",
+   "Aux Pays-Bas, à Baarle, c'est tout l'inverse. La Belgique possède vingt-deux petits morceaux de terre au milieu du pays."
   ],
   [
-   "rise",
-   "Et la mer monte. Selon la {NASA|naza}, elle a gagné environ quinze centimètres en trente ans. Une fois et demie plus vite que la moyenne mondiale."
+   "p5",
+   "Et à l'intérieur de certains, il y a des morceaux néerlandais. La frontière traverse même des maisons : ton adresse dépend de ta porte d'entrée."
   ],
   [
-   "flood",
-   "Les grandes marées inondent des terres. Et l'eau salée s'infiltre dans les réserves d'eau douce."
+   "p6",
+   "Plus au nord, dans le détroit de Béring, deux îles se font face. La Grande Diomède est russe. La Petite est américaine."
   ],
   [
-   "future",
-   "La {NASA|naza} prévient : d'ici {2050|deux mille cinquante}, une grande partie du territoire pourrait se retrouver sous le niveau de la marée haute."
+   "p7",
+   "Moins de quatre kilomètres les séparent. Mais la ligne de changement de date passe entre elles, avec vingt et une heures de décalage. D'une île, tu regardes presque demain."
   ],
   [
-   "century",
-   "Et à la fin du siècle, sans nouvelles protections, il pourrait y avoir plus de cent jours d'inondation par an."
-  ],
-  [
-   "treaty",
-   "Alors, en {2023|deux mille vingt-trois}, Tuvalu signe un accord avec l'Australie. Chaque année, {280|deux cent quatre-vingts} personnes peuvent aller s'y installer."
-  ],
-  [
-   "ballot",
-   "Au premier tirage au sort, en {2025|deux mille vingt-cinq}, plus de {8 000|huit mille} personnes sont inscrites. La grande majorité du pays."
-  ],
-  [
-   "stay",
-   "Mais partir n'est pas la seule réponse. Sur place, on renforce les côtes et les bâtiments. Car pour ses habitants, cette terre, c'est leur langue, leurs ancêtres et toute leur histoire."
-  ],
-  [
-   "law",
-   "Tuvalu a aussi changé sa Constitution : le pays continuera d'exister, même si ses terres disparaissent."
-  ],
-  [
-   "digital",
-   "Et il veut devenir la première nation numérique, en recréant ses îles et sa culture dans un monde virtuel."
-  ],
-  [
-   "tv",
-   "Un détail étonnant : les adresses internet en point {TV|té vé} appartiennent à Tuvalu, et elles lui rapportent de l'argent."
-  ],
-  [
-   "end",
-   "Neuf petites îles au milieu du Pacifique, qui se préparent à rester un pays, même sans terre."
+   "p8",
+   "Et toi, tu savais qu'une terre pouvait n'appartenir à personne ?"
   ]
- ]
+ ],
+ "caption": "Les frontières les plus absurdes du monde\nUne terre dont personne ne veut, un village découpé en morceaux et deux îles séparées par une date.\n#geographie #frontieres #monde #carte"
 }
