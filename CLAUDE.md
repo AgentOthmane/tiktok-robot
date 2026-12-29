@@ -30,7 +30,7 @@ Règles validées par le propriétaire :
 - Scènes 3D avec plus de mouvement et moins de vide : premier plan, fond, objets et éléments animés dans chaque plan.
 - Aucun texte à l'écran hors du contenu de la vidéo. Pas d'images choquantes.
 - TikTok via Buffer, étiquette IA activée, 3 vidéos par jour aux créneaux 09h30 / 12h30 / 19h00 (Paris), demandé le 28/12,
-  et 2 carrousels aux créneaux 11h00 / 15h30, un entre chaque vidéo (demandé le 29/12, voir « Carrousels »).
+  Les carrousels ne sont plus publiés par le robot (demandé le 29/12 au soir, voir « Carrousels »).
 
 ## Style documentaire (validé le 29/12/2026 après essai, « parfait ») : modeles/documentaire.js
 Il prime sur les sections de style plus anciennes (direction artistique du 28/12, style 3D, couche documentaire, plans POV).
@@ -130,7 +130,7 @@ l'ancienne règle, et revient en arrière si les chiffres baissent. Une ou deux 
 de la chaîne de fabrication (voice.py, setup.sh, mix.py, workflows) sur une branche de test avant main.
 Ne changent jamais sans le propriétaire : faits vérifiés, aucune image choquante, étiquette IA tant que la voix est
 artificielle, rien de payant, aucun compte ni mot de passe, tout nouveau téléchargement de modèle ou de fichier (le proposer
-avec source et taille), rien copié chez les autres, 3 vidéos et 2 carrousels par jour au maximum (porté par le propriétaire le 29/12), et la présente liste.
+avec source et taille), rien copié chez les autres, 3 vidéos par jour au maximum, carrousels jamais publiés par le robot (29/12), et la présente liste.
 
 ### Première amélioration à faire : la voix Qwen
 Accord du propriétaire (28/12) pour Qwen3-TTS 1.7B VoiceDesign et Base. Référence : « qwen-test/qwen aigue 1.mp3 » sur la
@@ -138,7 +138,9 @@ branche test-qwen (texte et code de copie dans qwen-test/gen.py), sauf s'il choi
 en gardant les mots horodatés, tester sur une branche, puis passer sur main. En cas d'échec, garder « Tom A ».
 
 ## Carrousels (style validé par le propriétaire le 29/12/2026)
-2 par jour, 11h00 et 15h30 (Paris), un entre chaque vidéo. Après les 3 vidéos, préparer les créneaux du lendemain encore vides.
+Depuis le 29/12 au soir : le robot NE PUBLIE PLUS de carrousels (ni envoi à Buffer, ni créneau). Il en fabrique 5 par jour et
+envoie les images dans la discussion Claude du propriétaire, qui les enregistre et les publie lui-même avec de la musique.
+La livraison est faite par une tâche programmée de cette discussion ; la tâche « vidéos du lendemain » ne s'en occupe pas.
 - Un fichier carrousel/posts/AAAA-MM-JJ-HHMM.json par carrousel (modèle : les fichiers existants). Sujet « choquant », absent
   de sujets.md : titre « TOP 4 », 4 sujets, pour chacun une image avec son nom puis une image avec 3 courts paragraphes,
   et à la fin le logo (10 images, maximum de Buffer). Chaque fait vérifié avec des sources web.
@@ -150,10 +152,8 @@ en gardant les mots horodatés, tester sur une branche, puis passer sur main. En
   Une machine peut lâcher en route (vu le 29/12) : relancer les seuls jobs ratés avec
   gh api -X POST repos/AgentOthmane/tiktok-robot/actions/runs/{id}/rerun-failed-jobs
 - Contrôler AAAA-MM-JJ-HHMM/planche.jpg sur cette branche (texte lisible, pas de texte ni de déformation dans les peintures).
-  Image ratée : changer sa description et repousser. Puis programmer :
-  gh api repos/AgentOthmane/tiktok-robot/actions/workflows/carrousel.yml/dispatches -f ref=main -f 'inputs[post]=AAAA-MM-JJ-HHMM'
-- Vérifier que l'envoi a réussi. Jamais deux envois pour le même créneau.
-- La file gratuite de Buffer est limitée à 10 posts programmés : ne préparer qu'un jour d'avance.
+  Image ratée : changer sa description et repousser.
+- Ne jamais lancer le job d'envoi (aucun dispatch du workflow « carrousel »).
 
 ## Résumé quotidien
 Chaque jour, écrire resumes/AAAA-MM-JJ.md (français simple, 15 lignes au plus, tutoiement) : chiffres, ce qui marche ou non,
