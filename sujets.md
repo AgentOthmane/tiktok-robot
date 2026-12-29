@@ -22,3 +22,4 @@
 - Les câbles sous-marins et les Tonga coupées d'internet (géopolitique/science, à la demande du propriétaire le 30/12, en essai, pas encore publié)
 - Le chat de Schrödinger (science, 31/12/2026 09h30, demandé par le propriétaire)
 - La réserve mondiale de graines du Svalbard (géographie, 31/12/2026 12h30, demandé par le propriétaire)
+- Le piège de Thucydide (géopolitique, 31/12/2026 19h00, demandé par le propriétaire)
