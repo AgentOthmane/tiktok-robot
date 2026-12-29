@@ -19,8 +19,9 @@ def A(p, word=None, off=0):
     """Instant d'un mot (ou du début d'un paragraphe)."""
     m = M[p]
     if word is None: return (0 if p == 'p0' else m['words'][0]['t']-.15) + off
-    for w in m['words']:
-        if norm(w['w']).startswith(norm(word)): return w['t']-.1+off
+    for same in (str.__eq__, str.startswith):        # le mot exact d'abord : « et » ne doit pas accrocher « États-Unis »
+        for w in m['words']:
+            if same(norm(w['w']), norm(word)): return w['t']-.1+off
     raise KeyError(p+' '+word)
 
 SHOTS = []; SFX = []; COVER_FN = []                                     # (début, nom, fonction)
