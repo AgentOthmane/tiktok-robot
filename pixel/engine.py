@@ -226,6 +226,18 @@ class Over:
                 self.d.text((x+4, yy+5), t, font=f, fill=(0,0,0,int(a*.7)), anchor='lm')
                 self.d.text((x, yy), t, font=f, fill=(ICE if acc else WHITE)+(a,), anchor='lm'); x += f.getlength(t)
             self.log('titre:'+''.join(t for t, _ in line), (x0, yy-size*.55, x, yy+size*.55))
+    def punch(self, lines, age, y=190):
+        """Titre choc : lignes (texte, taille, accent), très grandes, contour noir épais, arrivée en claquant."""
+        if age <= 0: return
+        for j, (text, size, acc) in enumerate(lines):
+            u = clamp((age-j*.12)/.2)
+            if u <= 0: y += size*1.08; continue
+            s = size
+            while font(s).getlength(text) > 1000: s -= 4
+            f = font(int(s*(1+.25*(1-ease(u))))); cy = y+size*.5
+            self.d.text((546, cy+10), text, font=f, fill=(0,0,0,int(180*u)), anchor='mm')
+            self.d.text((540, cy), text, font=f, fill=(ICE if acc else WHITE)+(int(255*u),), anchor='mm', stroke_width=7, stroke_fill=INK+(int(255*u),))
+            w = font(s).getlength(text); self.log('titre:'+text, (540-w/2, cy-s*.42, 540+w/2, cy+s*.42)); y += size*1.08
     def pix(self, text, cx, cy, scale=7, color=ICE, age=9, shadow=True, gap=1):
         if age <= 0: return
         n = int(len(text)*clamp(age/.45)+.999)                 # apparition lettre par lettre

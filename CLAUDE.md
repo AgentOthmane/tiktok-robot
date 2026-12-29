@@ -31,6 +31,10 @@ Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y re
   (cartes, globe, caméra, polices, cartouches). Au moins un plan nouveau dessiné pour le sujet, pas de décor recopié tel quel.
 - Aucun texte sur un autre : `python3 pixel_scene.py check` (n'affiche aucune ligne « PB »), puis regarder chk/*.jpg.
   Les schémas sont marqués « SCHÉMA SIMPLIFIÉ ». Chaque chiffre affiché est vérifié comme le texte.
+- Niveau visuel attendu (exemples envoyés par le propriétaire le 30/12) : dans chaque vidéo, au moins 6 plans avec un grand
+  sujet central en relief (pixel/fx.py : shaded, sphere, cluster, pen_hand ; dessiner de nouveaux sujets propres au thème),
+  faisceau de lumière (spotlight), traînées (streaks) et un titre choc avec un mot énorme sur l'accroche (o.punch).
+  Garder le bleu foncé et noir. S'inspirer de la méthode, ne rien recopier des exemples (dessins, logos, textes).
 - Voix : « Voix grave 4 » (choisie le 29/12, réglée dans voice.py, ne pas changer) : Qwen (voix/ref.mp3) rendue plus grave,
   débit 1,0 (plus posé, demandé le 30/12), secours « Tom A ». Prévoir assez de texte pour atteindre 1 min 35
   (280 à 330 mots ; mesuré le 30/12 : environ 2,7 mots par seconde, 266 mots = 1 min 38). Vidéo plus longue : même rythme de plans, donc plus de plans au total. Écrire comme on parle, 2 à 3 phrases enchaînées par scène.
