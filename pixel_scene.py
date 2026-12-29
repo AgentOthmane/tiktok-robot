@@ -6,6 +6,8 @@ from decors import *
 lerp = lambda a, b, u: a+(b-a)*u
 LOS = (-106.3, 35.88); OAK = (-84.27, 36.01); HAN = (-119.5, 46.6); TRI = (-106.47, 33.68); HIRO = (132.46, 34.39); NAGA = (129.87, 32.75)
 
+WASH = (-77.04, 38.9)
+
 def since(t, p, w, off=0):
     """Secondes écoulées depuis le mot : ce qui s'affiche suit la voix."""
     return t-A(p, w, off)
@@ -28,18 +30,29 @@ def atom_split(d, a, start):
 
 @shot(0)
 def hook(img, t, a, dur):
-    d = gridbg(img)
+    d = gridbg(img); z = .72+.28*ease(a/2.4)
     for k, an in enumerate((0, 60, 120)):
         pts = []
         for i in range(41):
-            q = i/40*6.283; x, y = math.cos(q)*86, math.sin(q)*30; c, s = math.cos(math.radians(an)), math.sin(math.radians(an))
+            q = i/40*6.283; x, y = math.cos(q)*86*z, math.sin(q)*30*z; c, s = math.cos(math.radians(an)), math.sin(math.radians(an))
             pts.append((108+x*c-y*s, 240+x*s+y*c))
         d.line(pts, fill=(70,130,230), width=2)
-        q = t*3+k*2; x, y = math.cos(q)*86, math.sin(q)*30; c, s = math.cos(math.radians(an)), math.sin(math.radians(an))
+        q = t*3+k*2; x, y = math.cos(q)*86*z, math.sin(q)*30*z; c, s = math.cos(math.radians(an)), math.sin(math.radians(an))
         d.ellipse([108+x*c-y*s-5, 240+x*s+y*c-5, 108+x*c-y*s+5, 240+x*s+y*c+5], fill=WHITE)
-    nucleus(d, 108, 240, 22)
+    nucleus(d, 108, 240, 22*z)
     def ov(o):
         title(o, a+.5, "Comment on a créé", "la *bombe atomique*", size=66)
+        o.card("L'HISTOIRE DU", 'PROJET SECRET', 540, 520, since(t, 'p0', 'bombe'))
+    return ov
+
+@shot(A('p0', 'tout'))
+def discovery(img, t, a, dur):
+    d = gridbg(img); nucleus(d, 108, 240, 30, 6)
+    x = 108+math.sin(a*2.2)*34*(1-clamp(a/1.8)); y = 240+math.cos(a*2.2)*18*(1-clamp(a/1.8))
+    d.ellipse([x-52, y-52, x+52, y+52], outline=ICE, width=5); d.line([x+37, y+37, x+78, y+88], fill=ICE, width=9)
+    def ov(o):
+        title(o, a, "Tout commence dans", "un *laboratoire*", size=64)
+        o.card('AU DÉPART', 'UNE DÉCOUVERTE', 540, 520, since(t, 'p0', 'decouverte'))
     return ov
 
 def skyline(d, n=9, lights=1.0, y=310):
@@ -55,6 +68,7 @@ def secretcity(img, t, a, dur):
     night(img, t, bottom=(34,70,140), ymax=200); d = ImageDraw.Draw(img); skyline(d, lights=clamp(since(t, 'p0', 'villes')/1.2))
     def ov(o):
         title(o, a, "Jusqu'à des *villes*", "secrètes", size=70)
+        o.card('CONSTRUITES', 'EN SECRET', 540, 520, since(t, 'p0', 'construites'))
     return ov
 
 @shot(A('p1'))
@@ -68,6 +82,7 @@ def lab(img, t, a, dur):
             u = (t*.8+k/3+i*.2) % 1; d.ellipse([x-3, 284-u*40, x+1, 288-u*40], outline=ICE)
     def ov(o):
         title(o, a, "Décembre *1938*", "en Allemagne", size=68)
+        o.card('DES CHIMISTES', 'ALLEMANDS', 540, 560, since(t, 'p1', 'chimistes', -.3))
     return ov
 
 @shot(A('p1', 'quon', -.3))
@@ -89,11 +104,23 @@ def energy(img, t, a, dur):
     return ov
 
 @shot(A('p2'))
+def scholars(img, t, a, dur):
+    d = gridbg(img)
+    d.rectangle([24, 130, 192, 228], fill=(10,22,48), outline=ICE, width=3)
+    for i, w in enumerate((120, 90, 140, 70)): d.line([40, 148+i*20, 40+w*clamp(a*1.1-i*.35), 148+i*20], fill=(150,200,255), width=2)
+    for i in range(3):
+        if a > i*.35: person(d, 52+i*56, 350, 2.2, rim=(150,200,255))
+    def ov(o):
+        title(o, a, "Des savants", "voient le *danger*", size=68)
+        o.card('ALERTE', 'DANGER', 540, 540, since(t, 'p2', 'danger'))
+    return ov
+
+@shot(A('p2', 'et', -.1))
 def danger(img, t, a, dur):
     cam = camlerp((10, 50, 3.4), (10.4, 51, 6), a/dur); d = draw_map(img, cam); x, y = cam(10.4, 51.2); pin(d, x, y, t, WHITE)
     def ov(o):
         title(o, a, "Et si les *nazis*", "en faisaient une arme ?", size=56)
-        o.tag('ALLEMAGNE', full((x, y)), (540, 1500), since(t, 'p2', 'nazis'))
+        o.tag('ALLEMAGNE', full((x, y)), (540, 1500), since(t, 'p2', 'nazis', -.4))
     return ov
 
 @shot(A('p2', 'aout', -.5))
@@ -107,19 +134,37 @@ def letter(img, t, a, dur):
         pts = [(96+i*3, y+160+math.sin(i*1.1)*6-i*.3) for i in range(int(20*s)+2)]; d.line(pts, fill=(10,20,44), width=2)
     def ov(o):
         title(o, a, "Août *1939*", "la lettre d'Einstein", size=64)
-        o.card('POUR', 'LE PRÉSIDENT', 540, 500, since(t, 'p2', 'president'))
+        o.card('SIGNÉE', 'EINSTEIN', 540, 500, since(t, 'p2', 'signe'))
+    return ov
+
+@shot(A('p2', 'pour', -.1))
+def washington(img, t, a, dur):
+    cam = camlerp((-95, 39, 3.0), (-79, 39, 7), a/dur); d = draw_map(img, cam); p = cam(*WASH)
+    pin(d, p[0], p[1], t, WHITE)
+    def ov(o):
+        title(o, a, "Une alerte pour", "la *Maison-Blanche*", size=64)
+        o.tag('WASHINGTON', full(p), (540, 1450), a)
+        o.card('POUR', 'LE PRÉSIDENT', 540, 520, since(t, 'p2', 'president'))
     return ov
 
 @shot(A('p3'))
+def later(img, t, a, dur):
+    cam = camlerp((-98, 39, 2.4), (-98, 39, 3.0), a/dur); d = draw_map(img, cam, fills={'United States of America': (60,120,220)})
+    def ov(o):
+        title(o, a, "Trois ans", "plus tard", size=88)
+        o.card('AUX', 'ÉTATS-UNIS', 540, 1500, since(t, 'p3', 'etats', -.2))
+    return ov
+
+@shot(A('p3', 'lancent', -.1))
 def folder(img, t, a, dur):
     d = gridbg(img)
     d.polygon([(34,150),(92,150),(104,166),(182,166),(182,314),(34,314)], fill=(30,60,130), outline=ICE)
     d.rectangle([34, 180, 182, 314], fill=(44,86,170), outline=ICE)
-    if since(t, 'p3', 'secret') > 0:
+    if since(t, 'p3', 'secret', -.5) > 0:
         d.rectangle([56, 226, 160, 262], fill=(8,14,30), outline=WHITE, width=3)
     def ov(o):
-        title(o, a, "Trois ans", "plus tard", size=88)
-        o.pix('SECRET', 540, 1190, 9, WHITE, since(t, 'p3', 'secret'))
+        title(o, a, "Un programme", "*secret*", size=84)
+        o.pix('SECRET', 540, 1190, 9, WHITE, since(t, 'p3', 'secret', -.5))
         o.card('NOM DE CODE', 'PROJET MANHATTAN', 540, 520, since(t, 'p3', 'manhattan', -.4))
     return ov
 
@@ -149,7 +194,7 @@ def stadium(img, t, a, dur):
 
 @shot(A('p4', 'une', -.2))
 def chain(img, t, a, dur):
-    d = gridbg(img); step = .55
+    d = gridbg(img); step = .85
     nodes = [(108, 150, 0)]
     for g in range(1, 4):
         for i in range(2**g): nodes.append((14+(i+.5)*188/2**g, 150+g*56, g))
@@ -173,11 +218,33 @@ def usa(img, t, a, dur, sites):
     return out
 
 @shot(A('p5'))
+def faster(img, t, a, dur):
+    d = gridbg(img); m = (a*a*90+a*40) % 60; clock(d, 108, 240, 70, int(a*a*1.5) % 12, m)
+    for i in range(5):
+        u = (a*1.6+i/5) % 1; y = 160+i*40; d.line([-20+u*60, y, 10+u*60, y], fill=ICE, width=2); d.line([230-u*60, y+14, 200-u*60, y+14], fill=ICE, width=2)
+    def ov(o):
+        title(o, a, "Tout", "*s'accélère*", size=92)
+    return ov
+
+@shot(A('p5', 'des', -.1))
+def rising(img, t, a, dur):
+    night(img, t, bottom=(34,70,140), ymax=200); d = ImageDraw.Draw(img); r = random.Random(8)
+    for i in range(8):
+        x = 8+i*26; h = r.randrange(40, 96)*ease(clamp(a*1.1-i*.12))
+        d.rectangle([x, 320-h, x+20, 320], fill=(14,28,60), outline=EDGE)
+        for wy in range(int(326-h), 312, 12): d.rectangle([x+6, wy, x+12, wy+5], fill=(150,200,255))
+    d.rectangle([0, 320, W, H], fill=(8,14,32))
+    def ov(o):
+        title(o, a, "De nouvelles villes", "*sortent de terre*", size=64)
+    return ov
+
+@shot(A('p5', 'oak', -.5))
 def sites(img, t, a, dur):
     pts = usa(img, t, a, dur, [('OAK RIDGE', OAK, A('p5', 'oak'), (850, 1420)), ('HANFORD', HAN, A('p5', 'hanford'), (270, 620))])
     def ov(o):
         title(o, a, "Des villes", "*secrètes*", size=84)
         for n, p, s, box in pts: o.tag(n, full(p), box, s)
+        o.card('ON Y PRODUIT', 'LE COMBUSTIBLE', 540, 520, since(t, 'p5', 'produit', -.2))
     return ov
 
 @shot(A('p5', 'los', -.5))
@@ -188,17 +255,20 @@ def alamos(img, t, a, dur):
         x = 14+i*34; d.rectangle([x, 318, x+26, 338], fill=(22,44,92), outline=ICE); d.polygon([(x-2,318),(x+13,306),(x+28,318)], fill=(34,64,124))
         d.rectangle([x+9, 324, x+16, 331], fill=(150,200,255))
     def ov(o):
-        title(o, a, "*Los Alamos*", "on fabrique la bombe", size=62)
+        title(o, a, "*Los Alamos*", "le laboratoire", size=68)
+        o.card('AU MILIEU', 'DU DÉSERT', 540, 520, since(t, 'p5', 'desert'))
+        o.card('ON Y FABRIQUE', 'LA BOMBE', 540, 1600, since(t, 'p5', 'fabrique'))
     return ov
 
 @shot(A('p6'))
 def crowd(img, t, a, dur):
-    d = gridbg(img); n = int(77*ease(a/2.2))
+    d = gridbg(img); n = int(77*ease(a/3.4))
     for i in range(n):
         x = 18+(i % 11)*18; y = 160+(i//11)*30
         person(d, x, y+22, .7, rim=(110,170,255))
     def ov(o):
         title(o, a, "Environ *130 000*", "personnes", size=68)
+        o.card('SUR UN SEUL', 'PROJET', 540, 520, since(t, 'p6', 'travaillent', -.2))
     return ov
 
 @shot(A('p6', 'et', -.2))
@@ -230,11 +300,21 @@ def desert(img, t, flash):
     return d
 
 @shot(A('p7'))
-def trinity(img, t, a, dur):
-    d = desert(img, t, 0); person(d, 40, 330, 1.2, rim=ICE); person(d, 62, 332, 1.2, rim=ICE)
+def newmexico(img, t, a, dur):
+    cam = camlerp((-101, 38, 4), (-103, 35.5, 5.5), a/dur); d = draw_map(img, cam); p = cam(*TRI); pin(d, p[0], p[1], t, WHITE)
     def ov(o):
         title(o, a, "*16 juillet* 1945", "premier essai", size=68)
-        o.pix('NOUVEAU-MEXIQUE', 540, 520, 6, ICE, since(t, 'p7', 'desert'))
+        o.tag('NOUVEAU-MEXIQUE', full(p), (540, 1500), a-.6)
+    return ov
+
+@shot(A('p7', 'au', -.1))
+def trinity(img, t, a, dur):
+    d = desert(img, t, .25*ease(a/dur)); u = ease(a/dur)
+    person(d, 16+30*u, 330, 1.2, rim=ICE, step=math.sin(a*7)); person(d, 38+30*u, 332, 1.2, rim=ICE, step=math.sin(a*7+2))
+    if int(a*3) % 2 == 0: d.ellipse([147, 230, 153, 236], fill=WHITE)
+    def ov(o):
+        title(o, a, "Au petit", "*matin*", size=88)
+        o.card('DANS LE', 'DÉSERT', 540, 520, since(t, 'p7', 'desert'))
     return ov
 
 @shot(A('p7', 'une', -.3))
@@ -248,15 +328,38 @@ def flash(img, t, a, dur):
         title(o, a, "Ça", "*marche*", size=110)
     return ov
 
+def calendar(d, a, col=BLUE):
+    d.rectangle([50, 176, 166, 300], fill=(226,236,255), outline=ICE, width=3); d.rectangle([50, 176, 166, 204], fill=col)
+    for k in range(int(clamp(a/1.1)*21)):
+        x = 60+(k % 7)*14; y = 214+(k//7)*22; d.line([x, y, x+10, y+14], fill=(40,70,130), width=2); d.line([x+10, y, x, y+14], fill=(40,70,130), width=2)
+
 @shot(A('p8'))
-def japan(img, t, a, dur):
-    cam = camlerp((133, 35.5, 11), (131.5, 33.8, 24), a/dur); d = draw_map(img, cam)
-    p, q = cam(*HIRO), cam(*NAGA); s1, s2 = since(t, 'p8', 'hiroshima'), since(t, 'p8', 'nagasaki')
-    if s1 > 0: pin(d, p[0], p[1], t, WHITE)
-    if s2 > 0: pin(d, q[0], q[1], t, ICE)
+def weeks(img, t, a, dur):
+    d = gridbg(img); calendar(d, a)
     def ov(o):
-        title(o, a, "*6* et *9* août", "1945", size=84)
-        o.tag('HIROSHIMA', full(p), (780, 640), s1); o.tag('NAGASAKI', full(q), (300, 1560), s2)
+        title(o, a, "*Trois semaines*", "plus tard", size=80)
+    return ov
+
+def strike(img, t, a, dur, ll, name, start, end):
+    cam = camlerp(start, end, a/dur); d = draw_map(img, cam); p = cam(*ll); pin(d, p[0], p[1], t, WHITE)
+    for k in range(3):
+        u = (a*.7+k/3) % 1; r = 6+u*46; d.ellipse([p[0]-r, p[1]-r*.5, p[0]+r, p[1]+r*.5], outline=mix((226,236,255), (20,40,90), u))
+    return p
+
+@shot(A('p8', '6', -.4))
+def japan(img, t, a, dur):
+    p = strike(img, t, a, dur, HIRO, 'HIROSHIMA', (136, 36, 9), (132.6, 34.6, 26))
+    def ov(o):
+        title(o, a, "*6 août*", "1945", size=88)
+        o.tag('HIROSHIMA', full(p), (540, 1500), since(t, 'p8', 'hiroshima', -.6))
+    return ov
+
+@shot(A('p8', '9', -.4))
+def nagasaki(img, t, a, dur):
+    p = strike(img, t, a, dur, NAGA, 'NAGASAKI', (132.4, 34.4, 20), (130.2, 33.0, 32))
+    def ov(o):
+        title(o, a, "*9 août*", "1945", size=88)
+        o.tag('NAGASAKI', full(p), (540, 1500), since(t, 'p8', 'nagasaki', -.6))
     return ov
 
 def crane(d, x, y, s, col=(226,236,255)):
@@ -266,13 +369,21 @@ def crane(d, x, y, s, col=(226,236,255)):
     d.line([x+16*s,y-4*s,x+27*s,y-14*s,x+31*s,y-10*s], fill=col, width=2)
 
 @shot(A('p9'))
+def yearend(img, t, a, dur):
+    d = gridbg(img); calendar(d, a*.8, (60,110,210))
+    def ov(o):
+        title(o, a, "Avant la fin", "de *1945*", size=84)
+        o.card('LE BILAN', 'TRÈS LOURD', 540, 520, a-.8)
+    return ov
+
+@shot(A('p9', 'entre', -.1))
 def memorial(img, t, a, dur):
     night(img, t, bottom=(24,48,100), ymax=384); d = ImageDraw.Draw(img)
     for i, (x, y, s) in enumerate(((48,200,1.0),(150,180,.8),(108,250,1.4),(56,310,.8),(162,300,1.1))):
         if a > i*.3: crane(d, x+math.sin(t+i)*4, y+math.sin(t*1.7+i)*5, s)
     def ov(o):
         title(o, a, "*150 000* à plus de", "*200 000* morts", size=62)
-        o.pix('FIN 1945, SELON LES ESTIMATIONS', 540, 1640-40, 4, ICE, since(t, 'p9', 'estimations', -1))
+        o.pix('FIN 1945, SELON LES ESTIMATIONS', 540, 520, 4, ICE, since(t, 'p9', 'estimations', -1))
     return ov
 
 @shot(A('p9', 'le', -.2))
@@ -285,14 +396,31 @@ def surrender(img, t, a, dur):
         title(o, a, "Le Japon", "*capitule*", size=88)
     return ov
 
+@shot(A('p9', 'seconde', -.3))
+def peace(img, t, a, dur):
+    cam = camlerp((60, 25, 1.6), (20, 30, 1.15), a/dur); d = draw_map(img, cam)
+    def ov(o):
+        title(o, a, "La Seconde Guerre", "mondiale *s'arrête*", size=64)
+        o.card('FIN DE LA GUERRE', '1945', 540, 1450, a-.4)
+    return ov
+
 @shot(A('p10'))
 def outro(img, t, a, dur):
-    night(img, t, ymax=240); d = ImageDraw.Draw(img); d.polygon([(0,H),(0,320),(216,300),(216,H)], fill=(4,8,20))
-    person(d, 108, 346, 2.4, rim=(150,200,255))
+    d = gridbg(img)
+    d.rectangle([20, 140, 196, 268], fill=(10,22,48), outline=ICE, width=3); nucleus(d, 70, 204, 26, 9)
+    for i, w in enumerate((60, 40, 70)): d.line([112, 180+i*24, 112+w*clamp(a*1.2-i*.4), 180+i*24], fill=(150,200,255), width=2)
+    person(d, 108, 352, 2.2, rim=(150,200,255))
     def ov(o):
         title(o, a, "Et *toi*...", size=92)
-        s = since(t, 'p10', 'est')
-        if s > 0: title(o, s, "tu aurais", "*continué* ?", size=68, y=330)
+        o.card('SI TU ÉTAIS', "L'UN DES SAVANTS", 540, 520, since(t, 'p10', 'si', -.1))
+    return ov
+
+@shot(A('p10', 'est', -.1))
+def choice(img, t, a, dur):
+    night(img, t, ymax=240); d = ImageDraw.Draw(img); d.polygon([(0,H),(0,320),(216,300),(216,H)], fill=(4,8,20))
+    person(d, 108, 346, 2.4+.5*ease(a/dur), rim=(150,200,255))
+    def ov(o):
+        title(o, a, "Tu aurais", "*continué* ?", size=92)
     return ov
 
 @cover

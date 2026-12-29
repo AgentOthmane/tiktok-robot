@@ -41,7 +41,9 @@ Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y re
 - L'image suit la voix (demandé le 29/12, après la vidéo ONU ratée) : chaque plan et chaque texte apparaît sur le mot qui le dit
   (A('p2','mot'), pas un délai au hasard). Lire la liste des plans de `check` : aucun plan qui coupe une phrase avant que ses
   éléments soient affichés. Si l'image ou les textes n'ont pas le temps de suivre, allonger la vidéo (plus de texte).
-  Ne pas ajouter de plans ou d'animations en plus : le rythme actuel reste.
+  Aucun plan ne doit rester longtemps sans nouveauté (demandé le 30/12, remplace « ne pas ajouter de plans ») : plans de
+  2 à 4 s ; au-delà, changer de plan, ajouter par-dessus la même image un chiffre ou un cartouche, ou animer davantage.
+  Le premier plan surtout doit être court (moins de 3 s). `check` marque « LONG » les plans de plus de 4,2 s.
 - Fabrication : voice.py puis pixel_scene.py render puis mix.py (make.sh). Contrôle local sans voix possible
   (minutage estimé). Il faut `npm install world-atlas @fastmotion/sfx`. Ne pas lancer cues.py (ancien format).
 
