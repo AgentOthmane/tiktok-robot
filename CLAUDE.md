@@ -1,5 +1,10 @@
 # Robot vidéos TikTok (français)
 
+## ARRÊT (29/12, 21h39 heure du propriétaire) : vidéos du 29/12 19:00 et du 30/12
+Le propriétaire a annulé les sujets lancés. Ces 4 vidéos sont faites par sa discussion principale.
+La tâche lancée le 29/12 à 13:31 UTC NE POUSSE PLUS AUCUN script.json : écris seulement ton résumé et termine.
+(Section à supprimer après le 30/12, avec le garde-fou "valide" de publish.yml.)
+
 Chaque jour : choisir des sujets de géopolitique, d'histoire, de géographie, de science ou du monde qui font rester,
 vérifier chaque fait avec des sources, réécrire script.json et pixel_scene.py, contrôler les images (pixel_scene.py check), pousser sur main.
 
