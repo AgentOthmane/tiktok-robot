@@ -1,0 +1,27 @@
+# Essai voix des anciennes vidéos : fabrique deux extraits audio sur une branche, ne publie rien.
+name: essai-voix
+on:
+  push:
+    branches: [essai-voix]
+permissions:
+  contents: write
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg sox
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q numpy qwen-tts soundfile
+      - run: mkdir -p res && python essai_voix.py
+      - run: |
+          git checkout -q -b essai-voix-resultat
+          git config user.name essai-voix
+          git config user.email essai-voix@users.noreply.github.com
+          git add -f res
+          git commit -qm "Essai voix"
+          git push -qf origin essai-voix-resultat
