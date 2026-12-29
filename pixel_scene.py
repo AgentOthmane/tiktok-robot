@@ -1,255 +1,264 @@
-"""Le droit de veto à l'ONU (politique). python3 pixel_scene.py check | render muet.mp4"""
+"""La guerre de 38 minutes (histoire). python3 pixel_scene.py check | render muet.mp4"""
 import os, sys, math, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pixel'))
 from base import *
 from decors import *
 lerp = lambda a, b, u: a+(b-a)*u
+ZAN = (39.3, -6.13)
 
-P5 = [('ÉTATS-UNIS', -98, 39), ('CHINE', 104, 35), ('RUSSIE', 80, 60), ('ROYAUME-UNI', -2, 54), ('FRANCE', 2, 46.5)]
-CX, CY = 108, 246
+def palace(d, x=108, y=300, s=1.0, broken=0.0, flag=1.0, flagfall=0.0):
+    """Palais à arcades ; y = sol."""
+    col = (20,40,86)
+    d.rectangle([x-72*s, y-70*s, x+72*s, y], fill=col, outline=EDGE)
+    for fl in (0, 1):
+        for i in range(7):
+            ax = x-62*s+i*20.6*s; ay = y-62*s+fl*32*s
+            d.rectangle([ax-6*s, ay, ax+6*s, ay+22*s], fill=(5,10,26)); d.ellipse([ax-6*s, ay-6*s, ax+6*s, ay+6*s], fill=(5,10,26))
+    d.polygon([(x-80*s, y-70*s), (x, y-96*s), (x+80*s, y-70*s)], fill=(30,56,110), outline=EDGE)
+    if broken:
+        r = random.Random(13)
+        for i in range(int(14*broken)):
+            bx = x+r.uniform(-66, 66)*s; by = y-r.uniform(10, 86)*s; q = r.uniform(6, 14)*s
+            d.polygon([(bx-q, by), (bx, by-q), (bx+q, by+2), (bx+2, by+q)], fill=(3,6,16))
+    if flag:
+        top = y-148*s; d.line([x, y-96*s, x, top], fill=WHITE)
+        fy = lerp(top, y-100*s, flagfall)
+        d.polygon([(x, fy), (x+26*s, fy+5*s), (x, fy+12*s)], fill=(150,200,255))
 
-def seats(n=15):
-    return [(CX+math.cos(math.radians(-90+i*360/n))*82, CY+math.sin(math.radians(-90+i*360/n))*66) for i in range(n)]
+def harbour(img, t, ymax=210):
+    night(img, t, bottom=(60,104,180), ymax=110); ocean(img, t, ymax, 3); return ImageDraw.Draw(img)
 
-def chamber(img, t, a, colors, speed=12):
-    """colors[i] : None (pas encore voté) ou une couleur."""
-    d = gridbg(img)
-    d.ellipse([CX-58, CY-44, CX+58, CY+44], outline=(90,150,255), width=5)
-    for i, (x, y) in enumerate(seats(len(colors))):
-        col = colors[i] if a*speed > i else None
-        d.ellipse([x-5, y-9, x+5, y+1], fill=col or (30,50,100), outline=ICE)
-        d.rectangle([x-7, y+2, x+7, y+10], fill=col or (30,50,100), outline=ICE)
-    return d
+def shore(img, t, a, **kw):
+    night(img, t, bottom=(52,92,170), ymax=120); d = ImageDraw.Draw(img)
+    d.polygon([(0,H),(0,300),(216,300),(216,H)], fill=(8,14,32))
+    palace(d, **kw); return d
 
-def cross(d, x, y, r, col=WHITE, w=5):
-    d.line([x-r, y-r, x+r, y+r], fill=col, width=w); d.line([x+r, y-r, x-r, y+r], fill=col, width=w)
-
-YES, NO, ABS = (44,120,255), (255,255,255), (120,130,160)
-
-def hand(d, x, y, s=1.0, col=(226,236,255)):
-    d.rectangle([x-20*s, y-6*s, x+20*s, y+36*s], fill=col, outline=BLUE, width=2)
-    for i, h in enumerate((30, 40, 42, 32)):
-        fx = x-20*s+i*10.3*s
-        d.rectangle([fx, y-h*s, fx+9*s, y], fill=col, outline=BLUE, width=2)
-    d.polygon([(x-20*s,y+10*s),(x-36*s,y-4*s),(x-30*s,y-12*s),(x-18*s,y+0*s)], fill=col, outline=BLUE)
-    d.rectangle([x-16*s, y+36*s, x+16*s, y+58*s], fill=(20,40,90), outline=ICE)
+def boom(d, x, y, u, r=16):
+    if 0 < u < 1:
+        for k in range(10):
+            an = k/10*6.283; d.line([x+math.cos(an)*r*u*.5, y+math.sin(an)*r*u*.5, x+math.cos(an)*r*(u+.3), y+math.sin(an)*r*(u+.3)], fill=WHITE, width=2)
+        d.ellipse([x-r*.4*(1-u), y-r*.4*(1-u), x+r*.4*(1-u), y+r*.4*(1-u)], fill=(226,236,255))
 
 @shot(0)
 def hook(img, t, a, dur):
-    d = gridbg(img)
-    y = lerp(470, 232, ease(a/.7)); hand(d, 108, y, 1.5)
-    r = random.Random(2)
-    for i in range(34):
-        x = 8+(i % 9)*24+r.randrange(-4, 4); yy = 346+(i//9)*12
-        person(d, x, yy+20, .6, rim=(70,120,210))
+    d = shore(img, t, a)
+    for i in range(3):
+        u = (a*1.1+i*.33) % 1.0; boom(d, 60+i*48, 250-(i % 2)*20, u)
     def ov(o):
-        title(o, a+.5, "Un seul pays peut", "*tout bloquer*", size=76)
+        title(o, a+.5, "La guerre la plus", "*courte* du monde", size=72)
     return ov
 
-@shot(A('p0', 'lonu', -.3))
-def allfor(img, t, a, dur):
-    chamber(img, t, a, [YES]*14+[NO if a > 2.2 else None], 8)
-    d = ImageDraw.Draw(img)
-    if a > 2.6: cross(d, CX, CY, 34)
-    def ov(o):
-        title(o, a, "Tous pour ?", "*Un seul non* suffit", size=68)
-    return ov
-
-@shot(A('p0', 'meme', -.4))
-def alone(img, t, a, dur):
+@shot(A('p0', 'environ', -.2))
+def watch(img, t, a, dur):
     d = gridbg(img)
-    for i in range(48):
-        x = 16+(i % 8)*26; y = 168+(i//8)*30
-        person(d, x, y+22, .7, rim=(70,130,230))
-    u = ease((a-.3)/.5); w = lerp(150, 74, u)
-    d.ellipse([108-w/2, 243-w/2, 108+w/2, 243+w/2], fill=(6,12,28), outline=WHITE, width=4); cross(d, 108, 243, w*.28, w=6)
+    cx, cy, r = 108, 236, 70
+    d.rectangle([cx-8, cy-r-16, cx+8, cy-r-2], fill=WHITE)
+    d.ellipse([cx-r, cy-r, cx+r, cy+r], fill=(10,20,44), outline=WHITE, width=5)
+    m = 38*ease(a/1.8)
+    d.pieslice([cx-r+10, cy-r+10, cx+r-10, cy+r-10], -90, -90+m*6, fill=BLUE)
+    for k in range(12):
+        an = k/12*6.283; d.line([cx+math.sin(an)*(r-9), cy-math.cos(an)*(r-9), cx+math.sin(an)*(r-3), cy-math.cos(an)*(r-3)], fill=ICE)
+    an = math.radians(m*6); d.line([cx, cy, cx+math.sin(an)*(r-14), cy-math.cos(an)*(r-14)], fill=WHITE, width=3)
     def ov(o):
-        title(o, a, "Même si *tous*", "les autres sont pour", size=60)
+        title(o, a, "Environ", "*38 minutes*", size=96)
+        o.pix("MOINS D'UNE HEURE", 540, 1640, 6, ICE, a-1.6)
     return ov
 
 @shot(A('p1'))
-def council(img, t, a, dur):
-    chamber(img, t, a, [YES]*15, 7)
+def worldzan(img, t, a, dur):
+    night(img, t, ymax=384); u = ease(a/2)
+    lon, lat = lerp(-20, ZAN[0], u), lerp(35, -4, u)
+    globe(img, lon, lat, 108, 240, 84+a*3); d = ImageDraw.Draw(img)
+    p = globe_xy(*ZAN, lon, lat, 108, 240, 84+a*3)
+    if p: r = 4+(a*14) % 10; d.ellipse([p[0]-r, p[1]-r, p[0]+r, p[1]+r], outline=WHITE)
     def ov(o):
-        title(o, a, "Le Conseil", "de *sécurité*", size=80)
-        o.card('AUTOUR DE LA TABLE', '15 PAYS', 540, 1600, a-1.4)
+        title(o, a, "Année", "*1896*", size=110)
     return ov
 
-@shot(A('p1', 'sanctions', -.4))
-def powers(img, t, a, dur):
-    d = gridbg(img)
-    y = 150
-    for i, col in enumerate((BLUE, (90,160,255), (150,200,255))):
-        u = ease((a-i*.7)/.5); x = lerp(230, 30, u); yy = 156+i*62
-        d.rectangle([x, yy, x+156, yy+44], fill=(10,20,44), outline=col, width=3)
+@shot(A('p1', 'une', -.2))
+def island(img, t, a, dur):
+    cam = camlerp((41, -6, 9), (39.6, -6.1, 26), a/dur)
+    d = draw_map(img, cam); x, y = cam(*ZAN); pin(d, x, y, t, WHITE)
     def ov(o):
-        title(o, a, "Il peut", "*décider* de...", size=72)
-        for i, s in enumerate(('DES SANCTIONS', 'DES MISSIONS DE PAIX', "L'USAGE DE LA FORCE")):
-            o.pix(s, 540, 890+i*310, 6 if i == 0 else 5, WHITE, a-.4-i*.7)
+        title(o, a, "L'île de", "*Zanzibar*", size=88)
+        o.tag('ZANZIBAR', full((x, y)), (760, 1500), a-.4)
+        o.pix("AFRIQUE DE L'EST", 340, 1640, 5, ICE, a-1)
     return ov
+
+@shot(A('p1', 'les', -.2))
+def power(img, t, a, dur):
+    d = harbour(img, t, 270)
+    ship(d, -20+a*24, 290, 1.3); ship(d, 150+a*8, 276, .8)
+    def ov(o):
+        title(o, a, "Les Britanniques", "veulent *leur* sultan", size=64)
+    return ov
+
+def throne(d, x, y, s=1.0):
+    d.rectangle([x-22*s, y-78*s, x+22*s, y-24*s], fill=(30,60,130), outline=ICE, width=2)
+    d.polygon([(x-22*s, y-78*s), (x, y-96*s), (x+22*s, y-78*s)], fill=(44,90,180), outline=ICE)
+    d.rectangle([x-28*s, y-30*s, x+28*s, y-16*s], fill=(60,110,210), outline=ICE)
+    for k in (-26, 20): d.rectangle([x+k*s, y-16*s, x+(k+6)*s, y], fill=ICE)
+
+def interior(img):
+    d = gridbg(img)
+    for x in (24, 192): d.rectangle([x-10, 120, x+10, 330], fill=(20,40,86), outline=EDGE)
+    d.rectangle([0, 330, W, 334], fill=ICE)
+    return d
 
 @shot(A('p2'))
-def five(img, t, a, dur):
-    cam = camlerp((0, 30, .76), (0, 32, .8), a/dur)
-    d = draw_map(img, cam); pts = [cam(lo, la) for _, lo, la in P5]
-    for i, p in enumerate(pts):
-        if a > .5+i*.75: pin(d, p[0], p[1], t+i, WHITE)
+def empty(img, t, a, dur):
+    d = interior(img); throne(d, 108, 330, 1.4)
     def ov(o):
-        title(o, a, "Cinq membres", "*permanents*", size=76)
-        boxes = [(230, 1400), (880, 1380), (780, 620), (240, 660), (540, 1520)]
-        for i, (n, _, _) in enumerate(P5):
-            o.tag(n, full(pts[i]), boxes[i], a-.6-i*.75)
+        title(o, a, "Le *25 août*", "le sultan meurt", size=68)
     return ov
 
-@shot(A('p2', 'et', -.2))
-def veto(img, t, a, dur):
-    d = gridbg(img)
-    drop = ease((a-.3)/.35); yy = lerp(60, 204, drop)
-    d.rectangle([44, 232, 172, 282], fill=(10,20,44), outline=ICE, width=2)
-    d.rectangle([92, yy-60, 124, yy-6], fill=(60,110,210), outline=WHITE); d.rectangle([64, yy-6, 152, yy+28], fill=(226,236,255), outline=BLUE, width=3)
-    if a > .65:
-        for k in range(8):
-            an = k/8*6.283; rr = 62+(a-.65)*90
-            if rr < 100: d.line([108+math.cos(an)*rr, 232+math.sin(an)*rr*.6, 108+math.cos(an)*(rr+10), 232+math.sin(an)*(rr+10)*.6], fill=WHITE, width=3)
+@shot(A('p2', 'un', -.2))
+def khalid(img, t, a, dur):
+    d = interior(img); throne(d, 108, 330, 1.4)
+    u = ease(a/1.2); x = lerp(-20, 108, u); y = lerp(330, 314, clamp((a-1.2)*3))
+    person(d, x, y, 2.4, step=math.sin(a*14) if u < 1 else 0, rim=WHITE)
     def ov(o):
-        title(o, a, "Le droit", "de *veto*", size=96)
-        o.pix('VETO', 540, 1560, 14, WHITE, a-.7)
-    return ov
-
-def vote_screen(img, t, a, yes, no, abst, head, lines, country):
-    cols = [YES]*yes + [ABS]*abst + [NO]*no
-    d = chamber(img, t, a, cols, 7)
-    done = a*7 > len(cols)+3
-    
-    def ov(o):
-        title(o, a, *lines, size=68)
-        o.card(head, f'POUR : {yes}', 540, 500, a-1.2)
-        if done: o.pix('REJETÉ', 540, 1230, 9, WHITE, a-(len(cols)+3)/7)
+        title(o, a, "*Khalid* prend", "le palais", size=76)
+        o.pix('SANS LEUR ACCORD', 540, 500, 6, ICE, a-2)
     return ov
 
 @shot(A('p3'))
-def ukraine_map(img, t, a, dur):
-    cam = camlerp((36, 52, 5), (32, 50, 8), a/dur)
-    d = draw_map(img, cam); x, y = cam(31.2, 49); pin(d, x, y, t, WHITE)
+def london(img, t, a, dur):
+    cam = camlerp((10, 30, 3), (20, 20, 2.6), a/dur)
+    d = draw_map(img, cam); p0 = cam(-.12, 51.5); p1 = cam(*ZAN); u = ease(a/1.3)
+    dashed(d, [p0, (lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u))], WHITE, 1, 5, 3, 2, -t*14)
+    pin(d, *p0, t, WHITE); pin(d, *p1, t, ICE)
     def ov(o):
-        title(o, a, "25 février", "*2022*", size=92)
-        o.tag('UKRAINE', full((x, y)), (540, 1500), a-.5)
+        title(o, a, "Londres envoie", "un *ultimatum*", size=64)
+        o.tag('LONDRES', full(p0), (230, 1100), a-.2); o.tag('ZANZIBAR', full(p1), (830, 1600), a-1)
     return ov
 
-@shot(A('p3', 'onze', -.4))
-def ukraine_vote(img, t, a, dur):
-    return vote_screen(img, t, a, 11, 1, 3, "CONTRE L'INVASION", ("La Russie", "vote *non*"), 'RUSSIE')
+@shot(A('p3', 'il', -.1))
+def deadline(img, t, a, dur):
+    d = interior(img); clock(d, 108, 232, 66, 8, 20+a*8)
+    def ov(o):
+        title(o, a, "Partir avant", "*9 heures*", size=80)
+        o.card('ULTIMATUM', 'LE 27 AOÛT', 540, 1600, a-.3)
+    return ov
 
 @shot(A('p4'))
-def gaza_map(img, t, a, dur):
-    cam = camlerp((35, 32, 8), (34.6, 31.6, 22), a/dur)
-    d = draw_map(img, cam); x, y = cam(34.4, 31.45); pin(d, x, y, t, WHITE)
+def barricade(img, t, a, dur):
+    d = shore(img, t, a)
+    r = random.Random(5)
+    for i in range(int(clamp(a/1.4)*24)):
+        x = 34+(i % 8)*21; y = 312-(i//8)*11
+        d.rectangle([x-9, y-6, x+9, y+4], fill=(46,70,126), outline=ICE)
+    for i in range(7):
+        if a > 1+i*.18: person(d, 34+i*25, 346, .9, rim=(120,190,255))
     def ov(o):
-        title(o, a, "Septembre", "*2025*", size=92)
-        o.tag('GAZA', full((x, y)), (300, 1500), a-.5)
+        title(o, a, "Il *reste*", "et se barricade", size=72)
     return ov
 
-@shot(A('p4', 'quatorze', -.4))
-def gaza_vote(img, t, a, dur):
-    return vote_screen(img, t, a, 14, 1, 0, 'POUR UN CESSEZ-LE-FEU', ("Les États-Unis", "votent *non*"), 'USA')
+@shot(A('p4', 'face', -.2))
+def navy(img, t, a, dur):
+    d = harbour(img, t, 214)
+    palace(d, 176, 214, .42)
+    for i, (x, y, s) in enumerate(((40, 246, .8), (104, 286, 1.15), (162, 340, 1.4))):
+        ship(d, x-30+a*9, y+math.sin(t*2+i)*2, s); smoke(d, x-36+a*9, y-22*s, t+i*.3, rise=30, size=4)
+    def ov(o):
+        title(o, a, "En face, la", "*Royal Navy*", size=76)
+    return ov
 
 @shot(A('p5'))
-def winners(img, t, a, dur):
-    d = gridbg(img)
-    for i in range(5):
-        u = ease((a-i*.3)/.6); x = 24+i*42; y = lerp(460, 290, u)
-        d.rectangle([x-14, y, x+14, max(y, 330)], fill=(20,44,96), outline=ICE); person(d, x, y, 1.6, rim=(120,190,255))
-    for k in range(5):
-        an = -math.pi/2+k*4*math.pi/5
-        an2 = -math.pi/2+(k+1)*4*math.pi/5
-        d.line([108+math.cos(an)*40, 170+math.sin(an)*40, 108+math.cos(an2)*40, 170+math.sin(an2)*40], fill=ICE, width=2)
+def nine(img, t, a, dur):
+    d = interior(img); clock(d, 108, 232, 70, 9, min(2, a*1.2))
     def ov(o):
-        title(o, a, "Les *vainqueurs*", "de 39-45", size=72)
-        o.pix('SECONDE GUERRE MONDIALE', 540, 520, 5, ICE, a-.8)
+        title(o, a, "*9 h 02*", "c'est parti", size=92)
     return ov
 
-@shot(A('p5', 'en', -.1))
-def charter(img, t, a, dur):
-    d = gridbg(img)
-    d.rectangle([48, 130, 172, 310], fill=(226,236,255), outline=BLUE, width=3)
-    r = random.Random(6)
-    for i in range(12):
-        y = 152+i*12; w = r.randrange(60, 100); d.line([60, y, 60+w*clamp(a*1.6-i*.12), y], fill=(40,70,130), width=3)
-    px = 70+math.sin(a*9)*40; d.line([px, 296, px+26, 264], fill=(20,30,60), width=5)
+@shot(A('p5', 'les', -.2))
+def fire(img, t, a, dur):
+    d = harbour(img, t, 250); palace(d, 162, 250, .6, broken=clamp((a-.8)/3), flagfall=0)
+    for x, y in ((40, 300), (96, 340)):
+        ship(d, x, y+math.sin(t*2)*2, 1.0)
+    for k in range(5):
+        u = (a*1.5-k*.4) % 2
+        if a*1.5 > k*.4 and u < 1:
+            x = lerp(70, 140+k*10, u); y = lerp(284, 215, u)-math.sin(u*3.14)*46
+            d.ellipse([x-3, y-3, x+3, y+3], fill=WHITE); boom(d, 66, 282, u*2)
+        if a*1.5 > k*.4 and 1 <= u < 1.6: boom(d, 140+k*10, 215, (u-1)/.6, 20)
     def ov(o):
-        title(o, a, "En *1945*,", "ils écrivent les règles", size=58)
-        o.pix('LA CHARTE DE L\'ONU', 540, 1630, 5, ICE, a-.4)
+        title(o, a, "Les canons", "*ouvrent le feu*", size=72)
+    return ov
+
+@shot(A('p5', 'palais', -.6))
+def wood(img, t, a, dur):
+    d = shore(img, t, a, broken=ease(a/2.2), flag=1)
+    for i in range(3): smoke(d, 60+i*48, 240, t+i*.4, rise=90, size=10)
+    def ov(o):
+        title(o, a, "Un palais en", "grande partie en *bois*", size=56)
     return ov
 
 @shot(A('p6'))
-def lock(img, t, a, dur):
-    d = gridbg(img)
-    d.arc([70, 140, 146, 240], 180, 360, fill=(226,236,255), width=9)
-    d.line([74, 190, 74, 214], fill=(226,236,255), width=9); d.line([141, 190, 141, 214], fill=(226,236,255), width=9)
-    d.rectangle([54, 210, 162, 300], fill=(20,44,96), outline=ICE, width=3)
-    for i in range(5):
-        x = 66+i*21
-        d.ellipse([x-6, 245, x+6, 257], fill=WHITE if a > .6+i*.4 else (6,12,28), outline=ICE)
+def flagdown(img, t, a, dur):
+    d = shore(img, t, a, broken=1, flagfall=ease((a-.8)/1.6))
+    smoke(d, 70, 240, t, rise=80, size=9)
     def ov(o):
-        title(o, a, "Pour le supprimer :", "*5 accords*", size=62)
-        o.pix('IL FAUT LES CINQ', 540, 1640, 6, ICE, a-1.8)
-    return ov
-
-@shot(A('p6', 'chacun', -.2))
-def loop(img, t, a, dur):
-    d = gridbg(img)
-    d.arc([48, 160, 168, 280], 30+a*90, 320+a*90, fill=ICE, width=6)
-    an = math.radians(320+a*90); x, y = 108+57*math.cos(an), 220+57*math.sin(an)
-    d.polygon([(x+math.cos(an)*9, y+math.sin(an)*9), (x-math.cos(an)*9, y-math.sin(an)*9), (x-math.sin(an)*14, y+math.cos(an)*14)], fill=WHITE)
-    hand(d, 108, 222, .7)
-    def ov(o):
-        title(o, a, "Chacun protège", "son *propre pouvoir*", size=58)
+        title(o, a, "*9 h 40*", "le drapeau tombe", size=80)
     return ov
 
 @shot(A('p7'))
-def balance(img, t, a, dur):
-    d = gridbg(img)
-    an = math.sin(a*1.4)*.16; cx, cy = 108, 190
-    d.line([cx, cy, cx, 300], fill=ICE, width=4); d.rectangle([70, 298, 146, 308], fill=BLUE)
-    for s, col in ((-1, BLUE), (1, (150,200,255))):
-        x = cx+s*math.cos(an)*66; y = cy+s*math.sin(an)*66
-        d.line([cx, cy, x, y], fill=WHITE, width=4)
-        d.line([x-22, y+44, x, y, x+22, y+44], fill=ICE); d.polygon([(x-24, y+44), (x+24, y+44), (x+14, y+54), (x-14, y+54)], fill=col, outline=WHITE)
+def cost(img, t, a, dur):
+    d = gridbg(img); n = int(500*ease(a/2.5))
+    for i in range(n):
+        x = 14+(i % 25)*7.8; y = 138+(i//25)*9.6
+        d.rectangle([x, y, x+4, y+6], fill=(90,160,255))
     def ov(o):
-        title(o, a, "Protection", "ou *blocage* ?", size=80)
-        o.pix('ÉVITER UN AFFRONTEMENT', 540, 1600, 5, ICE, a-.6)
+        title(o, a, "Environ *500*", "morts ou blessés", size=68)
+        o.pix('CÔTÉ ZANZIBAR', 540, 520, 6, ICE, a-1)
     return ov
 
-@shot(A('p7', 'critiques', -.6))
-def frozen(img, t, a, dur):
-    d = gridbg(img)
-    d.ellipse([CX-58, CY-44, CX+58, CY+44], outline=(90,150,255), width=5)
-    for x, y in seats():
-        d.ellipse([x-5, y-9, x+5, y+1], fill=(30,50,100), outline=ICE); d.rectangle([x-7, y+2, x+7, y+10], fill=(30,50,100), outline=ICE)
-    u = ease(a/1.2)
-    for s in (-1, 1):
-        for k in range(int(12*u)):
-            x = CX+s*(96-k*15); y = CY+s*(k*11-66)
-            d.ellipse([x-9, y-6, x+9, y+6], outline=(226,236,255), width=3)
+@shot(A('p7', 'et', -.2))
+def one(img, t, a, dur):
+    d = gridbg(img); d.rectangle([104, 222, 112, 236], fill=WHITE)
+    r = 14+(a*20) % 16; d.ellipse([108-r, 229-r, 108+r, 229+r], outline=ICE)
     def ov(o):
-        title(o, a, "Ou une ONU", "*paralysée* ?", size=72)
-        o.pix('SELON SES CRITIQUES', 540, 520, 5, WHITE, a-.6)
+        title(o, a, "Et *un seul*", "blessé", size=96)
+        o.pix('CÔTÉ BRITANNIQUE', 540, 1640, 5, ICE, a-.5)
     return ov
 
 @shot(A('p8'))
+def consul(img, t, a, dur):
+    night(img, t, bottom=(30,60,124), ymax=150); d = ImageDraw.Draw(img)
+    d.rectangle([0, 320, W, H], fill=(8,14,32))
+    d.rectangle([124, 190, 200, 320], fill=(22,44,92), outline=ICE); d.polygon([(118,190),(162,160),(206,190)], fill=(34,64,124), outline=ICE)
+    d.rectangle([150, 270, 174, 320], fill=(3,6,16), outline=WHITE)
+    for x in (136, 178): d.rectangle([x, 212, x+14, 238], fill=(150,200,255))
+    u = ease(a/2.4); x = lerp(10, 162, u)
+    if u < .98: person(d, x, 326, 1.8, step=math.sin(a*14), rim=WHITE)
+    def ov(o):
+        title(o, a, "Khalid se *réfugie*", "chez les Allemands", size=60)
+        o.pix("CONSULAT D'ALLEMAGNE", 540, 1700 - 80, 5, ICE, a-.6)
+    return ov
+
+@shot(A('p8', 'et', -.2))
+def newsultan(img, t, a, dur):
+    d = interior(img); throne(d, 108, 330, 1.4); person(d, 108, 314, 2.4, rim=ICE)
+    pass
+    def ov(o):
+        title(o, a, "L'après-midi même,", "*leur* sultan", size=62)
+    return ov
+
+@shot(A('p9'))
 def outro(img, t, a, dur):
-    night(img, t, ymax=200); globe(img, 10+a*16, 20, 108, 260, 66); d = ImageDraw.Draw(img)
+    d = shore(img, t, a, broken=1, flag=0); person(d, 108, 356, 2.0, rim=WHITE)
     def ov(o):
         title(o, a, "Et *toi*...", size=92)
-        if a > .6: title(o, a-.6, "tu trouves ça", "*normal* ?", size=64, y=330)
+        if a > .6: title(o, a-.6, "tu serais", "*resté* ?", size=68, y=330)
     return ov
 
 @cover
 def couverture(img):
-    d = gridbg(img); hand(d, 108, 270, 1.3); d.ellipse([46, 200, 170, 324], outline=WHITE, width=6); d.line([64, 218, 152, 306], fill=WHITE, width=6)
-    return lambda o: title(o, 9, "*Droit de veto*", "à l'ONU", size=120, y=520)
+    d = shore(img, 3, 0); boom(d, 66, 250, .5, 22); boom(d, 156, 230, .4, 22)
+    return lambda o: title(o, 9, "La guerre de", "*38 minutes*", size=124, y=420)
 
-SFX += [('hook', .6, 'Cinematic metal hit, big', .8), ('council', .2, 'Button click, firm', .5), ('powers', .1, 'Card slide', .8), ('veto', .65, 'Impact, heavy, on a hard surface', 1),
-        ('ukraine_vote', 2.6, 'Failure, thud', .7), ('gaza_vote', 3, 'Failure, thud', .7), ('charter', .2, 'Pen writing', .6), ('lock', .5, 'Lock, heavy', .9), ('balance', .2, 'Slider, heavy', .5)]
+SFX += [('hook', .1, 'Boom hit, strong', .8), ('watch', .1, 'Stopwatch', .5), ('khalid', 1.2, 'Wood touch', .9), ('deadline', .2, 'Fast ticking', .5),
+        ('nine', 1.5, 'Alarm clock', .4), ('fire', .2, 'Boom hit, medium', .8), ('wood', .2, 'Impact, medium, on a firm surface', .8),
+        ('flagdown', .8, 'Fabric slide', .9), ('one', .1, 'Number landing', .7), ('consul', 2.2, 'Latch, heavy', .7)]
 
 if __name__ == '__main__': main()

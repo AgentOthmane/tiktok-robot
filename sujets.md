@@ -17,3 +17,4 @@
 - Et si la Lune disparaissait ? (science, 29/12/2026 19h00)
 - Point Nemo, l'endroit le plus isolé (géographie, 30/12/2026 09h30)
 - Le droit de veto à l'ONU (politique, 30/12/2026 12h30)
+- La guerre la plus courte : Zanzibar 1896 (histoire, 30/12/2026 19h00)
