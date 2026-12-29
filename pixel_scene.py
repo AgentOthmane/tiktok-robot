@@ -1,250 +1,310 @@
-"""Et si la Lune disparaissait ? (science). python3 pixel_scene.py check | render muet.mp4"""
+"""La création de la bombe atomique (histoire). python3 pixel_scene.py check | render muet.mp4"""
 import os, sys, math, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pixel'))
 from base import *
 from decors import *
+lerp = lambda a, b, u: a+(b-a)*u
+LOS = (-106.3, 35.88); OAK = (-84.27, 36.01); HAN = (-119.5, 46.6); TRI = (-106.47, 33.68); HIRO = (132.46, 34.39); NAGA = (129.87, 32.75)
 
-def village(d, t):
-    d.polygon([(0,H),(0,318),(60,300),(130,316),(216,296),(216,H)], fill=(5,10,24))
-    for i, x in enumerate((24, 56, 150, 184)):
-        y = 310+(i % 2)*6
-        d.rectangle([x-11, y-14, x+11, y+6], fill=(12,22,46)); d.polygon([(x-14,y-14),(x,y-27),(x+14,y-14)], fill=(20,36,72))
-        d.rectangle([x-4, y-8, x+2, y-2], fill=(150,200,255))
-    person(d, 104, 340, 1.4, rim=(60,100,170))
+def since(t, p, w, off=0):
+    """Secondes écoulées depuis le mot : ce qui s'affiche suit la voix."""
+    return t-A(p, w, off)
+
+def nucleus(d, cx, cy, r, seed=1, col=BLUE):
+    rn = random.Random(seed)
+    for i in range(int(r*1.6)):
+        an = rn.random()*6.283; q = math.sqrt(rn.random())*r; x = cx+math.cos(an)*q; y = cy+math.sin(an)*q
+        d.ellipse([x-4, y-4, x+4, y+4], fill=col if i % 2 else (226,236,255), outline=(20,40,90))
+
+def atom_split(d, a, start):
+    cx, cy = 108, 236; u = ease((a-start)/1.1)
+    if a < start:
+        nucleus(d, cx+math.sin(a*30)*clamp(a)*2, cy, 34)
+        x = lerp(-10, cx-38, clamp(a/max(start, .1))); d.ellipse([x-5, cy-5, x+5, cy+5], fill=WHITE)
+    else:
+        for s in (-1, 1): nucleus(d, cx+s*56*u, cy+s*14*u, 24, 2+s)
+        for k in range(10):
+            an = k/10*6.283; r = 14+u*90; d.line([cx+math.cos(an)*r, cy+math.sin(an)*r, cx+math.cos(an)*(r+12*(1-u)+3), cy+math.sin(an)*(r+12*(1-u)+3)], fill=WHITE, width=2)
 
 @shot(0)
-def vanish(img, t, a, dur):
-    d = night(img, t)
-    gone = clamp((a-2.2)/.5)
-    if gone < 1:
-        moon(d, 108, 170, 40*(1-gone))
-    if a > 2.2:
-        r = random.Random(3)
-        for i in range(60):
-            an = r.random()*6.28; v = 20+r.random()*55; k = a-2.2
-            if k < 1.6: d.point((108+math.cos(an)*v*k, 170+math.sin(an)*v*k), fill=mix(WHITE, DEEP, k/1.6))
-    village(d, t)
-    return lambda o: title(o, a+.5, "Et si la *Lune*", "disparaissait ?", size=80)
+def hook(img, t, a, dur):
+    d = gridbg(img)
+    for k, an in enumerate((0, 60, 120)):
+        pts = []
+        for i in range(41):
+            q = i/40*6.283; x, y = math.cos(q)*86, math.sin(q)*30; c, s = math.cos(math.radians(an)), math.sin(math.radians(an))
+            pts.append((108+x*c-y*s, 240+x*s+y*c))
+        d.line(pts, fill=(70,130,230), width=2)
+        q = t*3+k*2; x, y = math.cos(q)*86, math.sin(q)*30; c, s = math.cos(math.radians(an)), math.sin(math.radians(an))
+        d.ellipse([108+x*c-y*s-5, 240+x*s+y*c-5, 108+x*c-y*s+5, 240+x*s+y*c+5], fill=WHITE)
+    nucleus(d, 108, 240, 22)
+    def ov(o):
+        title(o, a+.5, "Comment on a créé", "la *bombe atomique*", size=66)
+    return ov
 
-@shot(A('p0', 'tu'))
-def planet(img, t, a, dur):
-    night(img, t, ymax=384); globe(img, 10+a*14, 20, 108, 220, 80+a*4)
-    return lambda o: title(o, a, "Toute la planète", "le *sentirait*", size=74)
+def skyline(d, n=9, lights=1.0, y=310):
+    r = random.Random(17)
+    for i in range(n):
+        x = 6+i*24; h = r.randrange(26, 56); d.rectangle([x, y-h, x+18, y], fill=(14,28,60), outline=EDGE)
+        if i/n < lights:
+            for wy in range(int(y-h+6), int(y-6), 10): d.rectangle([x+5, wy, x+9, wy+4], fill=(150,200,255))
+    d.rectangle([0, y, W, H], fill=(8,14,32))
+
+@shot(A('p0', 'et', -.2))
+def secretcity(img, t, a, dur):
+    night(img, t, bottom=(34,70,140), ymax=200); d = ImageDraw.Draw(img); skyline(d, lights=clamp(since(t, 'p0', 'villes')/1.2))
+    def ov(o):
+        title(o, a, "Jusqu'à des *villes*", "secrètes", size=70)
+    return ov
 
 @shot(A('p1'))
-def dark(img, t, a, dur):
-    u = ease((a-.6)/1.4)
-    d = night(img, t, bottom=mix((60,110,200), (6,12,28), u))
-    if u < 1: moon(d, 160, 130, 22, mix((214,232,255), (20,34,70), u))
-    village(d, t)
+def lab(img, t, a, dur):
+    d = gridbg(img)
+    d.rectangle([20, 300, 196, 310], fill=ICE); d.rectangle([30, 310, 40, 372], fill=EDGE); d.rectangle([176, 310, 186, 372], fill=EDGE)
+    for i, x in enumerate((52, 104, 158)):
+        d.polygon([(x-6, 254), (x+6, 254), (x+6, 270), (x+18, 299), (x-18, 299), (x+6-12, 270)], fill=(10,20,44), outline=WHITE)
+        d.polygon([(x-13, 286), (x+13, 286), (x+17, 298), (x-17, 298)], fill=BLUE)
+        for k in range(3):
+            u = (t*.8+k/3+i*.2) % 1; d.ellipse([x-3, 284-u*40, x+1, 288-u*40], outline=ICE)
     def ov(o):
-        title(o, a, "Des nuits", "beaucoup plus *noires*", size=62)
-        o.pix('SANS CLAIR DE LUNE', 540, 560, 6, ICE, a-1.2)
+        title(o, a, "Décembre *1938*", "en Allemagne", size=68)
     return ov
 
-@shot(A('p1', 'et'))
-def animals(img, t, a, dur):
-    d = night(img, t, bottom=(32,66,134), ymax=200)
-    r = random.Random(9)
-    for i in range(14):
-        x = i*17+r.randrange(-6, 7); h = 90+r.randrange(60)
-        d.rectangle([x-2, 320-h//3, x+2, 330], fill=(3,7,18))
-        d.polygon([(x-16, 320-h//4), (x, 320-h), (x+16, 320-h//4)], fill=(6,13,30))
-    d.rectangle([0, 320, W, H], fill=(3,7,18))
-    for i, (x, y) in enumerate(((46,300),(150,286),(104,340),(182,338),(30,360),(128,372))):
-        if a > .3+i*.45 and (t*1.3+i*.7) % 3 > .2:
-            for dx in (-5, 5): d.ellipse([x+dx-3, y-2, x+dx+3, y+2], fill=ICE); d.line([x+dx, y-2, x+dx, y+2], fill=(3,7,18))
-    ox = 30+a*26; oy = 226+math.sin(a*3)*6; w = math.sin(a*9)*12
-    d.polygon([(ox-5,oy),(ox-28,oy-w),(ox-6,oy+8)], fill=(2,5,14), outline=ICE); d.polygon([(ox+5,oy),(ox+28,oy-w),(ox+6,oy+8)], fill=(2,5,14), outline=ICE)
-    d.ellipse([ox-7, oy-7, ox+7, oy+12], fill=(2,5,14), outline=ICE)
-    for dx in (-3, 3): d.point((ox+dx, oy-2), fill=WHITE)
+@shot(A('p1', 'quon', -.3))
+def split(img, t, a, dur):
+    d = gridbg(img); atom_split(d, a, max(.8, A('p1', 'deux')-(t-a)))
     def ov(o):
-        title(o, a, "La vie *nocturne*", "perturbée", size=68)
-        o.card('LEURS SORTIES', 'RÉGLÉES SUR LA LUNE', 540, 460, a-1.2)
+        title(o, a, "Casser un noyau", "d'*uranium*", size=68)
+        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1600, 4, GREY, a-.3)
     return ov
 
-def tide_scene(img, t, level, a):
-    night(img, t, bottom=(30,66,140), ymax=170)
-    d = ocean(img, t, int(level), 4)
-    d.polygon([(128,H),(128,300),(150,268),(150,206),(216,206),(216,H)], fill=(10,18,40), outline=(80,120,200))
-    d.rectangle([168,176,196,206], fill=(16,28,56), outline=EDGE); d.polygon([(164,176),(182,158),(200,176)], fill=(24,44,88)); d.rectangle([176,186,184,196], fill=ICE)
-    d.line([124,200,124,330], fill=WHITE)
-    for y in range(206, 330, 12): d.line([120, y, 124, y], fill=WHITE)
-    return d
+@shot(A('p1', 'et', -.2))
+def energy(img, t, a, dur):
+    d = gridbg(img); cx, cy = 108, 240
+    for k in range(5):
+        u = (a*.8+k/5) % 1; r = 10+u*96; d.ellipse([cx-r, cy-r, cx+r, cy+r], outline=mix((226,236,255), (20,40,90), u), width=3)
+    d.ellipse([cx-18, cy-18, cx+18, cy+18], fill=WHITE)
+    def ov(o):
+        title(o, a, "Une énergie", "*énorme*", size=92)
+    return ov
 
 @shot(A('p2'))
-def tides(img, t, a, dur):
-    level = 258-30*math.sin(a*2.1)
-    d = tide_scene(img, t, level, a); mx = 50+a*8; moon(d, mx, 130, 20)
-    for k in range(3):
-        u = (a*.9+k/3) % 1
-        x = 60+k*14; y = level-u*(level-160); d.line([x, y, x, y+6], fill=ICE); d.line([x-2, y+2, x, y], fill=ICE); d.line([x+2, y+2, x, y], fill=ICE)
+def danger(img, t, a, dur):
+    cam = camlerp((10, 50, 3.4), (10.4, 51, 6), a/dur); d = draw_map(img, cam); x, y = cam(10.4, 51.2); pin(d, x, y, t, WHITE)
     def ov(o):
-        title(o, a, "La Lune crée", "les *marées*", size=72)
+        title(o, a, "Et si les *nazis*", "en faisaient une arme ?", size=56)
+        o.tag('ALLEMAGNE', full((x, y)), (540, 1500), since(t, 'p2', 'nazis'))
+    return ov
+
+@shot(A('p2', 'aout', -.5))
+def letter(img, t, a, dur):
+    d = gridbg(img); u = ease(a/.6); y = lerp(420, 130, u)
+    d.rectangle([44, y, 172, y+180], fill=(226,236,255), outline=BLUE, width=3)
+    r = random.Random(4)
+    for i in range(10): d.line([58, y+22+i*13, 58+r.randrange(60, 100)*clamp(a*1.2-i*.14), y+22+i*13], fill=(40,70,130), width=3)
+    s = clamp(since(t, 'p2', 'signe')/1.0)
+    if s > 0:
+        pts = [(96+i*3, y+160+math.sin(i*1.1)*6-i*.3) for i in range(int(20*s)+2)]; d.line(pts, fill=(10,20,44), width=2)
+    def ov(o):
+        title(o, a, "Août *1939*", "la lettre d'Einstein", size=64)
+        o.card('POUR', 'LE PRÉSIDENT', 540, 500, since(t, 'p2', 'president'))
     return ov
 
 @shot(A('p3'))
-def suntide(img, t, a, dur):
-    u = ease(a/1.2); amp = 30-17*u; level = 258-amp*math.sin(a*2.1)
-    d = tide_scene(img, t, level, a)
-    d.ellipse([28,108,74,154], fill=(236,242,255))
-    for k in range(12):
-        an = k/12*6.28+t; d.line([51+math.cos(an)*27, 131+math.sin(an)*27, 51+math.cos(an)*34, 131+math.sin(an)*34], fill=ICE)
-    def ov(o):
-        title(o, a, "Il resterait", "le *Soleil*", size=72)
-        o.pix('SOLEIL SEUL', 540, 440, 7, ICE, a-.5)
-    return ov
-
-@shot(A('p3', 'des'))
-def bars(img, t, a, dur):
+def folder(img, t, a, dur):
     d = gridbg(img)
-    for x, h, col in ((48, 160, BLUE), (128, 68, (120,180,255))):
-        hh = h*ease((a-.2)/.9)
-        d.rectangle([x+4, 300-hh+4, x+48, 304], fill=(0,0,0)); d.rectangle([x, 300-hh, x+44, 300], fill=col, outline=ICE)
-    d.line([30, 301, 190, 301], fill=WHITE, width=2)
+    d.polygon([(34,150),(92,150),(104,166),(182,166),(182,314),(34,314)], fill=(30,60,130), outline=ICE)
+    d.rectangle([34, 180, 182, 314], fill=(44,86,170), outline=ICE)
+    if since(t, 'p3', 'secret') > 0:
+        d.rectangle([56, 226, 160, 262], fill=(8,14,30), outline=WHITE, width=3)
     def ov(o):
-        title(o, a, "Moins de la *moitié*", "d'aujourd'hui", size=64)
-        o.pix('AVEC LA LUNE', 350, 1560, 4, WHITE, a-.3); o.pix('SANS', 750, 1560, 5, ICE, a-.6)
-        o.pix('HAUTEUR DES MARÉES', 540, 1650, 4, GREY, a-.8)
+        title(o, a, "Trois ans", "plus tard", size=88)
+        o.pix('SECRET', 540, 1190, 9, WHITE, since(t, 'p3', 'secret'))
+        o.card('NOM DE CODE', 'PROJET MANHATTAN', 540, 520, since(t, 'p3', 'manhattan', -.4))
     return ov
 
-@shot(A('p3', 'et'))
-def coast(img, t, a, dur):
-    cam = camlerp((-4, 47, 20), (-1.8, 48.6, 75), a/dur)
-    d = draw_map(img, cam)
-    x, y = cam(-1.51, 48.64); pin(d, x, y, t, WHITE)
+@shot(A('p3', 'son', -.2))
+def chief(img, t, a, dur):
+    night(img, t, bottom=(30,62,124), ymax=200); d = ImageDraw.Draw(img)
+    d.polygon([(0,H),(0,300),(50,268),(100,296),(160,262),(216,290),(216,H)], fill=(8,16,36))
+    person(d, 108, 346, 3.2, rim=(150,200,255)); d.rectangle([90, 236, 126, 240], fill=(3,6,16), outline=ICE); d.rectangle([98, 224, 118, 238], fill=(3,6,16), outline=ICE)
     def ov(o):
-        title(o, a, "Des côtes", "*bouleversées*", size=72)
-        o.tag('MONT-SAINT-MICHEL', full((x, y)), (540, 1500), a-.6)
+        title(o, a, "Robert", "*Oppenheimer*", size=80)
+        o.pix('DIRECTEUR SCIENTIFIQUE', 540, 520, 5, ICE, a-.3)
     return ov
 
 @shot(A('p4'))
-def eclipse(img, t, a, dur):
-    d = night(img, t, bottom=(10,20,48), ymax=384)
-    cx, cy = 108, 210
-    for r, c in ((64,(20,44,100)),(52,(40,86,180)),(44,(120,190,255))):
-        d.ellipse([cx-r, cy-r, cx+r, cy+r], fill=c)
-    off = -90+90*ease(a/1.1)
-    d.ellipse([cx+off-40, cy-40, cx+off+40, cy+40], fill=(3,6,16))
-    if a > 1.6:
-        k = clamp((a-1.6)/.3)
-        d.line([50, 150, 50+116*k, 150+116*k], fill=WHITE, width=6)
-        if k >= 1: d.line([166, 150, 50, 266], fill=WHITE, width=6)
+def stadium(img, t, a, dur):
+    night(img, t, bottom=(34,70,140), ymax=180); d = ImageDraw.Draw(img)
+    d.rectangle([0, 320, W, H], fill=(8,14,32))
+    d.polygon([(16,320),(16,200),(200,270),(200,320)], fill=(20,40,86), outline=ICE)
+    for i in range(1, 7): d.line([16, 200+i*17, 16+i*26, 200+i*17], fill=EDGE, width=2)
+    for x in (20, 196): d.line([x, 200 if x < 100 else 270, x, 130], fill=ICE, width=2); d.rectangle([x-9, 122, x+9, 132], fill=WHITE)
+    if since(t, 'p4', 'stade') > 0:
+        r = 3+(t*14) % 10; d.ellipse([60-r, 296-r, 60+r, 296+r], outline=WHITE)
     def ov(o):
-        title(o, a, "Plus aucune", "*éclipse*", size=76)
+        title(o, a, "Décembre *1942*", "à Chicago", size=68)
+        o.pix('SOUS LES GRADINS', 540, 500, 5, ICE, since(t, 'p4', 'gradins'))
     return ov
 
-@shot(A('p4', 'jour', -.5))
-def daysky(img, t, a, dur):
-    u = ease((a-.4)/1.8)
-    vgrad(img, [(0, mix((60,120,220), (90,160,250), u)), (1, mix((20,44,96), (60,120,210), u))]); d = ImageDraw.Draw(img)
-    d.ellipse([84, 160, 132, 208], fill=WHITE)
-    x = 108+150*u
-    if x < 190: d.ellipse([x-24, 160, x+24, 208], fill=(8,14,30))
-    village(d, t)
+@shot(A('p4', 'une', -.2))
+def chain(img, t, a, dur):
+    d = gridbg(img); step = .55
+    nodes = [(108, 150, 0)]
+    for g in range(1, 4):
+        for i in range(2**g): nodes.append((14+(i+.5)*188/2**g, 150+g*56, g))
+    for k, (x, y, g) in enumerate(nodes):
+        if g and a > g*step:
+            parent = [n for n in nodes if n[2] == g-1]; j = [n for n in nodes if n[2] == g].index((x, y, g)); px, py, _ = parent[j//2]
+            d.line([px, py, x, y], fill=(90,150,240))
+        if a > g*step: d.ellipse([x-8, y-8, x+8, y+8], fill=WHITE if a-g*step < .25 else BLUE, outline=ICE)
     def ov(o):
-        title(o, a, "Plus de *nuit*", "en plein jour", size=72)
+        title(o, a, "La réaction", "en *chaîne*", size=76)
+        o.pix('SCHÉMA SIMPLIFIÉ', 540, 640, 4, GREY, a-.3)
+        o.card('LA PREUVE', "C'EST POSSIBLE", 540, 520-60, since(t, 'p4', 'preuve'))
     return ov
 
-def tilted(img, t, ang, a, ghost=None):
-    night(img, t, bottom=(12,26,60), ymax=384); globe(img, 20+a*25, 0, 108, 228, 62)
-    d = ImageDraw.Draw(img)
-    def axis(an, col, w, dash=False):
-        dx, dy = math.sin(math.radians(an)), -math.cos(math.radians(an))
-        for s in (1, -1):
-            p0 = (108+dx*62*s, 228+dy*62*s); p1 = (108+dx*96*s, 228+dy*96*s)
-            if dash: dashed(d, [p0, p1], col, 1, 4, 3)
-            else: d.line([p0, p1], fill=col, width=w)
-    axis(0, GREY, 1, True); axis(ang, WHITE, 3)
-    return d
+def usa(img, t, a, dur, sites):
+    cam = camlerp((-100, 39, 2.9), (-101, 39, 3.3), a/dur); d = draw_map(img, cam); out = []
+    for name, ll, when, box in sites:
+        p = cam(*ll)
+        if t-when > 0: pin(d, p[0], p[1], t, WHITE)
+        out.append((name, p, t-when, box))
+    return out
 
 @shot(A('p5'))
-def later(img, t, a, dur):
-    d = night(img, t, bottom=(16,34,78))
-    cx, cy = 108, 220
-    d.polygon([(72,150),(144,150),(112,218),(104,218)], outline=ICE)
-    d.polygon([(72,290),(144,290),(112,222),(104,222)], outline=ICE)
-    d.line([66,148,150,148], fill=WHITE, width=4); d.line([66,292,150,292], fill=WHITE, width=4)
-    u = clamp(a/dur)
-    d.polygon([(72+32*u,150+64*u),(144-32*u,150+64*u),(112,218),(104,218)], fill=(120,190,255))
-    d.polygon([(108-34*u,289),(108+34*u,289),(108,289-40*u)], fill=(120,190,255))
-    d.line([108,222,108,288], fill=ICE)
+def sites(img, t, a, dur):
+    pts = usa(img, t, a, dur, [('OAK RIDGE', OAK, A('p5', 'oak'), (850, 1420)), ('HANFORD', HAN, A('p5', 'hanford'), (270, 620))])
     def ov(o):
-        title(o, a, "Le pire prendrait", "*du temps*", size=68)
-        o.pix('TRÈS LONGTEMPS', 540, 1590, 6, ICE, a-.8)
+        title(o, a, "Des villes", "*secrètes*", size=84)
+        for n, p, s, box in pts: o.tag(n, full(p), box, s)
     return ov
 
-@shot(A('p5', 'la'))
-def tilt(img, t, a, dur):
-    d = tilted(img, t, 23.4*ease(a/1.1), a)
-    if a > 1.2: d.arc([108-78, 228-78, 108+78, 228+78], 270, 293, fill=ICE, width=2)
+@shot(A('p5', 'los', -.5))
+def alamos(img, t, a, dur):
+    night(img, t, bottom=(44,90,170), ymax=180); d = ImageDraw.Draw(img)
+    d.polygon([(0,H),(0,286),(20,286),(34,246),(80,246),(96,292),(136,292),(150,262),(196,262),(216,292),(216,H)], fill=(10,20,44), outline=EDGE)
+    for i in range(6):
+        x = 14+i*34; d.rectangle([x, 318, x+26, 338], fill=(22,44,92), outline=ICE); d.polygon([(x-2,318),(x+13,306),(x+28,318)], fill=(34,64,124))
+        d.rectangle([x+9, 324, x+16, 331], fill=(150,200,255))
     def ov(o):
-        title(o, a, "La Terre", "est *penchée*", size=76)
-        o.card('INCLINAISON', 'ENVIRON 23°', 540, 440, a-1.2)
-        o.pix('LES SAISONS', 540, 1650, 6, ICE, a-2.6)
+        title(o, a, "*Los Alamos*", "on fabrique la bombe", size=62)
     return ov
 
 @shot(A('p6'))
-def steady(img, t, a, dur):
-    d = tilted(img, t, 23.4+.6*math.sin(a*3), a)
-    an = t*.9; x, y = 108+math.cos(an)*92, 228+math.sin(an)*26
-    moon(d, x, y, 9)
+def crowd(img, t, a, dur):
+    d = gridbg(img); n = int(77*ease(a/2.2))
+    for i in range(n):
+        x = 18+(i % 11)*18; y = 160+(i//11)*30
+        person(d, x, y+22, .7, rim=(110,170,255))
     def ov(o):
-        title(o, a, "La Lune", "la *stabilise*", size=76)
+        title(o, a, "Environ *130 000*", "personnes", size=68)
     return ov
 
-@shot(A('p6', 'sans'))
-def wobble(img, t, a, dur):
-    ang = 23.4+34*math.sin(a*1.9)*ease(a/1.2)
-    tilted(img, t, ang, a)
+@shot(A('p6', 'et', -.2))
+def blind(img, t, a, dur):
+    d = gridbg(img)
+    for i in range(3):
+        x = 48+i*60; person(d, x, 330, 2.6, rim=ICE)
+        q = clamp(since(t, 'p6', 'ignorent')*2-i*.3)
+        if q > 0: d.text((0, 0), '', fill=WHITE); d.arc([x-9, 196, x+9, 214], 180, 90, fill=WHITE, width=3); d.line([x, 214, x, 222], fill=WHITE, width=3); d.rectangle([x-2, 227, x+1, 231], fill=WHITE)
     def ov(o):
-        title(o, a, "Sans elle,", "elle pourrait *basculer*", size=62)
-        o.pix('LE CLIMAT CHANGERAIT', 540, 1650, 5, ICE, a-1.6)
-        o.pix('SUR UN TEMPS TRÈS LONG', 540, 480, 4, GREY, a-.6)
+        title(o, a, "Beaucoup", "ne *savent pas*", size=76)
     return ov
+
+@shot(A('p6', 'le', -.3))
+def money(img, t, a, dur):
+    d = gridbg(img)
+    for i in range(5):
+        for k in range(int(clamp(a*1.6-i*.2)*(4+i*2))):
+            x = 34+i*37; y = 330-k*9; d.ellipse([x-15, y-6, x+15, y+4], fill=(60,110,210), outline=WHITE)
+    def ov(o):
+        title(o, a, "Près de", "*2 milliards $*", size=80)
+        o.pix("DOLLARS DE L'ÉPOQUE", 540, 520, 5, ICE, a-.6)
+    return ov
+
+def desert(img, t, flash):
+    night(img, t, bottom=mix((30,60,120), (200,224,255), flash), ymax=180); d = ImageDraw.Draw(img)
+    d.polygon([(0,H),(0,306),(40,292),(90,308),(150,290),(216,304),(216,H)], fill=(8,14,32))
+    d.line([150, 292, 150, 236], fill=EDGE, width=2); d.line([138, 292, 150, 236, 162, 292], fill=EDGE); d.rectangle([144, 228, 156, 238], fill=(3,6,16), outline=ICE)
+    return d
 
 @shot(A('p7'))
-def away(img, t, a, dur):
-    d = night(img, t, ymax=384)
-    globe(img, -30+a*10, 10, 44, 250, 46); d = ImageDraw.Draw(img)
-    x = 140+a*9; y = 180-a*3
-    moon(d, x, y, 17)
-    dashed(d, [(72, 232), (x-20, y+10)], ICE, 1, 4, 3, 1, -t*12)
+def trinity(img, t, a, dur):
+    d = desert(img, t, 0); person(d, 40, 330, 1.2, rim=ICE); person(d, 62, 332, 1.2, rim=ICE)
     def ov(o):
-        title(o, a, "Elle *s'éloigne*", "de nous", size=76)
-        o.card('CHAQUE ANNÉE', 'ENVIRON 4 CM', 540, 460, a-1.2)
+        title(o, a, "*16 juillet* 1945", "premier essai", size=68)
+        o.pix('NOUVEAU-MEXIQUE', 540, 520, 6, ICE, since(t, 'p7', 'desert'))
     return ov
 
-@shot(A('p7', 'trop'))
-def ruler(img, t, a, dur):
-    d = gridbg(img)
-    d.rectangle([20, 200, 196, 250], fill=(226,236,255), outline=INK, width=2)
-    for i in range(0, 41):
-        x = 28+i*4; d.line([x, 200, x, 200+(16 if i % 10 == 0 else 8)], fill=INK)
-    u = ease(a/1.6)
-    d.rectangle([28, 262, 28+160*u, 276], fill=BLUE, outline=ICE)
+@shot(A('p7', 'une', -.3))
+def flash(img, t, a, dur):
+    u = clamp(1-abs(a-.7)/1.6); d = desert(img, t, u)
+    r = 8+80*ease(a/1.4); d.ellipse([150-r, 270-r, 150+r, 270+r], outline=WHITE, width=3)
+    d.ellipse([150-r*.4, 270-r*.4, 150+r*.4, 270+r*.4], fill=(240,246,255))
+    d.polygon([(0,H),(0,306),(40,292),(90,308),(150,290),(216,304),(216,H)], fill=(8,14,32))
+    person(d, 40, 330, 1.2, rim=WHITE); person(d, 62, 332, 1.2, rim=WHITE)
     def ov(o):
-        title(o, a, "Trop *lent*", "pour tes yeux", size=72)
-        o.pix('4 CM', 540, 1500, 12, WHITE, a-.3)
+        title(o, a, "Ça", "*marche*", size=110)
     return ov
 
 @shot(A('p8'))
+def japan(img, t, a, dur):
+    cam = camlerp((133, 35.5, 11), (131.5, 33.8, 24), a/dur); d = draw_map(img, cam)
+    p, q = cam(*HIRO), cam(*NAGA); s1, s2 = since(t, 'p8', 'hiroshima'), since(t, 'p8', 'nagasaki')
+    if s1 > 0: pin(d, p[0], p[1], t, WHITE)
+    if s2 > 0: pin(d, q[0], q[1], t, ICE)
+    def ov(o):
+        title(o, a, "*6* et *9* août", "1945", size=84)
+        o.tag('HIROSHIMA', full(p), (780, 640), s1); o.tag('NAGASAKI', full(q), (300, 1560), s2)
+    return ov
+
+def crane(d, x, y, s, col=(226,236,255)):
+    d.polygon([(x-18*s,y-2*s),(x,y+6*s),(x-4*s,y-18*s)], fill=col, outline=BLUE)
+    d.polygon([(x+18*s,y-4*s),(x,y+6*s),(x+8*s,y-16*s)], fill=col, outline=BLUE)
+    d.polygon([(x-7*s,y+2*s),(x+7*s,y+2*s),(x,y+11*s)], fill=col, outline=BLUE)
+    d.line([x+16*s,y-4*s,x+27*s,y-14*s,x+31*s,y-10*s], fill=col, width=2)
+
+@shot(A('p9'))
+def memorial(img, t, a, dur):
+    night(img, t, bottom=(24,48,100), ymax=384); d = ImageDraw.Draw(img)
+    for i, (x, y, s) in enumerate(((48,200,1.0),(150,180,.8),(108,250,1.4),(56,310,.8),(162,300,1.1))):
+        if a > i*.3: crane(d, x+math.sin(t+i)*4, y+math.sin(t*1.7+i)*5, s)
+    def ov(o):
+        title(o, a, "*150 000* à plus de", "*200 000* morts", size=62)
+        o.pix('FIN 1945, SELON LES ESTIMATIONS', 540, 1640-40, 4, ICE, since(t, 'p9', 'estimations', -1))
+    return ov
+
+@shot(A('p9', 'le', -.2))
+def surrender(img, t, a, dur):
+    d = gridbg(img)
+    d.rectangle([52, 140, 164, 290], fill=(226,236,255), outline=BLUE, width=3)
+    for i in range(8): d.line([64, 160+i*13, 152, 160+i*13], fill=(40,70,130), width=3)
+    d.line([104, 268, 104+40*clamp(a), 262], fill=(10,20,44), width=3)
+    def ov(o):
+        title(o, a, "Le Japon", "*capitule*", size=88)
+    return ov
+
+@shot(A('p10'))
 def outro(img, t, a, dur):
-    d = night(img, t)
-    moon(d, 108, 190, 34+a*2)
-    d.polygon([(0,H),(0,322),(70,306),(150,318),(216,300),(216,H)], fill=(4,8,20))
-    person(d, 108, 344, 1.9, rim=(110,170,255))
+    night(img, t, ymax=240); d = ImageDraw.Draw(img); d.polygon([(0,H),(0,320),(216,300),(216,H)], fill=(4,8,20))
+    person(d, 108, 346, 2.4, rim=(150,200,255))
     def ov(o):
         title(o, a, "Et *toi*...", size=92)
-        if a > .8: title(o, a-.8, "tu vas la regarder", "*autrement* ?", size=56, y=330)
+        s = since(t, 'p10', 'est')
+        if s > 0: title(o, s, "tu aurais", "*continué* ?", size=68, y=330)
     return ov
 
 @cover
 def couverture(img):
-    d = night(img, 3); moon(d, 108, 250, 62); village(d, 3)
-    return lambda o: title(o, 9, "Et si la Lune", "*disparaissait ?*", size=112, y=560)
+    d = gridbg(img); nucleus(d, 108, 262, 46)
+    for k, an in enumerate((0, 60, 120)):
+        c, s = math.cos(math.radians(an)), math.sin(math.radians(an))
+        d.line([(108+math.cos(i/40*6.283)*92*c-math.sin(i/40*6.283)*32*s, 262+math.cos(i/40*6.283)*92*s+math.sin(i/40*6.283)*32*c) for i in range(41)], fill=ICE, width=3)
+    return lambda o: title(o, 9, "La création de", "la *bombe atomique*", size=92, y=440)
 
-SFX += [('vanish', 2.2, 'Dissolve', 1), ('animals', .3, 'Swish, soft', .7), ('suntide', .2, 'Count-down, medium', .7), ('bars', .2, 'Bar growing', .8),
-        ('eclipse', 1.6, 'Cinematic slam, big', .7), ('later', .1, 'Clock ticking', .4), ('wobble', .2, 'Rumble, medium', .8), ('away', 1.2, 'Ding, low', .6)]
+SFX += [('hook', .1, 'Riser, 2 s, soft', .5), ('split', .9, 'Burst', .8), ('letter', .1, 'Paper slide', .9), ('folder', .3, 'Book closing', .7),
+        ('stadium', .2, 'Power up', .5), ('chain', .1, 'Bubble pop, medium', .7), ('money', .2, 'Coins stacking', .7),
+        ('flash', .5, 'Cinematic thunderclap, massive', .8), ('surrender', .2, 'Pencil writing', .6)]
 
 if __name__ == '__main__': main()

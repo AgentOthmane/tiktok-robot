@@ -1,13 +1,15 @@
-{"slug":"et-si-la-lune-disparaissait","publish_at":"2026-12-29 19:00","valide":true,"mood":"mystere","cover_ms":75000,
-"caption":"Et si la Lune disparaissait ?\nDes marées affaiblies, des nuits plus noires et une Terre qui finirait par vaciller.\n#science #espace #lune #astronomie",
+{"slug":"bombe-atomique","publish_at":"2026-12-30 12:30","valide":true,"mood":"tension","cover_ms":80000,
+"caption":"Comment on a créé la bombe atomique\nDe la découverte dans un laboratoire à des villes secrètes : l'histoire du projet Manhattan.\n#histoire #science #projetmanhattan #secondeguerremondiale",
 "scenes":[
-["p0","Et si la Lune disparaissait d'un coup, ce soir ? Tu penses que ça changerait juste le ciel. En réalité, toute la planète le sentirait."],
-["p1","La première chose, c'est la nuit. Sans clair de lune, les campagnes deviendraient beaucoup plus noires. Et dans la nature, beaucoup d'animaux, chasseurs comme proies, seraient perturbés : ils règlent leurs sorties sur la Lune."],
-["p2","Ensuite, la mer. La Lune tire les océans vers elle, et c'est surtout elle qui crée les marées."],
-["p3","Sans elle, il resterait seulement l'effet du Soleil. Des marées réduites à moins de la moitié, et des côtes entières complètement bouleversées."],
-["p4","Plus d'éclipses, non plus. Ni de Soleil, ni de Lune. Le jour qui devient nuit en plein après-midi, ce serait terminé."],
-["p5","Mais le plus inquiétant prendrait beaucoup plus de temps. La Terre est penchée d'environ vingt-trois degrés, et c'est ce qui nous donne les saisons."],
-["p6","La Lune aide à garder cette inclinaison stable. Sans elle, la Terre pourrait basculer bien davantage, et le climat pourrait changer profondément."],
-["p7","Et en ce moment même, elle s'éloigne. D'environ quatre centimètres par an. Trop lentement pour que tu le voies. Autrefois, elle était bien plus proche de nous."],
-["p8","Et toi, ce soir, est-ce que tu vas la regarder autrement ?"]
+["p0","Voici comment on a créé la bombe atomique. Tout commence par une découverte dans un laboratoire, et finit avec des villes entières construites en secret."],
+["p1","En décembre 1938, en Allemagne, des chimistes découvrent qu'on peut casser un noyau d'uranium en deux. Et quand il casse, il libère une énergie énorme."],
+["p2","Des savants comprennent vite le danger. Et si les nazis en faisaient une arme ? En août 1939, Einstein signe une lettre pour prévenir le président américain."],
+["p3","Trois ans plus tard, les États-Unis lancent un programme secret : le projet Manhattan. Son directeur scientifique s'appelle Robert Oppenheimer."],
+["p4","En décembre 1942, sous les gradins d'un stade de Chicago, une équipe réussit la première réaction en chaîne contrôlée. La preuve que c'est possible."],
+["p5","Ensuite, tout s'accélère. Des villes secrètes sortent de terre. À Oak Ridge et à Hanford, on produit le combustible. À Los Alamos, dans le désert, on fabrique la bombe."],
+["p6","Au plus fort du projet, environ cent trente mille personnes travaillent dessus. Et beaucoup ignorent ce qu'elles fabriquent. Le coût : près de deux milliards de dollars de l'époque."],
+["p7","Le 16 juillet 1945, au petit matin, premier essai dans le désert du Nouveau-Mexique. Une lumière plus forte que le soleil. Ça marche."],
+["p8","Trois semaines plus tard, le 6 août, une bombe est lâchée sur Hiroshima. Le 9 août, une autre sur Nagasaki."],
+["p9","Avant la fin de l'année, on compte entre cent cinquante mille et plus de deux cent mille morts, selon les estimations. Le Japon, lui, a capitulé. La Seconde Guerre mondiale s'arrête là."],
+["p10","Et toi, si tu avais été l'un de ces savants, est-ce que tu aurais continué ?"]
 ]}
