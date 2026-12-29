@@ -33,7 +33,7 @@ Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y re
   Les schémas sont marqués « SCHÉMA SIMPLIFIÉ ». Chaque chiffre affiché est vérifié comme le texte.
 - Voix : « Voix grave 4 » (choisie le 29/12, réglée dans voice.py, ne pas changer) : Qwen (voix/ref.mp3) rendue plus grave,
   débit 1,0 (plus posé, demandé le 30/12), secours « Tom A ». Prévoir assez de texte pour atteindre 1 min 35
-  (environ 270 à 320 mots, à ajuster selon les durées mesurées). Vidéo plus longue : même rythme de plans, donc plus de plans au total. Écrire comme on parle, 2 à 3 phrases enchaînées par scène.
+  (280 à 330 mots ; mesuré le 30/12 : environ 2,7 mots par seconde, 266 mots = 1 min 38). Vidéo plus longue : même rythme de plans, donc plus de plans au total. Écrire comme on parle, 2 à 3 phrases enchaînées par scène.
 - Musique de fond différente à chaque vidéo (champ "mood" : triste, tension, epique, mystere), environ 15 dB sous la voix (discrète, demandé le 30/12).
 - Effets sonores : 6 à 10 par vidéo, choisis dans la bibliothèque @fastmotion/sfx selon le sujet (liste SFX de
   pixel_scene.py), seulement quand l'image les justifie, jamais la même sélection que les vidéos précédentes.
