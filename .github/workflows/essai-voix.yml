@@ -1,0 +1,32 @@
+# Essai de la voix Qwen sur une branche : ne publie rien.
+name: essai-voix
+on:
+  push:
+    branches: [voix-qwen]
+    paths: ['essai_voix.json', '.github/workflows/essai-voix.yml']
+permissions:
+  contents: write
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      VOICE: models/vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx
+      ASR: models/
+      TAKES: '3'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: sh setup.sh
+      - run: cp essai_voix.json script.json && python3 voice.py
+      - run: |
+          git checkout -q -b voix-qwen-resultat
+          git config user.name essai-voix
+          git config user.email essai-voix@users.noreply.github.com
+          mkdir -p res && cp vo.wav meta.json res/
+          git add -f res
+          git commit -qm "Essai voix"
+          git push -qf origin voix-qwen-resultat

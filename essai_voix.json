@@ -1,0 +1,62 @@
+{
+ "slug": "essai-coree-docu",
+ "mood": "tension",
+ "scenes": [
+  [
+   "p0",
+   "En Corée du Nord, une série télé peut te coûter la vie. Imagine. Un ami te glisse une clé. Dedans, une série de Corée du Sud."
+  ],
+  [
+   "p1",
+   "Juste pour l'avoir gardée, tu risques des années de travaux forcés. Et si tu la partages, l'ONU l'affirme : des personnes ont été exécutées pour ça."
+  ],
+  [
+   "p2",
+   "Ici, ta radio et ta télé sont bloquées sur les chaînes de l'État. Des contrôleurs peuvent venir fouiller chez toi."
+  ],
+  [
+   "p3",
+   "Internet n'existe pas pour toi. Et la nuit, vu de l'espace, ton pays est presque noir."
+  ],
+  [
+   "p4",
+   "Et son revenu par habitant est environ {28|vingt-huit} fois plus faible qu'au sud, selon la Banque de Corée."
+  ],
+  [
+   "p5",
+   "Chaque semaine, tu avoues tes fautes devant les autres. Et tu dénonces les leurs."
+  ],
+  [
+   "p6",
+   "Ta famille est classée avant même ta naissance : loyale, hésitante, ou hostile. Ce classement peut te fermer des études, des métiers, des villes."
+  ],
+  [
+   "p7",
+   "Et la faute d'un seul peut retomber sur trois générations."
+  ],
+  [
+   "p8",
+   "Partir est interdit sans autorisation. Au sud, la frontière est l'une des plus militarisées du monde."
+  ],
+  [
+   "p9",
+   "Entre les deux Corées, une bande de {4|quatre} kilomètres de large coupe la péninsule sur environ {250|deux cent cinquante} kilomètres."
+  ],
+  [
+   "p10",
+   "Alors certains traversent un fleuve, vers la Chine. S'ils sont repris, c'est la prison, et parfois pire."
+  ],
+  [
+   "p11",
+   "En {2009|deux mille neuf}, près de {3 000|trois mille} Nord-Coréens avaient réussi à rejoindre le Sud. En {2025|deux mille vingt-cinq}, à peine plus de {200|deux cents}."
+  ],
+  [
+   "p12",
+   "Et pourtant, certains regardent encore ces séries, lumière éteinte, en sachant exactement ce qu'ils risquent."
+  ],
+  [
+   "p13",
+   "Et toi… pour un seul épisode, est-ce que tu prendrais ce risque ?"
+  ]
+ ]
+}
