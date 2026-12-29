@@ -9,7 +9,11 @@ Règles validées par le propriétaire :
   « Et si la Terre s'arrêtait d'un coup ? ».
 - Thèmes : géopolitique, histoire, géographie, science (dont espace et « et si ») et monde (précisé le 28/12) ;
   des sujets qui choquent ou surprennent.
-- Fin sans proposition ni question aux spectateurs (pas de « tu choisirais quoi ? », « dis-moi en commentaire ») : on raconte et on conclut.
+- Fin (demandé le 29/12, remplace « pas de question à la fin ») : après le récit, une dernière phrase naturelle qui conclut et s'adresse
+  au spectateur, du type « Et toi… est-ce que tu prendrais ce risque ? », liée au sujet. Pas de « commente », « abonne-toi » ni choix A ou B.
+- Aucun texte par-dessus un autre (demandé le 29/12) : sous-titres, titres, étiquettes, chiffres et sources ne doivent jamais se
+  toucher. Quand un grand titre dit déjà la phrase, pas de sous-titres en même temps. Vérifier plusieurs instants de chaque plan.
+- Voix la plus naturelle possible (demandé le 29/12) : écrire comme on parle, phrases qui s'enchaînent, 2 à 3 phrases par scène.
 - Voix Piper « Tom A » (réglages dans voice.py), assez sombre, posée mais dynamique, qui donne envie d’écouter (28/12), pauses aux virgules et aux points.
 - Musique de fond différente à chaque vidéo, stylée et assortie au sujet et à son ambiance (demandé le 28/12), discrète :
   pas forte mais on doit l'entendre (environ 9 dB sous la voix, réglage du 28/12 après écoute).
