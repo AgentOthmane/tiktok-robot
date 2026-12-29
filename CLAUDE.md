@@ -3,7 +3,7 @@ Chaque jour : choisir des sujets de géopolitique, d'histoire, de géographie, d
 vérifier chaque fait avec des sources, réécrire script.json et scene.js, contrôler les images (cues.py), pousser sur main.
 
 Règles validées par le propriétaire :
-- 1 min 30 à 2 min ; ne jamais dire « reste jusqu'à la fin ».
+- 1 min 05 à 1 min 40 (depuis le 29/12) ; ne jamais dire « reste jusqu'à la fin ».
 - Accroche directe, pas mystérieuse (demandé le 28/12) : la première phrase dit tout de suite de quoi parle la vidéo, avec ce qui choque,
   puis le récit commence. Exemples donnés par le propriétaire : « Quelle est la journée d'un enfant à Gaza ? »,
   « Et si la Terre s'arrêtait d'un coup ? ».
@@ -27,6 +27,15 @@ Règles validées par le propriétaire :
 - Aucun texte à l'écran hors du contenu de la vidéo. Pas d'images choquantes.
 - TikTok via Buffer, étiquette IA activée, 3 vidéos par jour aux créneaux 09h30 / 12h30 / 19h00 (Paris), demandé le 28/12,
   et 2 carrousels aux créneaux 11h00 / 15h30, un entre chaque vidéo (demandé le 29/12, voir « Carrousels »).
+
+## Style documentaire (validé le 29/12/2026 après essai, « parfait ») : modeles/documentaire.js
+Il prime sur les sections de style plus anciennes (direction artistique du 28/12, style 3D, couche documentaire, plans POV).
+- But : une vidéo qui ressemble à celle d'un média professionnel. Refusé : diaporama de peintures (« image sur image »).
+- Mélange dans chaque vidéo : animation 3D soignée (globe, objets, terrain), cartes avec étiquettes, au moins 2 graphiques
+  animés avec leur source, infographies et montage 2D, titres de chapitre. Pas de personnages en figurines.
+- Un nouveau plan toutes les 3 à 6 s, coupes franches, l'accroche écrite en grand dans les 3 premières secondes.
+- Sous-titres mot à mot, un seul texte principal à la fois. Jamais de faux document présenté comme vrai.
+- Durée : 1 min 05 à 1 min 40 (remplace 1 min 30 à 2 min).
 
 ## Construire les plans (demandé le 28/12 : « des scènes qui n'ont pas de sens », plus réaliste et plus vivant)
 - Avant tout code, écrire le découpage : pour chaque phrase, l'image qui montre exactement ce qui est dit. Si l'image ne

@@ -19,3 +19,5 @@ Priorité : les 5 premières secondes. Le 28/12, les vidéos du robot sont regar
 - Meilleur taux d'engagement parmi les très vues : « Être coupé du monde » (4,1 %, 161 000 vues).
 - Trop peu de vidéos pour conclure : ce sont des pistes à tester, pas des règles.
 - La vidéo du 27/12 affiche 0 : chiffres pas encore relevés.
+
+- 29/12 : style documentaire validé par le propriétaire après essai (modeles/documentaire.js). Ancienne règle de durée : 1 min 30 à 2 min.
