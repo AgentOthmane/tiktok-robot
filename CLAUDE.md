@@ -5,6 +5,12 @@ Le propriétaire a annulé les sujets lancés. Ces 4 vidéos sont faites par sa 
 La tâche lancée le 29/12 à 13:31 UTC NE POUSSE PLUS AUCUN script.json : écris seulement ton résumé et termine.
 (Section à supprimer après le 30/12, avec le garde-fou "valide" de publish.yml.)
 
+## ARRÊT (30/12, 02h40 heure du propriétaire) : vidéos du 31/12
+Le propriétaire a demandé lui-même 3 sujets pour le 31/12 (chat de Schrödinger 09:30, réserve de graines du Svalbard 12:30,
+piège de Thucydide 19:00). La discussion principale les fabrique et les lance.
+La tâche lancée le 30/12 NE POUSSE AUCUN script.json : écris seulement ton résumé et termine.
+(Section à supprimer après le 31/12. Dès la tâche du 31/12, la production reprend normalement pour le 01/01.)
+
 Chaque jour : choisir des sujets de géopolitique, d'histoire, de géographie, de science ou du monde qui font rester,
 vérifier chaque fait avec des sources, réécrire script.json et pixel_scene.py, contrôler les images (pixel_scene.py check), pousser sur main.
 
