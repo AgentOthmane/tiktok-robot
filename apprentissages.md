@@ -21,3 +21,12 @@ Priorité : les 5 premières secondes. Le 28/12, les vidéos du robot sont regar
 - La vidéo du 27/12 affiche 0 : chiffres pas encore relevés.
 
 - 29/12 : style documentaire validé par le propriétaire après essai (modeles/documentaire.js). Ancienne règle de durée : 1 min 30 à 2 min.
+
+### 29/12/2026 (après-midi) — aucune vidéo fabriquée : attente du moteur pixel
+- Aucune règle changée. pixel/ n'est sur aucune branche.
+- Temps moyen regardé (relevé du 29/12, vidéos de moins de 48 h : indication seulement, pas une conclusion) :
+  Terre 18,1 s (685 vues), Tuvalu 13,8 s (106), Corée du Nord 13,5 s (805), Pompéi 12,9 s (723),
+  Vietnam 10,6 s (276), Titanic 9,7 s (242).
+- Hypothèse à vérifier : la question « Et si… » directe retient mieux que « Dans la peau de… ».
+- Essai prévu pour les premières vidéos pixel (à lancer quand le moteur est là) : mouvement et image forte dès la première
+  seconde, et durée de 65 à 75 s (dans la plage autorisée), à comparer au temps moyen regardé.
