@@ -39,9 +39,10 @@ Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y re
   sujet central en relief (pixel/fx.py : shaded, sphere, cluster, pen_hand ; dessiner de nouveaux sujets propres au thème),
   faisceau de lumière (spotlight), traînées (streaks) et un titre choc avec un mot énorme sur l'accroche (o.punch).
   Garder le bleu foncé et noir. S'inspirer de la méthode, ne rien recopier des exemples (dessins, logos, textes).
-- Voix : « Voix grave 4 » (choisie le 29/12, réglée dans voice.py, ne pas changer) : Qwen (voix/ref.mp3) rendue plus grave,
-  débit 1,0 (plus posé, demandé le 30/12), secours « Tom A ». Prévoir assez de texte pour atteindre 1 min 35
-  (280 à 330 mots ; mesuré le 30/12 : environ 2,7 mots par seconde, 266 mots = 1 min 38). Vidéo plus longue : même rythme de plans, donc plus de plans au total. Écrire comme on parle, 2 à 3 phrases enchaînées par scène.
+- Voix : celle des anciennes vidéos du propriétaire, copiée (choisie le 30/12, « essai 1 », remplace « Voix grave 4 ») :
+  Qwen avec voix/ref_ancienne.mp3, sans retouche de hauteur ni de débit, réglée dans voice.py, ne pas changer ; secours « Tom A ».
+  Elle parle plus vite que l'ancienne (environ 3,3 mots par seconde sur le court essai, à remesurer sur la première vidéo) :
+  prévoir 320 à 380 mots pour tenir entre 1 min 35 et 2 min 10. Écrire comme on parle, 2 à 3 phrases enchaînées par scène.
 - Musique de fond différente à chaque vidéo (champ "mood" : triste, tension, epique, mystere), environ 15 dB sous la voix (discrète, demandé le 30/12).
 - Effets sonores : 6 à 10 par vidéo, choisis dans la bibliothèque @fastmotion/sfx selon le sujet (liste SFX de
   pixel_scene.py), seulement quand l'image les justifie, jamais la même sélection que les vidéos précédentes.
