@@ -13,7 +13,7 @@ jobs:
     env:
       VOICE: models/vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx
       ASR: models/
-      TAKES: '3'
+      TAKES: '2'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

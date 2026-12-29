@@ -1,62 +1,11 @@
-{
- "slug": "essai-coree-docu",
- "mood": "tension",
- "scenes": [
-  [
-   "p0",
-   "En Corée du Nord, une série télé peut te coûter la vie. Imagine. Un ami te glisse une clé. Dedans, une série de Corée du Sud."
-  ],
-  [
-   "p1",
-   "Juste pour l'avoir gardée, tu risques des années de travaux forcés. Et si tu la partages, l'ONU l'affirme : des personnes ont été exécutées pour ça."
-  ],
-  [
-   "p2",
-   "Ici, ta radio et ta télé sont bloquées sur les chaînes de l'État. Des contrôleurs peuvent venir fouiller chez toi."
-  ],
-  [
-   "p3",
-   "Internet n'existe pas pour toi. Et la nuit, vu de l'espace, ton pays est presque noir."
-  ],
-  [
-   "p4",
-   "Et son revenu par habitant est environ {28|vingt-huit} fois plus faible qu'au sud, selon la Banque de Corée."
-  ],
-  [
-   "p5",
-   "Chaque semaine, tu avoues tes fautes devant les autres. Et tu dénonces les leurs."
-  ],
-  [
-   "p6",
-   "Ta famille est classée avant même ta naissance : loyale, hésitante, ou hostile. Ce classement peut te fermer des études, des métiers, des villes."
-  ],
-  [
-   "p7",
-   "Et la faute d'un seul peut retomber sur trois générations."
-  ],
-  [
-   "p8",
-   "Partir est interdit sans autorisation. Au sud, la frontière est l'une des plus militarisées du monde."
-  ],
-  [
-   "p9",
-   "Entre les deux Corées, une bande de {4|quatre} kilomètres de large coupe la péninsule sur environ {250|deux cent cinquante} kilomètres."
-  ],
-  [
-   "p10",
-   "Alors certains traversent un fleuve, vers la Chine. S'ils sont repris, c'est la prison, et parfois pire."
-  ],
-  [
-   "p11",
-   "En {2009|deux mille neuf}, près de {3 000|trois mille} Nord-Coréens avaient réussi à rejoindre le Sud. En {2025|deux mille vingt-cinq}, à peine plus de {200|deux cents}."
-  ],
-  [
-   "p12",
-   "Et pourtant, certains regardent encore ces séries, lumière éteinte, en sachant exactement ce qu'ils risquent."
-  ],
-  [
-   "p13",
-   "Et toi… pour un seul épisode, est-ce que tu prendrais ce risque ?"
-  ]
- ]
-}
+{"slug":"essai-frontieres-pixel","mood":"mystere","scenes":[
+["p0","Il existe sur Terre un endroit dont aucun pays ne veut. Et ce n'est même pas la frontière la plus bizarre."],
+["p1","Il s'appelle Bir Tawil, entre l'Égypte et le Soudan. Environ deux mille kilomètres carrés de désert, et personne pour les réclamer."],
+["p2","Pourquoi ? Parce qu'il y a deux tracés de la frontière. Avec l'un, l'Égypte obtient près de la mer Rouge un territoire dix fois plus grand. Avec l'autre, c'est le Soudan."],
+["p3","Alors réclamer Bir Tawil, ce serait accepter le mauvais tracé, et perdre le gros morceau."],
+["p4","Aux Pays-Bas, à Baarle, c'est tout l'inverse. La Belgique possède vingt-deux petits morceaux de terre au milieu du pays."],
+["p5","Et à l'intérieur de certains, il y a des morceaux néerlandais. La frontière traverse même des maisons : ton adresse dépend de ta porte d'entrée."],
+["p6","Plus au nord, dans le détroit de Béring, deux îles se font face. La Grande Diomède est russe. La Petite est américaine."],
+["p7","Moins de quatre kilomètres les séparent. Mais la ligne de changement de date passe entre elles, avec vingt et une heures de décalage. D'une île, tu regardes presque demain."],
+["p8","Et toi, tu savais qu'une terre pouvait n'appartenir à personne ?"]
+]}
