@@ -2,16 +2,16 @@
  "6b3116f27b4f623d927189d7": {
   "date": "2026-12-27T13:47:30.843Z",
   "titre": "Ton anniversaire vient de t'envoyer à la guerre. Toi, tu serais parti ? 🪖",
-  "maj": "2026-12-28T10:18:59.234Z",
+  "maj": "2026-12-29T09:21:14.696Z",
   "metrics": {
-   "reactions": 10,
+   "reactions": 11,
    "comments": 1,
-   "engagementRate": 4.17,
-   "views": 264,
+   "engagementRate": 4.35,
+   "views": 276,
    "shares": 0,
-   "reach": 0,
-   "totalTimeWatched": 53.75,
-   "averageTimeWatched": 10.54
+   "reach": 256,
+   "totalTimeWatched": 56.47,
+   "averageTimeWatched": 10.59
   }
  },
  "6b30f297ed9b15156a3ac6ea": {
@@ -287,52 +287,67 @@
  "6b319eb365381f754b6bc0d3": {
   "date": "2026-12-28T08:30:00.000Z",
   "titre": "Vivre en Corée du Nord",
-  "maj": "2026-12-28T10:18:59.234Z",
+  "maj": "2026-12-29T09:21:14.696Z",
   "metrics": {
-   "reactions": 8,
+   "reactions": 14,
    "comments": 0,
-   "engagementRate": 2.38,
-   "views": 378,
-   "shares": 1,
+   "engagementRate": 1.99,
+   "views": 805,
+   "shares": 2,
    "reach": 0,
-   "totalTimeWatched": 70.57,
-   "averageTimeWatched": 13.32
+   "totalTimeWatched": 194.42,
+   "averageTimeWatched": 13.47
   }
  },
  "6b31962a7b4f623d92a595f2": {
   "date": "2026-12-28T11:30:00.000Z",
   "titre": "Et si la Terre arrêtait de tourner d'un coup ?",
-  "maj": "2026-12-27T22:50:18.374Z",
+  "maj": "2026-12-29T09:21:14.696Z",
   "metrics": {
-   "reactions": 0,
+   "reactions": 11,
    "comments": 0,
-   "engagementRate": 0,
-   "views": 0,
+   "engagementRate": 1.61,
+   "views": 685,
    "shares": 0,
    "reach": 0,
-   "totalTimeWatched": 0,
-   "averageTimeWatched": 0
+   "totalTimeWatched": 228.43,
+   "averageTimeWatched": 18.11
   }
  },
  "6b312fd14276e63d63940bdf": {
   "date": "2026-12-27T18:30:00.000Z",
   "titre": "Dans la peau d'un passager du Titanic",
-  "maj": "2026-12-28T10:18:59.234Z",
+  "maj": "2026-12-29T09:21:14.696Z",
   "metrics": {
-   "reactions": 21,
+   "reactions": 22,
    "comments": 0,
-   "engagementRate": 8.97,
-   "views": 234,
+   "engagementRate": 9.09,
+   "views": 242,
    "shares": 0,
-   "reach": 0,
-   "totalTimeWatched": 41.5,
-   "averageTimeWatched": 9.69
+   "reach": 217,
+   "totalTimeWatched": 43.4,
+   "averageTimeWatched": 9.65
   }
  },
  "6b319bd7ff2c8162da989a90": {
   "date": "2026-12-28T18:00:00.000Z",
   "titre": "Le dernier jour à Pompéi",
-  "maj": "2026-12-27T23:14:31.678Z",
+  "maj": "2026-12-29T09:21:14.696Z",
+  "metrics": {
+   "reactions": 20,
+   "comments": 1,
+   "engagementRate": 2.9,
+   "views": 723,
+   "shares": 0,
+   "reach": 0,
+   "totalTimeWatched": 164.17,
+   "averageTimeWatched": 12.88
+  }
+ },
+ "6b329ae8b3ada33986723b33": {
+  "date": "2026-12-29T10:00:00.000Z",
+  "titre": "Ces catastrophes qu'un pouvoir a voulu cacher",
+  "maj": "2026-12-28T17:22:48.597Z",
   "metrics": {
    "reactions": 0,
    "comments": 0,
@@ -342,6 +357,21 @@
    "reach": 0,
    "totalTimeWatched": 0,
    "averageTimeWatched": 0
+  }
+ },
+ "6b31a09dcd21efd262cae388": {
+  "date": "2026-12-29T08:30:00.000Z",
+  "titre": "Tuvalu, le pays que la mer menace d'avaler",
+  "maj": "2026-12-29T09:21:14.696Z",
+  "metrics": {
+   "reactions": 5,
+   "comments": 0,
+   "engagementRate": 4.72,
+   "views": 106,
+   "shares": 0,
+   "reach": 0,
+   "totalTimeWatched": 22.33,
+   "averageTimeWatched": 13.82
   }
  }
 }
