@@ -3,7 +3,7 @@ name: essai-voix
 on:
   push:
     branches: [voix-qwen]
-    paths: ['essai_voix.json', '.github/workflows/essai-voix.yml']
+    paths: ['essai_voix.json', 'voice.py', 'setup.sh', '.github/workflows/essai-voix.yml']
 permissions:
   contents: write
 jobs:
