@@ -14,3 +14,4 @@
 - 30/12 : catastrophes étranges (mélasse de Boston, bière de Londres, smog de 1952, lac Nyos)
 - 30/12 : villes abandonnées (Centralia, Hashima, Plymouth, Wittenoom)
 - 30/12 : drames évitables (Bhopal, Rana Plaza, Aberfan, Seveso)
+- Et si la Lune disparaissait ? (science, 29/12/2026 19h00)
