@@ -26,7 +26,7 @@ Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y re
 - Pixel 2D, bleu foncé et noir, texte blanc et accent bleu clair. Même montage que les anciennes vidéos du propriétaire :
   un titre court en haut (2 lignes au plus, un mot en accent), pas de sous-titres mot à mot, plans de 3 à 4 s (6 s au plus),
   cartes qui zooment, étiquettes reliées, cartouches chiffrés, texte pixel, scènes pixel animées (personnages, mer, ciel).
-- pixel_scene.py est la vidéo du jour : à réécrire pour chaque sujet (celui sur main « frontières absurdes » est le modèle).
+- pixel_scene.py est la vidéo du jour : à réécrire pour chaque sujet (modèle : la version sur main). Décors réutilisables (personnage, mer, navire, horloge, station) : pixel/decors.py.
   Cadre : pixel/base.py (@shot, @cover, SFX, minutage sur les mots avec A('p2','mot')) ; dessin : pixel/engine.py
   (cartes, globe, caméra, polices, cartouches). Au moins un plan nouveau dessiné pour le sujet, pas de décor recopié tel quel.
 - Aucun texte sur un autre : `python3 pixel_scene.py check` (n'affiche aucune ligne « PB »), puis regarder chk/*.jpg.

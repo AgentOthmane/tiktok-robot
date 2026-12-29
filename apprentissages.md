@@ -10,6 +10,11 @@ La production quotidienne lit ce fichier avant de choisir les sujets et d'écrir
 Priorité : les 5 premières secondes. Le 28/12, les vidéos du robot sont regardées en moyenne 10 à 13 s sur environ 100 s
 (Corée du Nord 378 vues, 13 s ; Vietnam 264 vues, 11 s ; Titanic 234 vues, 10 s ; chiffres à quelques heures, à revoir).
 
+## Point du 29/12 au soir (relevé Buffer de 09h21 UTC)
+- Robot, ancien style : 106 à 805 vues, temps moyen regardé 9,7 à 18,1 s (moins de 48 h, pas de conclusion).
+- Anciennes vidéos du propriétaire : 6 140 à 346 825 vues (médiane environ 29 600), temps moyen 21 à 31 s quand il est connu.
+- Format pixel à partir de la vidéo du 29/12 19h00 : le comparer à âge égal (48 h au moins).
+
 ## Journal
 ### 28/12/2026 — essai « vie quotidienne » annulé par le propriétaire avant tout début.
 ### 28/12/2026 — premier relevé (18 anciennes vidéos du propriétaire, style différent du robot)
