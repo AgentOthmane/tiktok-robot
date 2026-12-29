@@ -61,13 +61,13 @@ try:
             if best is None or score>best[0]: best=(score,x)
         return best[1]
     FILTER='highpass=f=50,acompressor=threshold=-18dB:ratio=2:makeup=1.6,alimiter=limit=0.95'
-    # « Voix grave 4 », choisie par le propriétaire le 29/12 : plus grave (rééchantillonnage, sans effet robot), débit 1,08.
+    # « Voix grave 4 », choisie par le propriétaire le 29/12 : plus grave (rééchantillonnage, sans effet robot), débit 1,0 (plus posé, demandé le 30/12).
     # Appliqué à chaque paragraphe AVANT le minutage, pour que les mots restent calés.
     _brut=say
     def say(text):
         x=_brut(text).astype(np.float32)
         return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-f','f32le','-ac','1','-ar',str(sr),'-i','-',
-            '-af',f'asetrate={int(sr*.92)},aresample={sr},atempo={1.08/.92:.6f}','-f','f32le','-ar',str(sr),'-'],
+            '-af',f'asetrate={int(sr*.92)},aresample={sr},atempo={1.0/.92:.6f}','-f','f32le','-ar',str(sr),'-'],
             input=x.tobytes(),capture_output=True,check=True).stdout,np.float32).astype(float)
     print('voix : Qwen',flush=True)
 except Exception as e:
@@ -86,7 +86,7 @@ except Exception as e:
     FILTER='highpass=f=50,rubberband=pitch=0.9,bass=g=4:f=130,treble=g=-1.5:f=5000,acompressor=threshold=-18dB:ratio=2.5:makeup=2,alimiter=limit=0.95'
 for sid,t in L:
     spoken,words=parse(t); x=say(spoken)
-    gap=.55 if sid in('hook','draw','child') else .3
+    gap=.65 if sid in('hook','draw','child') else .45
     meta.append(dict(id=sid,a=T,b=T+len(x)/sr+gap,d=len(x)/sr,words=words)); out+=[x,np.zeros(int(gap*sr))]; T+=len(x)/sr+gap
 x=np.concatenate(out+[np.zeros(int(1.2*sr))]); meta[-1]['b']=len(x)/sr; x*=.9/np.abs(x).max()
 def save(n,x,r=sr):
