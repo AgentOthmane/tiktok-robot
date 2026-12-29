@@ -9,7 +9,7 @@ Chaque jour : choisir des sujets de géopolitique, d'histoire, de géographie, d
 vérifier chaque fait avec des sources, réécrire script.json et pixel_scene.py, contrôler les images (pixel_scene.py check), pousser sur main.
 
 Règles validées par le propriétaire :
-- 1 min 05 à 1 min 40 (depuis le 29/12) ; ne jamais dire « reste jusqu'à la fin ».
+- 1 min 35 à 2 min 10 (demandé le 30/12, remplace 1 min 05 à 1 min 40) ; rendu le plus professionnel possible ; ne jamais dire « reste jusqu'à la fin ».
 - Accroche directe, pas mystérieuse (demandé le 28/12) : la première phrase dit tout de suite de quoi parle la vidéo, avec ce qui choque,
   puis le récit commence. Exemples donnés par le propriétaire : « Quelle est la journée d'un enfant à Gaza ? »,
   « Et si la Terre s'arrêtait d'un coup ? ».
@@ -32,8 +32,9 @@ Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y re
 - Aucun texte sur un autre : `python3 pixel_scene.py check` (n'affiche aucune ligne « PB »), puis regarder chk/*.jpg.
   Les schémas sont marqués « SCHÉMA SIMPLIFIÉ ». Chaque chiffre affiché est vérifié comme le texte.
 - Voix : « Voix grave 4 » (choisie le 29/12, réglée dans voice.py, ne pas changer) : Qwen (voix/ref.mp3) rendue plus grave,
-  débit 1,08, secours « Tom A ». Débit rapide : prévoir assez de texte pour atteindre 1 min 05 (environ 190 à 260 mots). Écrire comme on parle, 2 à 3 phrases enchaînées par scène.
-- Musique de fond différente à chaque vidéo (champ "mood" : triste, tension, epique, mystere), environ 9 dB sous la voix.
+  débit 1,0 (plus posé, demandé le 30/12), secours « Tom A ». Prévoir assez de texte pour atteindre 1 min 35
+  (environ 270 à 320 mots, à ajuster selon les durées mesurées). Vidéo plus longue : même rythme de plans, donc plus de plans au total. Écrire comme on parle, 2 à 3 phrases enchaînées par scène.
+- Musique de fond différente à chaque vidéo (champ "mood" : triste, tension, epique, mystere), environ 15 dB sous la voix (discrète, demandé le 30/12).
 - Effets sonores : 6 à 10 par vidéo, choisis dans la bibliothèque @fastmotion/sfx selon le sujet (liste SFX de
   pixel_scene.py), seulement quand l'image les justifie, jamais la même sélection que les vidéos précédentes.
 - La miniature (@cover) occupe les 0,2 dernières secondes.
