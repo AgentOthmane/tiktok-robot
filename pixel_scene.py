@@ -3,6 +3,7 @@ import os, sys, math, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pixel'))
 from base import *
 from decors import *
+from fx import *
 lerp = lambda a, b, u: a+(b-a)*u
 LOS = (-106.3, 35.88); OAK = (-84.27, 36.01); HAN = (-119.5, 46.6); TRI = (-106.47, 33.68); HIRO = (132.46, 34.39); NAGA = (129.87, 32.75)
 
@@ -30,19 +31,15 @@ def atom_split(d, a, start):
 
 @shot(0)
 def hook(img, t, a, dur):
-    d = gridbg(img); z = .72+.28*ease(a/2.4)
-    for k, an in enumerate((0, 60, 120)):
-        pts = []
-        for i in range(41):
-            q = i/40*6.283; x, y = math.cos(q)*86*z, math.sin(q)*30*z; c, s = math.cos(math.radians(an)), math.sin(math.radians(an))
-            pts.append((108+x*c-y*s, 240+x*s+y*c))
-        d.line(pts, fill=(70,130,230), width=2)
-        q = t*3+k*2; x, y = math.cos(q)*86*z, math.sin(q)*30*z; c, s = math.cos(math.radians(an)), math.sin(math.radians(an))
-        d.ellipse([108+x*c-y*s-5, 240+x*s+y*c-5, 108+x*c-y*s+5, 240+x*s+y*c+5], fill=WHITE)
-    nucleus(d, 108, 240, 22*z)
+    vgrad(img, [(0, (3,6,16)), (1, (8,18,44))]); spotlight(img, 108, 20, 112); streaks(img, t)
+    z = .8+.2*ease(a/1.6); d = ImageDraw.Draw(img)
+    orbit = lambda an, q: (108+math.cos(q)*98*z*math.cos(an)-math.sin(q)*34*z*math.sin(an), 258+math.cos(q)*98*z*math.sin(an)+math.sin(q)*34*z*math.cos(an))
+    for an in (0, 1.05, 2.1): d.line([orbit(an, i/48*6.283) for i in range(49)], fill=(70,130,230), width=2)
+    cluster(img, 108, 258, 34*z, ball=9*z)
+    for k, an in enumerate((0, 1.05, 2.1)):
+        x, y = orbit(an, t*3+k*2); sphere(img, x, y, 7, RAMP_ICE)
     def ov(o):
-        title(o, a+.5, "Comment on a créé", "la *bombe atomique*", size=66)
-        o.card("L'HISTOIRE DU", 'PROJET SECRET', 540, 520, since(t, 'p0', 'bombe'))
+        o.punch([('COMMENT ON A CRÉÉ', 78, False), ('LA BOMBE', 176, True), ('ATOMIQUE', 150, False)], a+.5, y=170)
     return ov
 
 @shot(A('p0', 'tout'))
@@ -87,7 +84,13 @@ def lab(img, t, a, dur):
 
 @shot(A('p1', 'quon', -.3))
 def split(img, t, a, dur):
-    d = gridbg(img); atom_split(d, a, max(.8, A('p1', 'deux')-(t-a)))
+    gridbg(img); spotlight(img, 108, 20, 100); d = ImageDraw.Draw(img); start = max(.8, A('p1', 'deux')-(t-a)); u = ease((a-start)/1.1)
+    if a < start:
+        cluster(img, 108+math.sin(a*30)*clamp(a)*2, 246, 36, ball=9); sphere(img, lerp(-10, 66, clamp(a/max(start, .1))), 246, 8, RAMP_ICE)
+    else:
+        for s in (-1, 1): cluster(img, 108+s*58*u, 246+s*16*u, 25, ball=8, seed=2+s)
+        for k in range(10):
+            an = k/10*6.283; r = 16+u*92; d.line([108+math.cos(an)*r, 246+math.sin(an)*r, 108+math.cos(an)*(r+12*(1-u)+4), 246+math.sin(an)*(r+12*(1-u)+4)], fill=WHITE, width=2)
     def ov(o):
         title(o, a, "Casser un noyau", "d'*uranium*", size=68)
         o.pix('SCHÉMA SIMPLIFIÉ', 540, 1600, 4, GREY, a-.3)
@@ -98,7 +101,7 @@ def energy(img, t, a, dur):
     d = gridbg(img); cx, cy = 108, 240
     for k in range(5):
         u = (a*.8+k/5) % 1; r = 10+u*96; d.ellipse([cx-r, cy-r, cx+r, cy+r], outline=mix((226,236,255), (20,40,90), u), width=3)
-    d.ellipse([cx-18, cy-18, cx+18, cy+18], fill=WHITE)
+    sphere(img, cx, cy, 28+math.sin(a*9)*2, RAMP_ICE)
     def ov(o):
         title(o, a, "Une énergie", "*énorme*", size=92)
     return ov
@@ -125,13 +128,16 @@ def danger(img, t, a, dur):
 
 @shot(A('p2', 'aout', -.5))
 def letter(img, t, a, dur):
-    d = gridbg(img); u = ease(a/.6); y = lerp(420, 130, u)
+    gridbg(img); spotlight(img, 100, 30, 110); d = ImageDraw.Draw(img); u = ease(a/.6); y = lerp(420, 130, u)
     d.rectangle([44, y, 172, y+180], fill=(226,236,255), outline=BLUE, width=3)
     r = random.Random(4)
     for i in range(10): d.line([58, y+22+i*13, 58+r.randrange(60, 100)*clamp(a*1.2-i*.14), y+22+i*13], fill=(40,70,130), width=3)
     s = clamp(since(t, 'p2', 'signe')/1.0)
     if s > 0:
-        pts = [(96+i*3, y+160+math.sin(i*1.1)*6-i*.3) for i in range(int(20*s)+2)]; d.line(pts, fill=(10,20,44), width=2)
+        pts = [(70+i*3, y+160+math.sin(i*1.1)*6-i*.3) for i in range(int(20*s)+2)]; d.line(pts, fill=(10,20,44), width=2)
+    q = clamp(since(t, 'p2', 'signe', -.5)/.5)
+    if q > 0:
+        px = 70+60*s; pen_hand(img, px+(1-ease(q))*120, y+160+math.sin(int(20*s)*1.1)*6-20*s*.3*(s > 0), 1.0)
     def ov(o):
         title(o, a, "Août *1939*", "la lettre d'Einstein", size=64)
         o.card('SIGNÉE', 'EINSTEIN', 540, 500, since(t, 'p2', 'signe'))
@@ -170,7 +176,7 @@ def folder(img, t, a, dur):
 
 @shot(A('p3', 'son', -.2))
 def chief(img, t, a, dur):
-    night(img, t, bottom=(30,62,124), ymax=200); d = ImageDraw.Draw(img)
+    night(img, t, bottom=(30,62,124), ymax=200); spotlight(img, 108, 14, 74, y0=60); d = ImageDraw.Draw(img)
     d.polygon([(0,H),(0,300),(50,268),(100,296),(160,262),(216,290),(216,H)], fill=(8,16,36))
     person(d, 108, 346, 3.2, rim=(150,200,255)); d.rectangle([90, 236, 126, 240], fill=(3,6,16), outline=ICE); d.rectangle([98, 224, 118, 238], fill=(3,6,16), outline=ICE)
     def ov(o):
@@ -284,10 +290,10 @@ def blind(img, t, a, dur):
 
 @shot(A('p6', 'le', -.3))
 def money(img, t, a, dur):
-    d = gridbg(img)
+    gridbg(img); spotlight(img, 108, 24, 118); streaks(img, t, 9, 12)
     for i in range(5):
         for k in range(int(clamp(a*1.6-i*.2)*(4+i*2))):
-            x = 34+i*37; y = 330-k*9; d.ellipse([x-15, y-6, x+15, y+4], fill=(60,110,210), outline=WHITE)
+            x = 30+i*39; y = 334-k*9; shaded(img, lambda d: d.ellipse([x-17, y-7, x+17, y+6], fill=255), RAMP_BLUE, bevel=3)
     def ov(o):
         title(o, a, "Près de", "*2 milliards $*", size=80)
         o.pix("DOLLARS DE L'ÉPOQUE", 540, 520, 5, ICE, a-.6)
@@ -417,7 +423,7 @@ def outro(img, t, a, dur):
 
 @shot(A('p10', 'est', -.1))
 def choice(img, t, a, dur):
-    night(img, t, ymax=240); d = ImageDraw.Draw(img); d.polygon([(0,H),(0,320),(216,300),(216,H)], fill=(4,8,20))
+    night(img, t, ymax=240); spotlight(img, 108, 10, 70, y0=80); streaks(img, t, 3, 14); d = ImageDraw.Draw(img); d.polygon([(0,H),(0,320),(216,300),(216,H)], fill=(4,8,20))
     person(d, 108, 346, 2.4+.5*ease(a/dur), rim=(150,200,255))
     def ov(o):
         title(o, a, "Tu aurais", "*continué* ?", size=92)
