@@ -9,3 +9,8 @@
 - Tuvalu, le pays que la mer menace d'avaler (29/12/2026 09h30)
 - 29/12 11h00 (carrousel) : catastrophes qu'un pouvoir a voulu cacher (Tchernobyl, Kychtym, grande famine en Chine, Minamata)
 - 29/12 15h30 (carrousel) : expériences sur des humains sans leur dire (Tuskegee, MK-Ultra, Totsk, Guatemala)
+- 30/12 (carrousels envoyés au propriétaire) : guerre nucléaire évitée de justesse (Arkhipov, NORAD 1979, Petrov, fusée norvégienne)
+- 30/12 : vendus comme sans danger (radium, héroïne Bayer, thalidomide, essence au plomb)
+- 30/12 : catastrophes étranges (mélasse de Boston, bière de Londres, smog de 1952, lac Nyos)
+- 30/12 : villes abandonnées (Centralia, Hashima, Plymouth, Wittenoom)
+- 30/12 : drames évitables (Bhopal, Rana Plaza, Aberfan, Seveso)

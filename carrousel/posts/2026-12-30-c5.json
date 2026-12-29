@@ -1,0 +1,52 @@
+{
+ "caption": "Des catastrophes qu’on aurait pu éviter\nBhopal, Rana Plaza, Aberfan, Seveso : les signaux étaient là.\n#histoire #monde #science #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "DES DRAMES",
+  "QU’ON AURAIT",
+  "PU ÉVITER"
+ ],
+ "cover_prompt": "a silent industrial skyline with chimneys under a heavy dark greenish sky",
+ "subjects": [
+  {
+   "label": "Bhopal, Inde\ndécembre 1984",
+   "label_prompt": "a chemical plant with pipes and tall tanks at night releasing a pale low cloud over nearby houses",
+   "text_prompt": "an empty narrow Indian street at dawn with a thin whitish haze, abandoned sandals on the ground",
+   "texts": [
+    "En pleine nuit, un gaz très toxique s’échappe d’une usine de pesticides.",
+    "Le nuage envahit les quartiers voisins où les gens dorment.",
+    "Des milliers de personnes meurent. C’est l’une des pires catastrophes industrielles."
+   ]
+  },
+  {
+   "label": "Rana Plaza\nBangladesh, 2013",
+   "label_prompt": "a tall plain concrete factory building with a large crack running up its wall, Dhaka",
+   "text_prompt": "rows of sewing machines and colorful fabric rolls in an empty crowded garment workshop",
+   "texts": [
+    "La veille, des fissures apparaissent dans un immeuble d’ateliers textiles.",
+    "Les ouvriers sont malgré tout renvoyés à leurs machines.",
+    "L’immeuble s’effondre : plus de 1 100 morts."
+   ]
+  },
+  {
+   "label": "Aberfan\nPays de Galles, 1966",
+   "label_prompt": "a huge black mound of coal waste looming over a small Welsh village in the rain",
+   "text_prompt": "an empty 1960s primary school classroom with small wooden desks and a chalkboard, grey light from the window",
+   "texts": [
+    "Au-dessus du village s’élève une montagne de déchets de charbon.",
+    "Après de fortes pluies, elle glisse d’un coup sur une école.",
+    "144 morts, dont 116 enfants. Des alertes avaient été ignorées."
+   ]
+  },
+  {
+   "label": "Seveso\nItalie, 1976",
+   "label_prompt": "a small chemical factory in the Italian countryside with a reddish cloud rising from it, summer",
+   "text_prompt": "a fenced off quiet suburban garden with wilted yellow leaves and an abandoned bicycle, 1970s",
+   "texts": [
+    "Une usine chimique laisse échapper un nuage contenant de la dioxine, très toxique.",
+    "Des milliers d’habitants sont exposés et des zones entières évacuées.",
+    "Le drame a donné son nom à des règles européennes sur les sites dangereux."
+   ]
+  }
+ ]
+}

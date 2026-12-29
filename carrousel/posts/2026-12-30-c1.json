@@ -1,0 +1,53 @@
+{
+ "caption": "La guerre nucléaire évitée de justesse\nQuatre fois où tout a failli basculer pendant ou après la guerre froide.\n#histoire #guerrefroide #geopolitique #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "LES FOIS OÙ",
+  "LA GUERRE NUCLÉAIRE",
+  "A FAILLI",
+  "ÉCLATER"
+ ],
+ "cover_prompt": "a dark underground military command room with a single red warning lamp glowing over an empty console, 1960s",
+ "subjects": [
+  {
+   "label": "Au large de Cuba\n1962",
+   "label_prompt": "a diesel submarine surfacing in a heavy grey ocean at dusk, distant warships on the horizon, 1962",
+   "text_prompt": "the cramped hot interior of a 1960s submarine control room, sweating sailors seen from behind, pipes and dim red light",
+   "texts": [
+    "En pleine crise de Cuba, un sous-marin soviétique est encerclé par la marine américaine.",
+    "Coupé de Moscou, son commandant envisage de tirer une torpille nucléaire.",
+    "Un officier, Vassili Arkhipov, s’y oppose. Le sous-marin remonte à la surface."
+   ]
+  },
+  {
+   "label": "États-Unis\n9 novembre 1979",
+   "label_prompt": "fighter jets taking off from a snowy air base at night, runway lights, 1970s",
+   "text_prompt": "a 1970s computer room with large tape reels and blinking panels, a technician seen from behind",
+   "texts": [
+    "Les écrans de la défense américaine affichent une attaque soviétique massive.",
+    "Des avions de chasse décollent. L’alerte remonte la chaîne de commandement.",
+    "En réalité, une bande d’entraînement avait été chargée par erreur dans le système."
+   ]
+  },
+  {
+   "label": "URSS\n26 septembre 1983",
+   "label_prompt": "a lone Soviet officer seen from behind facing a huge glowing radar map in a dark bunker, 1983",
+   "text_prompt": "bright sunlight reflecting on a sea of high clouds seen from space, a small satellite in the foreground",
+   "texts": [
+    "L’ordinateur annonce que les États-Unis viennent de lancer des missiles.",
+    "L’officier de garde, Stanislav Petrov, juge que c’est une fausse alerte.",
+    "Il avait raison : le satellite avait confondu des reflets du soleil avec des tirs."
+   ]
+  },
+  {
+   "label": "Norvège\n25 janvier 1995",
+   "label_prompt": "a scientific rocket launching into a polar night sky with green aurora over snowy mountains",
+   "text_prompt": "a closed black leather briefcase with a metal lock on a long polished table in a dim Kremlin style office",
+   "texts": [
+    "Des scientifiques lancent une fusée pour étudier les aurores boréales.",
+    "Sur les radars russes, elle ressemble à un missile.",
+    "La mallette nucléaire du président Eltsine est activée. Il n’ordonne aucun tir."
+   ]
+  }
+ ]
+}

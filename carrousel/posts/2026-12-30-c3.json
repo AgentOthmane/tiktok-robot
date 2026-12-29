@@ -1,0 +1,52 @@
+{
+ "caption": "Les catastrophes les plus étranges\nMélasse, bière, brouillard et lac tueur : elles ont vraiment eu lieu.\n#histoire #science #insolite #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "LES CATASTROPHES",
+  "LES PLUS",
+  "ÉTRANGES"
+ ],
+ "cover_prompt": "a huge dark brown wave surging between old brick warehouses under a grey winter sky",
+ "subjects": [
+  {
+   "label": "Boston\n15 janvier 1919",
+   "label_prompt": "a giant riveted steel storage tank towering over a crowded harbor district, winter 1919",
+   "text_prompt": "a street flooded with thick dark syrup, broken wooden carts and a bent elevated railway, firefighters seen from behind",
+   "texts": [
+    "Un énorme réservoir de mélasse se rompt en plein quartier.",
+    "Une vague de sirop épais emporte les bâtiments et piège les passants.",
+    "Bilan : 21 morts et environ 150 blessés."
+   ]
+  },
+  {
+   "label": "Londres\n17 octobre 1814",
+   "label_prompt": "an enormous wooden brewery vat bound with iron hoops inside a dark 19th century brewery",
+   "text_prompt": "a narrow poor London alley flooded with amber liquid, collapsed brick wall, floating barrels",
+   "texts": [
+    "Dans une brasserie, une cuve géante de bière cède brutalement.",
+    "La vague défonce les murs et envahit les maisons voisines.",
+    "Au moins 8 personnes sont mortes, noyées ou ensevelies."
+   ]
+  },
+  {
+   "label": "Londres\ndécembre 1952",
+   "label_prompt": "the silhouette of Big Ben barely visible through a thick yellow grey smog",
+   "text_prompt": "people seen from behind walking with scarves over their mouths, blurred headlights in dense brown fog, 1950s",
+   "texts": [
+    "Un brouillard chargé de fumée de charbon s’installe sur la ville pendant cinq jours.",
+    "On n’y voit plus à quelques mètres. Le smog entre même dans les maisons.",
+    "Des estimations parlent d’environ 12 000 morts."
+   ]
+  },
+  {
+   "label": "Lac Nyos, Cameroun\n21 août 1986",
+   "label_prompt": "a deep still crater lake surrounded by green cliffs at twilight, low white mist on the water",
+   "text_prompt": "an empty silent village of huts in a green valley covered by a low creeping white fog at dawn",
+   "texts": [
+    "Dans la nuit, le lac libère d’un coup un énorme nuage de gaz carbonique.",
+    "Invisible et plus lourd que l’air, il descend dans les vallées.",
+    "Environ 1 700 personnes meurent étouffées dans leur sommeil ou chez elles."
+   ]
+  }
+ ]
+}

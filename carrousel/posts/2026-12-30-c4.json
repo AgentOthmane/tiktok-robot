@@ -1,0 +1,52 @@
+{
+ "caption": "Des villes abandonnées pour de vrai\nFeu souterrain, volcan, amiante : pourquoi leurs habitants sont partis.\n#geographie #histoire #monde #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "DES VILLES",
+  "QUE LEURS HABITANTS",
+  "ONT DÛ FUIR"
+ ],
+ "cover_prompt": "an empty overgrown street with abandoned houses and grass through cracked asphalt under a pale sky",
+ "subjects": [
+  {
+   "label": "Centralia\nÉtats-Unis",
+   "label_prompt": "a cracked deserted rural road with white smoke rising from the fissures, Pennsylvania forest",
+   "text_prompt": "a single old white church on a hill above an emptied town, smoke drifting, autumn",
+   "texts": [
+    "En 1962, un incendie gagne les anciennes mines de charbon sous la ville.",
+    "Personne n’arrive à l’éteindre. Des gaz et des effondrements menacent les habitants.",
+    "La ville est presque entièrement évacuée. Sous terre, le feu brûle toujours."
+   ]
+  },
+  {
+   "label": "Hashima\nJapon",
+   "label_prompt": "a small fortress like island covered in grey concrete apartment blocks seen from a boat in a rough sea",
+   "text_prompt": "an abandoned apartment room with an old television, a fallen chair and broken window facing the sea",
+   "texts": [
+    "Cette minuscule île abritait une mine de charbon et des milliers d’habitants.",
+    "C’était l’un des endroits les plus densément peuplés de la planète.",
+    "En 1974, la mine ferme. L’île est vidée en quelques semaines."
+   ]
+  },
+  {
+   "label": "Plymouth\nMontserrat",
+   "label_prompt": "a volcano erupting a huge grey ash column above a small tropical coastal town",
+   "text_prompt": "rooftops and a clock tower half buried in grey volcanic ash, palm trees, overcast",
+   "texts": [
+    "C’était la capitale d’une petite île des Caraïbes.",
+    "Le volcan voisin se réveille et recouvre la ville de cendres et de boue.",
+    "En 1997, elle est abandonnée. Elle reste en zone interdite."
+   ]
+  },
+  {
+   "label": "Wittenoom\nAustralie",
+   "label_prompt": "a small mining town with tin roofs in a vast red rocky desert gorge, 1950s",
+   "text_prompt": "a rusty road warning sign with no lettering on a red dirt track leading to an empty valley",
+   "texts": [
+    "On y extrayait de l’amiante bleu, dont les poussières sont très dangereuses.",
+    "La mine ferme en 1966. Beaucoup d’anciens ouvriers et habitants tombent malades.",
+    "La ville a été fermée et rayée des cartes."
+   ]
+  }
+ ]
+}

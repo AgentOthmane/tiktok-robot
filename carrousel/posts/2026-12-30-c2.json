@@ -1,0 +1,52 @@
+{
+ "caption": "Vendus comme sans danger\nRadium, héroïne, thalidomide, plomb : ce qu’on a laissé entrer dans les maisons.\n#histoire #science #sante #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "CE QU’ON",
+  "VENDAIT COMME",
+  "SANS DANGER"
+ ],
+ "cover_prompt": "an old apothecary shelf full of unlabeled glass bottles, one glowing faintly green, warm dim light",
+ "subjects": [
+  {
+   "label": "Le radium\nÉtats-Unis, années 1920",
+   "label_prompt": "a 1920s watch factory workshop with rows of young women seen from behind painting at wooden benches",
+   "text_prompt": "a pocket watch with softly glowing green dial next to a fine paintbrush on a dark table",
+   "texts": [
+    "Des ouvrières peignent des cadrans de montres avec une peinture au radium qui brille.",
+    "Pour affiner leurs pinceaux, elles les passent entre leurs lèvres.",
+    "Beaucoup tombent gravement malades. Leurs procès ont fait évoluer le droit du travail."
+   ]
+  },
+  {
+   "label": "L’héroïne\nà partir de 1898",
+   "label_prompt": "a 19th century pharmacy counter with a pharmacist seen from behind wrapping a small brown bottle",
+   "text_prompt": "a child's empty bed with a small medicine bottle and a spoon on the bedside table, 1900",
+   "texts": [
+    "Le laboratoire Bayer commercialise un nouveau sirop contre la toux : l’héroïne.",
+    "Il est présenté comme plus sûr que la morphine, et donné aussi aux enfants.",
+    "En réalité, elle crée une forte dépendance."
+   ]
+  },
+  {
+   "label": "La thalidomide\nà partir de 1957",
+   "label_prompt": "a 1950s West German pharmacy shop window on a rainy street, glowing neon cross",
+   "text_prompt": "a pair of tiny knitted baby shoes beside a glass of water and white pills on a kitchen table, 1950s",
+   "texts": [
+    "Un laboratoire allemand vend un calmant présenté comme très sûr.",
+    "Des femmes enceintes le prennent contre les nausées.",
+    "Plus de 10 000 enfants dans le monde naissent avec de graves malformations."
+   ]
+  },
+  {
+   "label": "L’essence au plomb\njusqu’en 2021",
+   "label_prompt": "a 1950s gas station with a tall fuel pump and a vintage car at sunset",
+   "text_prompt": "a busy city avenue seen from a child's height, hazy exhaust fumes from old cars",
+   "texts": [
+    "On ajoute du plomb à l’essence pour que les moteurs tournent mieux.",
+    "Il se répand dans l’air des villes, alors que le plomb est un poison.",
+    "Il faudra attendre 2021 pour qu’elle disparaisse de toutes les pompes du monde."
+   ]
+  }
+ ]
+}
