@@ -19,3 +19,4 @@
 - Le droit de veto à l'ONU (politique, 30/12/2026 12h30)
 - La guerre la plus courte : Zanzibar 1896 (histoire, 30/12/2026 19h00)
 - Comment on a créé la bombe atomique (histoire, 30/12/2026 12h30 ; remplace la vidéo ONU jugée ratée)
+- Les câbles sous-marins et les Tonga coupées d'internet (géopolitique/science, à la demande du propriétaire le 30/12, en essai, pas encore publié)
