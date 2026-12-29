@@ -10,6 +10,10 @@ vérifier chaque fait avec des sources, réécrire script.json et pixel_scene.py
 
 Règles validées par le propriétaire :
 - 1 min 35 à 2 min 10 (demandé le 30/12, remplace 1 min 05 à 1 min 40) ; rendu le plus professionnel possible ; ne jamais dire « reste jusqu'à la fin ».
+- Sujets passionnants (demandé le 30/12) : de vraies recherches et enquêtes en géopolitique, histoire, science et géographie
+  (opérations secrètes, découvertes, mystères résolus par la recherche), jamais des sujets basiques.
+- Texte (demandé le 30/12) : ne pas aller trop vite ni sauter d'une chose à l'autre. Une seule histoire, peu d'étapes, et chaque
+  idée développée (pourquoi, comment, ce que ça change) avec des phrases reliées entre elles.
 - Accroche directe, pas mystérieuse (demandé le 28/12) : la première phrase dit tout de suite de quoi parle la vidéo, avec ce qui choque,
   puis le récit commence. Exemples donnés par le propriétaire : « Quelle est la journée d'un enfant à Gaza ? »,
   « Et si la Terre s'arrêtait d'un coup ? ».
