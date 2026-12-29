@@ -113,577 +113,367 @@ def lines_world(img, t, a, dur, u):
         dashed(d, pts, WHITE if k % 2 else ICE, v, on=5, off=2, width=2, phase=-t*24)
     return d
 
-# ---------- plans ----------
-@shot(0)
-def hook(img, t, a, dur):
-    abyss(img, t, glow=.65); streaks(img, t, 4, 12); gap = 10+18*ease((a-.5)/.6)
-    tube(img, (-20, 300), (108-gap, 262), 13); tube(img, (108+gap, 268), (236, 232), 13)
-    d = ImageDraw.Draw(img)
-    for k in range(14):
-        an = k/14*6.283+t*4; q = 6+((t*30+k*5) % 20); d.line([108+math.cos(an)*q*.5, 265+math.sin(an)*q*.5, 108+math.cos(an)*q, 265+math.sin(an)*q], fill=WHITE if k % 2 else ICE)
-    def ov(o):
-        o.punch([('UN PAYS', 150, False), ('SANS', 190, True), ('INTERNET', 150, False)], a+.5, y=170)
-    return ov
-
-@shot(A('p0', 'et', -.2))
-def vanish(img, t, a, dur):
-    d, cam, pt, pf = pacific(img, t, a, dur, (180, -19, 7), (182, -20, 11))
-    off = since(t, 'p0', 'suffi') > 0
-    pin(d, pt[0], pt[1], t, (90,110,150) if off else WHITE)
-    def ov(o):
-        title(o, a, "Une *seule chose*", size=80)
-        o.tag('HORS LIGNE', full(pt), (700, 1500), since(t, 'p0', 'suffi'))
-    return ov
-
-@shot(A('p0', 'cable', -.5))
-def broke(img, t, a, dur):
-    d = abyss(img, t, glow=.5); u = ease((a-max(.2, A('p0', 'casse')-(t-a)))/.5)
-    tube(img, (-20, 250), (108-22*u, 250+26*u), 17); tube(img, (108+22*u, 250+26*u), (236, 250), 17)
-    bits(ImageDraw.Draw(img), (-10, 250), (100, 250), t, 7)
-    def ov(o):
-        title(o, a, "Un *câble*", "cassé", size=96)
-        o.card('AU FOND DE', "L'OCÉAN", 540, 540, since(t, 'p0', 'fond'))
-    return ov
-
-@shot(A('p1'))
-def satellites(img, t, a, dur):
-    night(img, t, ymax=384); d = ImageDraw.Draw(img); globe(img, 10+t*6, 20, 108, 262, 66)
-    d = ImageDraw.Draw(img)
-    for k in range(3):
-        an = t*.8+k*2.1; station(d, 108+math.cos(an)*92, 262+math.sin(an)*44, .7)
-    def ov(o):
-        title(o, a, "Internet par", "*satellite* ?", size=80)
-        o.pix('ON LE CROIT SOUVENT', 540, 520, 5, ICE, since(t, 'p1', 'souvent'))
-    return ov
-
-@shot(A('p1', 'en', -.1))
-def routes(img, t, a, dur):
-    lines_world(img, t, a, dur, a/2.2)
-    def ov(o):
-        title(o, a, "En réalité,", "des *câbles*", size=80)
-        o.card('ENTRE LES', 'CONTINENTS', 540, 1480, since(t, 'p1', 'continents'))
-    return ov
-
-@shot(A('p1', '99', -.1))
-def ninetynine(img, t, a, dur):
-    abyss(img, t, glow=.7); streaks(img, t, 8, 14)
-    for k in range(5): tube(img, (-20, 290+k*20), (236, 262+k*20), 5, RAMP_BLUE if k % 2 else RAMP_ICE)
-    d = ImageDraw.Draw(img)
-    for k in range(5): bits(d, (-20, 290+k*20), (236, 262+k*20), t+k*.13, 5)
-    def ov(o):
-        o.punch([('99 %', 270, True), ('DES DONNÉES', 100, False)], a, y=300)
-        o.pix('ENTRE CONTINENTS, ENVIRON', 540, 1010, 5, ICE, a-.4)
-    return ov
-
-@shot(A('p2'))
-def hose(img, t, a, dur):
-    abyss(img, t, floor=330); spotlight(img, 108, 20, 100)
-    z = ease(a/1.0); tube(img, (-30, 330-60*z), (246, 262-60*z), 16+8*z)
-    d = ImageDraw.Draw(img)
-    for x in (70, 150):
-        y = lerp(330-60*z, 262-60*z, (x+30)/276); r = 16+8*z; d.line([x, y-r, x+4, y+r], fill=(6,11,28), width=2)
-    def ov(o):
-        title(o, a, "Comme un tuyau", "*d'arrosage*", size=68)
-        o.card('AU LARGE, LARGEUR', 'QUELQUES CM', 540, 1500, since(t, 'p2', 'larges'))
-    return ov
-
-@shot(A('p2', 'et', -.2))
-def inside(img, t, a, dur):
-    abyss(img, t, floor=0, glow=.65)
-    section(img, 108, 250, 56+22*ease(a/.8), clamp(since(t, 'p2', 'fils')/.8), t)
-    def ov(o):
-        title(o, a, "À l'intérieur,", "du *verre*", size=80)
-        o.pix('FINS COMME DES CHEVEUX', 540, 620, 5, ICE, since(t, 'p2', 'fins'))
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1600, 4, GREY, a-.3)
-    return ov
-
-@shot(A('p2', 'transportent', -.1))
-def light(img, t, a, dur):
-    d = abyss(img, t, floor=0, glow=.4)
-    for k in range(6):
-        y = 180+k*30; pts = [(x, y+math.sin(x/34+k)*8) for x in range(-4, 222, 6)]; d.line(pts, fill=(44,86,170), width=5); d.line(pts, fill=(128,190,255), width=1)
-        for i in range(3):
-            x = ((t*170+i*80+k*37) % 260)-20; yy = y+math.sin(x/34+k)*8
-            d.line([x-14, yy, x, yy], fill=ICE, width=2); sphere(img, x, yy, 4, RAMP_ICE); d = ImageDraw.Draw(img)
-    def ov(o):
-        title(o, a, "Tes messages", "en *lumière*", size=80)
-    return ov
-
-@shot(A('p3'))
-def tonga(img, t, a, dur):
-    d, cam, pt, pf = pacific(img, t, a, dur, (-170, -15, 2.2), (-176, -20, 9))
-    if a > 1.0: pin(d, pt[0], pt[1], t, WHITE)
-    def ov(o):
-        title(o, a, "Les *Tonga*", size=110)
-        o.tag('LES TONGA', full(pt), (700, 1450), since(t, 'p3', 'tonga'))
-    return ov
-
-@shot(A('p3', 'environ', -.2))
-def people(img, t, a, dur):
-    night(img, t, bottom=(36,76,154), ymax=170); d = ocean(img, t, 300)
-    shaded(img, lambda d: d.ellipse([10, 286, 206, 356], fill=255), RAMP_DARK, bevel=12)
-    d = ImageDraw.Draw(img)
-    for i in range(int(clamp(a/1.6)*14)):
-        x = 34+(i % 7)*24+(i//7)*10; person(d, x, 306+(i//7)*22, .9, rim=ICE)
-    def ov(o):
-        title(o, a, "Des îles dans", "le *Pacifique*", size=72)
-        o.card('ENVIRON', '100 000 HABITANTS', 540, 520, since(t, 'p3', 'cent', -.2))
-    return ov
-
-@shot(A('p3', 'et', -.2))
-def onecable(img, t, a, dur):
-    d, cam, pt, pf = pacific(img, t, a, dur, (-178.6, -20.5, 17), (-178.4, -20.3, 20), cable=a/1.8)
-    pin(d, pt[0], pt[1], t, WHITE)
-    def ov(o):
-        title(o, a, "*Un seul* câble", size=88)
-        o.tag('TONGA', full(pt), (800, 1450), since(t, 'p3', 'seul'))
-        pass
-    return ov
-
-@shot(A('p4'))
-def date(img, t, a, dur):
-    d = gridbg(img); spotlight(img, 108, 24, 100)
-    shaded(img, lambda d: d.rounded_rectangle([46, 190, 170, 330], 8, fill=255), RAMP_ICE, bevel=6)
-    d = ImageDraw.Draw(img); d.rectangle([46, 190, 170, 222], fill=(36,90,190))
-    for x in (68, 108, 148): tube(img, (x, 180), (x, 200), 4, RAMP_DARK)
-    def ov(o):
-        title(o, a, "Le jour où", "tout *bascule*", size=72)
-        o.pix('15', 540, 1360, 30, INK, a-.2, shadow=False)
-        o.pix('JANVIER 2022', 540, 1710-110, 7, WHITE, since(t, 'p4', 'janvier', -.2))
-    return ov
-
-@shot(A('p4', 'un', -.2))
-def before(img, t, a, dur):
-    volcano(img, t, a, False); d = ImageDraw.Draw(img)
-    for i in range(5):
-        u = (t*.6+i/5) % 1; d.ellipse([105-u*10, 254-u*60, 111-u*10, 260-u*60], outline=ICE)
-    def ov(o):
-        title(o, a, "Un volcan", "*sous la mer*", size=80)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 620, 4, GREY, a-.3)
-    return ov
-
-@shot(A('p4', 'explose', -.1))
-def blast(img, t, a, dur):
-    volcano(img, t, a, True)
-    def ov(o):
-        o.punch([('IL EXPLOSE', 150, True)], a, y=260)
-        o.card('UNE VIOLENCE', 'RARE', 540, 620, since(t, 'p4', 'violence'))
-    return ov
-
-@shot(A('p4', 'et', -.2))
-def silence(img, t, a, dur):
-    d, cam, pt, pf = pacific(img, t, a, dur, (-178.4, -20.3, 18), (-177.6, -20.6, 24), cable=1, broken=since(t, 'p4', 'vite') > 0)
-    pin(d, pt[0], pt[1], t, (90,110,150))
-    def ov(o):
-        title(o, a, "Et très vite...", size=80)
-        o.pix('PLUS RIEN', 540, 560, 14, WHITE, since(t, 'p4', 'plus', -.25))
-    return ov
-
-@shot(A('p4', 'plus', .7))
-def nosignal(img, t, a, dur):
-    gridbg(img); spotlight(img, 108, 24, 108); phone(img, 108, 262, .7+.3*ease(a/.5), t)
-    def ov(o):
-        title(o, a, "Plus", "*d'internet*", size=100)
-    return ov
-
-@shot(A('p5'))
-def families(img, t, a, dur):
-    night(img, t, bottom=(34,70,140), ymax=200); d = ocean(img, t, 318)
-    shaded(img, lambda d: d.ellipse([-50, 302, 74, 360], fill=255), RAMP_DARK, bevel=10)
-    shaded(img, lambda d: d.ellipse([142, 302, 266, 360], fill=255), RAMP_DARK, bevel=10)
-    d = ImageDraw.Draw(img); person(d, 34, 310, 2.2, rim=ICE); person(d, 182, 310, 2.2, rim=ICE)
-    pts = [(46, 260), (108, 210), (170, 260)]; dashed(d, pts, WHITE, a/1.2, on=4, off=4, width=2)
-    if since(t, 'p5', 'savent') > 0:
-        d.line([98, 200, 118, 220], fill=ICE, width=5); d.line([118, 200, 98, 220], fill=ICE, width=5)
-    def ov(o):
-        title(o, a, "Des familles", "*sans nouvelles*", size=72)
-        o.card('SONT-ILS', 'VIVANTS ?', 540, 540, since(t, 'p5', 'vivants', -.3))
-    return ov
-
-@shot(A('p5', 'et', -.2))
-def money(img, t, a, dur):
-    gridbg(img); spotlight(img, 108, 24, 118); streaks(img, t, 9, 10)
-    for i in range(5):
-        for k in range(3+i % 3*2):
-            x = 36+i*36; y = 330-k*9; shaded(img, lambda d: d.ellipse([x-16, y-7, x+16, y+6], fill=255), RAMP_BLUE, bevel=3)
-    stop = since(t, 'p5', 'narrive', -.3)
-    if stop > 0:
-        d = ImageDraw.Draw(img); d.ellipse([74, 194, 142, 262], outline=WHITE, width=7); d.line([86, 206, 130, 250], fill=WHITE, width=7)
-    def ov(o):
-        title(o, a, "L'argent des", "*proches*", size=80)
-        o.pix('BLOQUÉ', 540, 1490, 12, WHITE, stop)
-    return ov
-
-@shot(A('p5', 'que', -.1))
-def homes(img, t, a, dur):
-    night(img, t, ymax=200); spotlight(img, 108, 20, 112, y0=60); d = ImageDraw.Draw(img); d.rectangle([0, 300, W, H], fill=(6,11,28))
-    for i in range(5):
-        if a > i*.12: house(img, 26+i*41, 300, i < 4 and since(t, 'p5', 'quatre')-i*.18 > 0)
-    def ov(o):
-        title(o, a, "Qui le reçoit ?", size=80)
-        o.pix('4 SUR 5', 540, 620, 16, ICE, since(t, 'p5', 'quatre'))
-        o.pix('FOYERS', 540, 760, 7, WHITE, since(t, 'p5', 'foyers'))
-    return ov
-
-@shot(A('p6'))
-def question(img, t, a, dur):
-    d = abyss(img, t, floor=336, glow=.55); tube(img, (-20, 326), (236, 318), 8)
-    def ov(o):
-        title(o, a, "Qu'est-ce qui", "l'a *cassé* ?", size=80)
-        o.punch([('?', 420, True)], since(t, 'p6', 'casser', -.2), y=420)
-    return ov
-
-@shot(A('p6', 'des', -.1))
-def research(img, t, a, dur):
-    sea(img, t, 236); repair_ship(img, 108+math.sin(t*.7)*4, 238+math.sin(t*1.6)*2, .62)
-    spotlight(img, 108, 8, 80, color=(90,150,240), strength=.6, y0=246, y1=370)
-    d = ImageDraw.Draw(img)
-    for k in range(4):
-        u = (a*.8+k/4) % 1; r = 10+u*90; d.arc([108-r, 246-r*.9, 108+r, 246+r*.9], 45, 135, fill=ICE, width=2)
-    def ov(o):
-        title(o, a, "Des scientifiques", "*enquêtent*", size=68)
-        o.card('AU FOND', 'DE LA MER', 540, 520, since(t, 'p6', 'enqueter', -.4))
-    return ov
-
-def slope(img, t, u):
-    """Flanc du volcan et avalanche qui le dévale jusqu'au câble."""
-    abyss(img, t, floor=0, glow=.4)
-    shaded(img, lambda d: d.polygon([(0,180),(34,190),(120,300),(216,334),(216,384),(0,384)], fill=255), RAMP_DARK, bevel=11)
-    tube(img, (132, 326), (236, 344), 4, RAMP_ICE)
-    r = random.Random(5); path = [(20,178), (70,228), (120,292), (180,316), (230,330)]
-    for i in range(70):
-        q = clamp(u*1.25-r.random()*.45)*(len(path)-1); k = min(int(q), len(path)-2); f = q-k
-        if q <= 0: continue
-        x = lerp(path[k][0], path[k+1][0], f)+(r.random()-.5)*26; y = lerp(path[k][1], path[k+1][1], f)-r.random()*22+math.sin(t*9+i)*2
-        sphere(img, x, y, 3+r.random()*8, RAMP_BLUE if i % 3 else RAMP_ICE)
-
-@shot(A('p7'))
-def avalanche(img, t, a, dur):
-    slope(img, t, a/(dur*1.3))
-    def ov(o):
-        title(o, a, "Une *avalanche*", "sous la mer", size=76)
-        o.pix('ROCHES ET CENDRES', 540, 520, 5, ICE, since(t, 'p7', 'roches'))
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1600, 4, GREY, a-.3)
-    return ov
-
-@shot(A('p7', 'comme', -.2))
-def impact(img, t, a, dur):
-    slope(img, t, .55+.45*ease(a/1.4)); streaks(img, t, 2, 10, 140)
-    def ov(o):
-        title(o, a, "Elle dévale", "les *pentes*", size=76)
-    return ov
-
-@shot(A('p7', 'grace', -.2))
-def clocks(img, t, a, dur):
-    gridbg(img); spotlight(img, 108, 24, 110)
-    shaded(img, lambda d: d.ellipse([48, 190, 168, 310], fill=255), RAMP_BLUE, bevel=10)
-    d = ImageDraw.Draw(img); clock(d, 108, 250, 50, 5, int(a*40) % 60)
-    def ov(o):
-        title(o, a, "L'*heure* de", "chaque coupure", size=72)
-        o.card('UN INDICE', 'PRÉCIEUX', 540, 1500, since(t, 'p7', 'lache', -.3))
-    return ov
-
-@shot(A('p7', 'chercheurs', -.3))
-def compute(img, t, a, dur):
-    d = abyss(img, t, floor=0, glow=.3)
-    for y, lab in ((200, 0), (262, 1), (324, 2)):
-        tube(img, (26, y), (190, y), 4, RAMP_DARK); d = ImageDraw.Draw(img)
-        x = lerp(26, 62+lab*54, ease(a/1.6)); d.line([26, y, x, y], fill=ICE, width=3); sphere(img, x, y, 8, RAMP_ICE)
-    def ov(o):
-        title(o, a, "Les chercheurs", "*calculent*", size=76)
-        o.pix('DISTANCE ET TEMPS', 540, 640, 5, ICE, a-.6)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1780-180, 4, GREY, a-.3)
-    return ov
-
-@shot(A('p7', 'jusqua', -.2))
-def speed(img, t, a, dur):
-    abyss(img, t, floor=0, glow=.7); streaks(img, t, 6, 34, 220)
-    for i in range(14):
-        r = random.Random(i); x = (t*220+i*31) % 260-20; sphere(img, x, 318+r.random()*44, 4+r.random()*9, RAMP_BLUE)
-    def ov(o):
-        o.punch([('122', 330, True), ('KM/H', 150, False)], a, y=300)
-        o.pix('AU MAXIMUM', 540, 1010, 6, ICE, a-.5)
-    return ov
-
-@shot(A('p8'))
-def torn(img, t, a, dur):
-    d = abyss(img, t, glow=.5); u = ease(a/.8)
-    pieces = [((-10,290),(56,268)), ((74,292),(118,318)), ((136,262),(176,272)), ((180,304),(230,284))]
-    for k, (p, q) in enumerate(pieces): tube(img, (p[0], lerp(290, p[1], u)), (q[0], lerp(290, q[1], u)), 8)
-    def ov(o):
-        title(o, a, "Des *dizaines*", "de kilomètres", size=76)
-        o.card('CÂBLE', 'ARRACHÉ', 540, 540, since(t, 'p8', 'arraches', -.2))
-    return ov
-
-@shot(A('p8', 'parfois', -.2))
-def buried(img, t, a, dur):
-    d = abyss(img, t, floor=0, glow=.45); top = 330-130*ease(a/1.2)
-    shaded(img, lambda d: d.polygon([(0,384),(0,top+14),(60,top-8),(130,top+10),(216,top-4),(216,384)], fill=255), RAMP_DARK, bevel=8)
-    r = random.Random(14)
-    for i in range(34):
-        x, y = r.randrange(216), r.randrange(int(top)+8, 380) if top < 370 else 376
-        if abs(y-340) > 16: sphere(img, x, y, 3+r.random()*6, RAMP_DARK)
-    tube(img, (-20, 340), (236, 340), 8, RAMP_ICE); d = ImageDraw.Draw(img)
-    d.line([184, top, 184, 330], fill=WHITE, width=2)
-    for y in (top, 330): d.line([178, y, 190, y], fill=WHITE, width=2)
-    def ov(o):
-        title(o, a, "Parfois", "*enseveli*", size=90)
-        o.card('SOUS', '20 MÈTRES', 540, 540, since(t, 'p8', 'vingt', -.2))
-    return ov
-
-@shot(A('p9'))
-def needship(img, t, a, dur):
-    sea(img, t, 286); spotlight(img, 108, 20, 110, y0=90, y1=300)
-    repair_ship(img, lerp(250, 108, ease(a/1.0)), 290+math.sin(t*1.6)*2, 1.15)
-    def ov(o):
-        title(o, a, "Il faut un", "*navire spécial*", size=72)
-    return ov
-
-@shot(A('p9', 'en', -.2))
-def farmap(img, t, a, dur):
-    cam = camlerp((160, -12, 4.2), (172, -16, 3.6), a/dur); d = draw_map(img, cam, fills={'Papua New Guinea': (58,122,222), 'Tonga': (120,190,255)})
-    p, q = cam(*PNG), cam(*TON); pin(d, p[0], p[1], t, WHITE); pin(d, q[0], q[1], t, ICE)
-    v = clamp(since(t, 'p9', 'papouasie')/2.0); m = ((p[0]+q[0])/2, (p[1]+q[1])/2+18)
-    pts = [p, m, q]; dashed(d, pts, WHITE, v, on=5, off=3, width=2)
-    def ov(o):
-        title(o, a, "Le plus proche", "est *très loin*", size=68)
-        o.tag('PAPOUASIE', full(p), (300, 700), since(t, 'p9', 'papouasie'))
-        o.tag('TONGA', full(q), (840, 1420), since(t, 'p9', 'papouasie', .5))
-        o.card('DES MILLIERS', 'DE KILOMÈTRES', 540, 1600, since(t, 'p9', 'milliers', -.2))
-    return ov
-
 def operation(img, t, ship_y=176):
     sea(img, t, ship_y); d = ImageDraw.Draw(img)
     d.polygon([(0,H),(0,350),(70,338),(150,354),(216,342),(216,H)], fill=(8,15,32), outline=(40,74,140))
     repair_ship(img, 70, ship_y+math.sin(t*1.6)*2, .55); return ImageDraw.Draw(img)
 
-@shot(A('p10'))
-def drag(img, t, a, dur):
-    d = operation(img, t); x = lerp(50, 150, ease(a/dur))
-    tube(img, (-20, 346), (236, 342), 6); d = ImageDraw.Draw(img)
-    d.line([(22, 156), (x, 306)], fill=WHITE, width=1); grapnel(img, x, 338)
-    def ov(o):
-        title(o, a, "Un *grappin*", "au fond de l'eau", size=72)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1600, 4, GREY, a-.3)
-    return ov
+# ---------- scènes longues : une image reste, les choses arrivent dedans (comme les vidéos du propriétaire) ----------
+def titles(o, t, *seq):
+    """(instant, lignes...) : le titre change avec la phrase, l'image reste."""
+    cur = [s for s in seq if t >= s[0]] or [seq[0]]
+    s = cur[-1]; title(o, max(0, t-s[0])+.01, *s[1:], size=72)
 
-@shot(A('p10', 'et', -.1))
-def lift(img, t, a, dur):
-    d = operation(img, t); y = lerp(338, 214, ease((a-.4)/(dur-.4)))
-    pts = [(-20, 346), (60, 344), (140, y), (190, 344), (236, 342)]
-    for p, q in zip(pts, pts[1:]): tube(img, p, q, 5)
-    d = ImageDraw.Draw(img); d.line([(22, 156), (140, y-34)], fill=WHITE, width=1); grapnel(img, 140, y-2)
-    def ov(o):
-        title(o, a, "Il le *remonte*", size=84)
-    return ov
+def fade(a, d=.5): return clamp(a/d)
 
-@shot(A('p10', 'puis', -.2))
-def splice(img, t, a, dur):
-    gridbg(img); spotlight(img, 108, 26, 112); u = ease(a/1.4)
-    tube(img, (-30, 262), (66+14*u, 262), 22); tube(img, (150-14*u, 262), (246, 262), 22)
+def palm(img, x, y, t, s=1.0):
+    d = ImageDraw.Draw(img); top = (x+5*s+math.sin(t*1.3+x)*1.2, y-26*s)
+    d.line([x, y, x+2*s, y-13*s, *top], fill=(10,20,44), width=max(2, int(2.5*s)))
+    for dx, dy in ((-13,3),(-9,-6),(1,-9),(10,-5),(13,4)):
+        d.line([top, (top[0]+dx*s*.6, top[1]+dy*s*.6-2), (top[0]+dx*s, top[1]+dy*s+2)], fill=(58,122,222), width=2)
+
+SEAY = 232
+def island(img, t, lit=1.0, cable=True, gap=0.0, blast=0.0, ash=0.0):
+    """Coupe : ciel, île habitée, mer, fond, câble qui part de l'île vers la gauche."""
+    night(img, t, bottom=mix((34,72,150), (110,160,240), blast), ymax=SEAY-20)
+    vgrad(img, [(0, (26,58,126)), (1, (4,9,24))], SEAY, H); d = ImageDraw.Draw(img); r = random.Random(31)
+    for i in range(60):
+        x = (r.random()*W+t*4+math.sin(t+i)*3) % W; y = SEAY+4+r.random()*30; d.line([x, y, x+4, y], fill=(70,120,210))
+    for i in range(30):
+        x = r.randrange(W); y = (r.random()*(H-SEAY)-t*7) % (H-SEAY-10)+SEAY+6; d.point((x, y), fill=(90,140,220))
+    d.polygon([(0,H),(0,356),(30,350),(70,362),(120,354),(160,340),(216,300),(216,H)], fill=(8,15,32), outline=(40,74,140))
+    for x in (18, 52, 97, 134):
+        for k in range(3): d.line([x+k*3, 366, x+k*3+math.sin(t*1.5+k+x)*3, 352-k*3], fill=(30,66,130))
+    shaded(img, lambda d: d.polygon([(98,SEAY+2),(122,SEAY-12),(160,SEAY-20),(196,SEAY-14),(216,SEAY-18),(216,H),(196,H),(176,300),(140,262)], fill=255), RAMP_DARK, bevel=9)
+    for x, y, s in ((118, SEAY-11, .8), (204, SEAY-15, 1.0), (170, SEAY-18, .7)): palm(img, x, y, t, s)
     d = ImageDraw.Draw(img)
-    for k in range(5):
-        y = 248+k*7; d.line([66+14*u, y, 92+14*u, 262+(k-2)*3], fill=ICE, width=2); d.line([150-14*u, y, 124-14*u, 262+(k-2)*3], fill=ICE, width=2)
-    if u >= 1:
-        for k in range(12):
-            an = k/12*6.283+t*5; q = 5+((t*40+k*7) % 18); d.line([108, 262, 108+math.cos(an)*q, 262+math.sin(an)*q], fill=WHITE)
-    def ov(o):
-        title(o, a, "*Ressouder*", "le verre", size=90)
-        o.card('FIL PAR FIL', 'UN PAR UN', 540, 1500, since(t, 'p10', 'puis', -.3))
-    return ov
+    for i, x in enumerate((134, 150, 186)):
+        y = SEAY-15-(i == 1)*4
+        d.polygon([(x-7,y),(x-7,y-9),(x,y-15),(x+7,y-9),(x+7,y)], fill=(22,44,92), outline=ICE)
+        d.rectangle([x-2, y-6, x+2, y-1], fill=(226,240,255) if lit > (i+1)/4 else (6,11,28))
+    if cable:
+        g = 16*ease(gap)
+        a = [(-12,352),(46,347),(78-g,350)]; b = [(84+g,350+g*.4),(124,336),(146,300),(140,SEAY)]
+        for p, q in zip(a, a[1:]): tube(img, p, q, 4, RAMP_ICE)
+        if gap <= 0: tube(img, a[-1], b[0], 4, RAMP_ICE)
+        for p, q in zip(b, b[1:]): tube(img, p, q, 3 if q[1] < 300 else 4, RAMP_ICE)
+        d = ImageDraw.Draw(img)
+        if lit > .5:
+            path = a+b
+            for p, q in zip(path, path[1:]): bits(d, q, p, t*.8, 2, BLUE)
+        if 0 < gap:
+            for k in range(12):
+                an = k/12*6.283+t*4; q = 4+((t*24+k*5) % 13); d.line([81, 349, 81+math.cos(an)*q, 349+math.sin(an)*q], fill=WHITE if k % 2 else ICE)
+    if ash > 0:
+        r = random.Random(3)
+        for i in range(int(44*ash)):
+            x = 34+(r.random()-.5)*(20+70*ash)+math.sin(t+i)*3; y = SEAY+20-r.random()*150*ease(ash)-((t*14+i*5) % 16)
+            sphere(img, x, y, 3+r.random()*9*ash, RAMP_DARK if i % 3 else RAMP_BLUE)
 
-
-def globe_tonga(img, t, a, dark):
-    night(img, t, ymax=384); globe(img, -172-12*(1-ease(a/1.4)), -18, 108, 258, 62+22*ease(a/1.6))
-    d = ImageDraw.Draw(img); p = globe_xy(*TON, -172-12*(1-ease(a/1.4)), -18, 108, 258, 62+22*ease(a/1.6))
-    if p: pin(d, p[0], p[1], t, (90,110,150) if dark else WHITE)
-    return p
-
-@shot(A('p0', 'pays', -.2))
-def onemap(img, t, a, dur):
-    globe_tonga(img, t, a, since(t, 'p0', 'disparu') > 0)
-    def ov(o):
-        title(o, a, "Un pays", "*entier*", size=92)
-        o.card('PLUS', "D'INTERNET", 540, 1500, since(t, 'p0', 'disparu'))
-    return ov
-
-@shot(A('p1', 'passent', -.3))
-def floor_(img, t, a, dur):
-    d = abyss(img, t, glow=.5); tube(img, (-20, 322), (236, 306), 9); d = ImageDraw.Draw(img); bits(d, (-20, 322), (236, 306), t, 7)
-    def ov(o):
-        title(o, a, "Au *fond*", "des mers", size=96)
-        o.card('PAR DES', 'CÂBLES', 540, 540, since(t, 'p1', 'cables', -.2))
-    return ov
-
-@shot(A('p3', 'jusquaux', -.3))
-def fiji(img, t, a, dur):
-    d, cam, pt, pf = pacific(img, t, a, dur, (181.6, -20.0, 20), (179.6, -19.0, 24), cable=1)
-    pin(d, pf[0], pf[1], t, WHITE)
-    def ov(o):
-        title(o, a, "Jusqu'aux", "*Fidji*", size=92)
-        o.tag('FIDJI', full(pf), (300, 1450), a)
-        o.card('LONGUEUR', '827 KM', 540, 520, a-.3)
-    return ov
-
-@shot(A('p5', 'vivants', -.5))
-def noanswer(img, t, a, dur):
-    gridbg(img); spotlight(img, 108, 24, 108); phone(img, 108+math.sin(a*26)*2*(1-clamp(a)), 268, .85, t, cross=False)
+def volcano_under(img, t, hot):
+    shaded(img, lambda d: d.polygon([(-6,372),(22,316),(30,306),(44,306),(52,316),(74,366)], fill=255), RAMP_DARK, bevel=7)
     d = ImageDraw.Draw(img)
-    for k in range(3):
-        u = (t*.9+k/3) % 1; r = 14+u*30; d.arc([108-r, 262-r, 108+r, 262+r], -60, 60, fill=mix((226,236,255), (20,40,90), u), width=2); d.arc([108-r, 262-r, 108+r, 262+r], 120, 240, fill=mix((226,236,255), (20,40,90), u), width=2)
+    if hot: d.ellipse([27, 301, 47, 311], fill=(226,240,255))
+    for i in range(4):
+        u = (t*.6+i/4) % 1; d.ellipse([34-u*8, 300-u*46, 40-u*8, 306-u*46], outline=ICE)
+
+# --- 1. L'île s'éteint, le câble casse ---
+@shot(0)
+def ileouverture(img, t, a, dur):
+    off = since(t, 'p0', 'disparu', .1); cut = since(t, 'p0', 'casse', -.1)
+    island(img, t, lit=1-clamp(off/.8), gap=clamp(cut/.5))
     def ov(o):
-        title(o, a, "Sont-ils", "*vivants* ?", size=96)
-        o.pix('SANS RÉPONSE', 540, 1620, 8, WHITE, a-.3)
+        if t < A('p0', 'et', -.2):
+            o.punch([('UN PAYS', 130, False), ('SANS', 170, True), ('INTERNET', 130, False)], a+.5, y=170)
+        else:
+            titles(o, t, (A('p0', 'et', -.2), "Une seule *chose*..."), (A('p0', 'cable', -.2), "Un *câble* cassé"))
+            o.card('AU FOND DE', "L'OCÉAN", 540, 440, since(t, 'p0', 'fond'))
+        o.card('', 'HORS LIGNE', 800, 760, off-.2, size=44)
     return ov
 
-@shot(A('p6', 'si', -.2))
-def deep(img, t, a, dur):
-    sea(img, t, 180); repair_ship(img, 70, 180+math.sin(t*1.6)*2, .45)
-    tube(img, (-20, 344), (236, 340), 6); d = ImageDraw.Draw(img); u = ease(a/.9)
-    d.line([160, 184, 160, lerp(184, 334, u)], fill=WHITE, width=2)
-    for y in range(184, int(lerp(184, 334, u)), 15): d.line([156, y, 164, y], fill=ICE)
+# --- 2. Le monde : satellite barré, les câbles se tracent ---
+@shot(A('p1'))
+def monde(img, t, a, dur):
+    real = since(t, 'p1', 'realite')
+    cam = camlerp((-20, 18, .95), (-28, 22, 1.12), a/dur); d = draw_map(img, cam, atlas=C50)
+    routes = [((-74,40),(-5,50)), ((-80,26),(-38,-4)), ((-9,39),(-17,15)), ((-5,36),(20,34)), ((-17,15),(8,4)), ((-118,34),(-158,21)), ((-38,-4),(-9,39)), ((-74,40),(-9,39))]
+    for k, (p, q) in enumerate(routes):
+        v = clamp((real-.4-k*.45)/.8)
+        if v <= 0: continue
+        pts = [cam(lerp(p[0], q[0], i/8), lerp(p[1], q[1], i/8)+math.sin(i/8*math.pi)*6) for i in range(9)]
+        dashed(d, pts, WHITE if k % 2 else ICE, v, on=6, off=2, width=2, phase=-t*24)
+    sx, sy = 40+a*13, 150
+    station(d, sx, sy, 1.0)
+    if real < 0:
+        for k in range(3):
+            u = (t*.9+k/3) % 1; d.arc([sx-u*44, sy-u*44, sx+u*44, sy+u*44], 60, 120, fill=ICE, width=2)
+    else:
+        d.line([sx-20, sy-14, sx+20, sy+14], fill=WHITE, width=4); d.line([sx+20, sy-14, sx-20, sy+14], fill=WHITE, width=4)
     def ov(o):
-        title(o, a, "Posé très", "*profond*", size=84)
-        o.card('PLUS DE', '1 KM SOUS LA MER', 540, 540, a-.4)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1600, 4, GREY, a-.3)
+        titles(o, t, (A('p1'), "Internet par *satellite* ?"), (A('p1', 'realite', -.3), "En réalité..."), (A('p1', 'au', -.2), "Au *fond* des mers"))
+        q = since(t, 'p1', '99', -.1)
+        if q > 0:
+            o.punch([('99 %', 230, True)], q, y=1280)
+            o.pix('DES DONNÉES ENTRE CONTINENTS', 540, 1590, 4, ICE, q-.4)
     return ov
 
-@shot(A('p9', 'et', -.2))
-def far(img, t, a, dur):
-    night(img, t, ymax=384); lon = lerp(150, 172, ease(a/dur)); globe(img, lon, -14, 108, 260, 84); d = ImageDraw.Draw(img)
-    for ll, c in ((PNG, ICE), (TON, WHITE)):
-        p = globe_xy(*ll, lon, -14, 108, 260, 84)
-        if p: pin(d, p[0], p[1], t, c)
-    def ov(o):
-        title(o, a, "Le plus proche", "est *très loin*", size=68)
-        o.card('DES MILLIERS', 'DE KILOMÈTRES', 540, 1540, since(t, 'p9', 'milliers', -.2))
-    return ov
-
-@shot(A('p10', 'verre', -.5))
-def fibres(img, t, a, dur):
-    abyss(img, t, floor=0, glow=.65); section(img, 108, 256, 74, clamp(a/1.1), t)
-    def ov(o):
-        title(o, a, "Fil par *fil*", size=96)
-        o.pix('UN PAR UN', 540, 620, 8, ICE, a-.3)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1600, 4, GREY, a-.3)
-    return ov
-
-@shot(A('p11', 'prives', -.2))
-def weeks(img, t, a, dur):
-    gridbg(img); spotlight(img, 108, 24, 112)
-    shaded(img, lambda d: d.rounded_rectangle([30, 184, 186, 340], 8, fill=255), RAMP_DARK, bevel=6)
-    n = int(clamp((a-.3)/max(1.0, dur*.7))*38)
-    for k in range(42):
-        x = 40+(k % 7)*20; y = 198+(k//7)*23
-        shaded(img, lambda d: d.rectangle([x, y, x+15, y+17], fill=255), RAMP_ICE if k < n else RAMP_BLUE, bevel=2)
+# --- 3. Le câble s'ouvre ---
+@shot(A('p2'))
+def cable(img, t, a, dur):
+    d = abyss(img, t, floor=334, glow=.6)
+    open_ = ease(since(t, 'p2', 'dedans', -.2)/.9); light_ = since(t, 'p2', 'transportent', -.3)
+    end = 236-112*open_
+    tube(img, (-30, 306), (end, 268), 20)
+    d = ImageDraw.Draw(img); d.line([40, 268, 46, 310], fill=(6,11,28), width=2)
+    if open_ > 0:
+        section(img, end+4+30*open_, 262, 20+34*open_, clamp(since(t, 'p2', 'fils', -.2)/.8), t)
     d = ImageDraw.Draw(img)
-    for k in range(n):
-        x = 40+(k % 7)*20; y = 198+(k//7)*23; d.line([x+3, y+3, x+12, y+14], fill=INK, width=2); d.line([x+12, y+3, x+3, y+14], fill=INK, width=2)
+    if light_ > 0:
+        for k in range(5):
+            y0 = 340+k*7; pts = [(x, y0+math.sin(x/30+k)*3) for x in range(-4, 222, 6)]; d.line(pts, fill=(44,86,170), width=2)
+            for i in range(3):
+                x = ((t*150+i*80+k*37) % 250)-15
+                if x < light_*260: d.line([x-10, y0+math.sin(x/30+k)*3, x, y0+math.sin(x/30+k)*3], fill=WHITE, width=2)
     def ov(o):
-        title(o, a, "Privés de", "*leur câble*", size=80)
-        o.card('PLUS DE', '5 SEMAINES', 540, 520, since(t, 'p11', 'cinq', -.3))
+        titles(o, t, (A('p2'), "Au *large*..."), (A('p2', 'et', -.2), "Et *dedans* ?"), (A('p2', 'transportent', -.3), "Tes messages en *lumière*"))
+        if open_ <= 0: o.card('PAS BEAUCOUP PLUS QUE', "UN TUYAU D'ARROSAGE", 540, 460, since(t, 'p2', 'larges', -.2), size=54)
+        o.pix('FILS DE VERRE', 540, 440, 7, ICE, since(t, 'p2', 'fils', -.1))
+        o.pix('FINS COMME DES CHEVEUX', 540, 540, 5, WHITE, since(t, 'p2', 'fins', -.1))
+        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1640, 4, GREY, since(t, 'p2', 'dedans'))
     return ov
 
-@shot(A('p11'))
-def total(img, t, a, dur):
-    d, cam, pt, pf = pacific(img, t, a, dur, (-174, -20, 8), (-175.4, -21, 16), cable=1, broken=True)
-    pin(d, pt[0], pt[1], t, (90,110,150))
+# --- 4. La carte : les Tonga et leur unique câble ---
+@shot(A('p3'))
+def carte(img, t, a, dur):
+    zoom = since(t, 'p3', 'et', -.2)
+    if zoom < 0:
+        cam = camlerp((-172, -16, 2.6), (-175, -20, 8), a/max(1, A('p3', 'et', -.2)-A('p3')))
+    else:
+        cam = camlerp((-175, -20, 8), (-178.4, -20.4, 17), zoom/1.4)
+    d = draw_map(img, cam, fills={'Tonga': (120,190,255), 'Fiji': (58,122,222)}); pt, pf = cam(*TON), cam(*FIJ)
+    u = clamp(since(t, 'p3', 'seul')/2.0)
+    if u > 0: dashed(d, [pt, ((pt[0]+pf[0])/2, max(pt[1], pf[1])+12), pf], WHITE, u, on=6, off=2, width=3, phase=-t*20)
+    pin(d, pt[0], pt[1], t, WHITE)
     def ov(o):
-        title(o, a, "Au *total*...", size=96)
-        o.tag('TONGA', full(pt), (700, 1450), a)
+        titles(o, t, (A('p3'), "Les *Tonga*"), (A('p3', 'et', -.2), "*Un seul* câble"))
+        if t < A('p3', 'et', -.2):
+            o.card('ENVIRON', '100 000 HABITANTS', 540, 440, since(t, 'p3', 'cent', -.2))
+        o.tag('LES TONGA', full(pt), (760, 1500), since(t, 'p3', 'des'))
+        if u >= 1: o.tag('FIDJI', full(pf), (270, 640), since(t, 'p3', 'fidji', -.2))
+        o.card('UN CÂBLE DE', '827 KM', 540, 440, since(t, 'p3', 'fidji', .2))
     return ov
 
-@shot(A('p12'))
-def again(img, t, a, dur):
-    d = abyss(img, t, glow=.45); u = ease(a/.7)
-    tube(img, (-20, 286), (106-20*u, 286+18*u), 12); tube(img, (110+20*u, 286+18*u), (236, 286), 12); d = ImageDraw.Draw(img)
-    for k in range(10):
-        an = k/10*6.283+t*4; d.line([108, 290, 108+math.cos(an)*(8+(t*30+k*4) % 14), 290+math.sin(an)*(8+(t*30+k*4) % 14)], fill=WHITE)
+# --- 5. Retour sur l'île : le volcan ---
+@shot(A('p4'))
+def eruption(img, t, a, dur):
+    boom = since(t, 'p4', 'explose', -.1); rien = since(t, 'p4', 'plus', -.2)
+    b = clamp(1-abs(boom-.3)/1.0) if boom > 0 else 0
+    island(img, t, lit=1-clamp(rien/.6), gap=clamp(since(t, 'p4', 'vite')/.4), blast=b*.7, ash=clamp(boom/2.2))
+    volcano_under(img, t, boom > 0)
+    if 0 < boom < 1.4:
+        d = ImageDraw.Draw(img); r = 8+boom*90; d.arc([37-r, 306-r, 37+r, 306+r], 180, 360, fill=WHITE, width=2)
     def ov(o):
-        title(o, a, "Et ça", "*recommence*", size=88)
+        titles(o, t, (A('p4'), "*15 janvier* 2022"), (A('p4', 'un', -.2), "Un volcan *sous la mer*"), (A('p4', 'et', -.2), "Et très vite..."))
+        if 0 < since(t, 'p4', 'violence', -.3) < A('p4', 'et')-A('p4', 'violence')+.3: o.card('UNE VIOLENCE', 'RARE', 540, 460, since(t, 'p4', 'violence', -.3))
+        o.pix('PLUS RIEN', 540, 470, 13, WHITE, rien)
+        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1660, 4, GREY, a-.3)
     return ov
 
-@shot(A('p12', 'dans', -.2))
-def breaks(img, t, a, dur):
-    lines_world(img, t, a, dur, 1); d = ImageDraw.Draw(img); cam = camlerp((-20, 22, .78), (-30, 24, 1.0), a/dur)
-    for k, ll in enumerate(((-40,45), (52,22), (-138,30), (-24,8))):
-        if since(t, 'p12', 'quatre')-k*.22 > 0:
-            x, y = cam(*ll); r = 6+(t*16+k*3) % 8; d.ellipse([x-r, y-r, x+r, y+r], outline=WHITE); d.line([x-4, y-4, x+4, y+4], fill=WHITE, width=2); d.line([x+4, y-4, x-4, y+4], fill=WHITE, width=2)
-    def ov(o):
-        title(o, a, "Pas si *rare*", size=92)
-        o.card('ENVIRON', '4 PAR SEMAINE', 540, 1480, since(t, 'p12', 'quatre', -.1))
-        o.pix("POINTS D'EXEMPLE", 540, 1610, 4, GREY, since(t, 'p12', 'quatre'))
-    return ov
-
-@shot(A('p12', 'souvent', -.2))
-def fishing(img, t, a, dur):
-    sea(img, t, 180); d = ImageDraw.Draw(img); d.polygon([(0,H),(0,346),(80,336),(160,350),(216,340),(216,H)], fill=(8,15,32), outline=(40,74,140))
-    tube(img, (-20, 344), (236, 340), 6); d = ImageDraw.Draw(img); x = lerp(60, 130, ease(a/dur))
-    shaded(img, lambda d: d.polygon([(x-30,180),(x+34,180),(x+24,196),(x-22,196)], fill=255), RAMP_BLUE, bevel=4)
-    d = ImageDraw.Draw(img); d.line([x, 180, x, 156], fill=ICE, width=2); d.line([x-20, 196, x-66, 330], fill=WHITE)
-    for i in range(7):
-        d.line([x-66, 290+i*7, x-20-i*6, 338], fill=(150,200,255)); d.line([x-66+i*7, 290, x-20, 338-i*7], fill=(90,150,240))
-    q = since(t, 'p12', 'ancre', -.2)
-    if q > 0:
-        ay = lerp(200, 320, ease(q/.6)); d.line([x+18, 196, x+40, ay-28], fill=WHITE); tube(img, (x+40, ay-28), (x+40, ay), 4, RAMP_ICE); d = ImageDraw.Draw(img)
-        d.arc([x+22, ay-18, x+58, ay+12], 0, 180, fill=ICE, width=5)
-    def ov(o):
-        title(o, a, "Souvent : *pêche*", "ou *ancre*", size=68)
-    return ov
-
-@shot(A('p12', 'toi', -.2))
-def reroute(img, t, a, dur):
-    d = gridbg(img); spotlight(img, 108, 24, 110); d = ImageDraw.Draw(img)
-    L_, R_ = (30, 262), (186, 262)
-    routes_ = [[L_, (70,190), (146,190), R_], [L_, (108,262), R_], [L_, (70,330), (146,330), R_]]
-    cut = since(t, 'p12', 'vois', -.2) > 0
-    for k, pts in enumerate(routes_):
-        d.line(pts, fill=(44,86,170), width=4)
-        if k == 1 and cut:
-            d.line([100, 254, 116, 270], fill=WHITE, width=3); d.line([116, 254, 100, 270], fill=WHITE, width=3); continue
-        if k == 1 or since(t, 'p12', 'donnees', -.3) > 0 or not cut:
-            for p, q in zip(pts, pts[1:]): bits(d, p, q, t*1.4, 3)
-    for p in (L_, R_): sphere(img, p[0], p[1], 16, RAMP_ICE)
-    def ov(o):
-        title(o, a, "Un *autre chemin*", size=76)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1780-180, 4, GREY, a-.3)
-        o.card('TOI, TU NE VOIS', 'RIEN', 540, 520, since(t, 'p12', 'vois', -.1))
-    return ov
-
-@shot(A('p12', 'donnees', -.2))
-def normal(img, t, a, dur):
-    gridbg(img); spotlight(img, 108, 24, 108); phone(img, 108, 268, .8+.1*ease(a/1.0), t, bars=4, cross=False)
-    def ov(o):
-        title(o, a, "Tout semble", "*normal*", size=92)
-        o.card('TES DONNÉES', 'PASSENT AILLEURS', 540, 540, a-.3)
-    return ov
-
-@shot(A('p12', 'mais', -.2))
-def only(img, t, a, dur):
+# --- 6. Deux rives : les familles ---
+@shot(A('p5'))
+def rives(img, t, a, dur):
     night(img, t, bottom=(34,70,140), ymax=200); d = ocean(img, t, 300)
-    shaded(img, lambda d: d.ellipse([112, 272, 204, 318], fill=255), RAMP_DARK, bevel=9)
-    d = ImageDraw.Draw(img); d.line([158, 272, 158, 250], fill=ICE, width=2); d.polygon([(158,250),(176,256),(158,262)], fill=WHITE)
-    tube(img, (-20, 356), (148, 312), 5); d = ImageDraw.Draw(img); bits(d, (-20, 356), (148, 312), t, 5)
+    shaded(img, lambda d: d.ellipse([-60, 276, 92, 372], fill=255), RAMP_DARK, bevel=12)
+    shaded(img, lambda d: d.ellipse([124, 276, 276, 372], fill=255), RAMP_DARK, bevel=12)
+    for x, y, s in ((8, 286, 1.3), (208, 286, 1.2)): palm(img, x, y, t, s)
+    n4 = since(t, 'p5', 'quatre', -.2)
+    for i, x in enumerate((24, 40, 56, 72, 88)):
+        if since(t, 'p5', 'que', -.2)-i*.15 > 0: house(img, x-4, 338+(i % 2)*16, i < 4 and n4-i*.2 > 0)
+    d = ImageDraw.Draw(img); person(d, 58, 281, 1.7, rim=ICE); person(d, 172, 281, 2.0, rim=ICE)
+    ask = since(t, 'p5', 'vivants', -.6)
+    pts = [(166, 236), (112, 188), (60, 240)]
+    dashed(d, pts, WHITE, clamp(a/2.0), on=4, off=4, width=2, phase=-t*10)
+    if a > 2.0: d.line([102, 180, 122, 198], fill=ICE, width=5); d.line([122, 180, 102, 198], fill=ICE, width=5)
+    money_ = since(t, 'p5', 'largent', -.2)
+    if money_ > 0:
+        d.rectangle([106, 208, 112, 300], fill=(58,122,222), outline=WHITE)
+        for k in range(4):
+            u = min((money_*.6+k*.22) % 1.1, 1.0); x = lerp(170, 120, u); y = 262+math.sin(u*math.pi)*-16+k*4
+            shaded(img, lambda d: d.ellipse([x-7, y-7, x+7, y+7], fill=255), RAMP_ICE, bevel=3)
     def ov(o):
-        title(o, a, "Mais certains", "n'en ont *qu'un*", size=72)
-        o.punch([('UN SEUL', 170, True)], since(t, 'p12', 'quun', -.2), y=520)
+        titles(o, t, (A('p5'), "À *l'étranger*..."), (A('p5', 'et', -.2), "L'argent *n'arrive plus*"))
+        if t < A('p5', 'et', -.2): o.card('MES PROCHES SONT-ILS', 'VIVANTS ?', 540, 470, ask)
+        else:
+            o.pix('4 SUR 5', 540, 450, 13, ICE, n4)
+            o.pix('FOYERS LE REÇOIVENT', 540, 560, 5, WHITE, since(t, 'p5', 'foyers', -.1))
     return ov
 
+# --- 7. L'enquête : navire, sonar, puis l'avalanche dans la même image ---
+def seabed(img, t, flow, broke, bury=0.0):
+    night(img, t, bottom=(36,76,154), ymax=150); vgrad(img, [(0, (30,66,140)), (1, (4,9,24))], 180, H); d = ImageDraw.Draw(img); r = random.Random(9)
+    for i in range(50):
+        x = (r.random()*W+t*4) % W; y = 182+r.random()*26; d.line([x, y, x+4, y], fill=(70,120,210))
+    shaded(img, lambda d: d.polygon([(0,238),(20,238),(36,250),(96,330),(216,346),(216,H),(0,H)], fill=255), RAMP_DARK, bevel=11)
+    xs = [(112,336),(148,340),(184,343),(224,346)]
+    for i, (p, q) in enumerate(zip(xs, xs[1:])):
+        g = 7*clamp((broke-i*.5)/.3)
+        tube(img, (p[0]+g, p[1]-g*.4), (q[0]-g, q[1]+g*.4), 4, RAMP_ICE)
+    d = ImageDraw.Draw(img)
+    r = random.Random(5); path = [(26,236), (58,268), (96,322), (160,338), (230,344)]
+    for i in range(80):
+        q = clamp(flow*1.3-r.random()*.5)*(len(path)-1)
+        ox, oy = (r.random()-.5)*26, r.random()*22; rad = 3+r.random()*8
+        if q <= 0: continue
+        k = min(int(q), len(path)-2); f = q-k
+        sphere(img, lerp(path[k][0], path[k+1][0], f)+ox, lerp(path[k][1], path[k+1][1], f)-oy+(math.sin(t*9+i)*2 if flow < 1 else 0), rad, RAMP_BLUE if i % 3 else RAMP_ICE)
+    if bury > 0:
+        top = 362-54*ease(bury)
+        shaded(img, lambda d: d.polygon([(70,H),(96,top+22),(130,top+4),(176,top+10),(216,top-2),(216,H)], fill=255), RAMP_DARK, bevel=8)
+        d = ImageDraw.Draw(img); d.line([118, 340, 224, 346], fill=(90,150,240), width=1)
+
+@shot(A('p6'))
+def enquete(img, t, a, dur):
+    go = since(t, 'p7', 'en', -.2); flow = clamp(go/(A('p7', 'grace')-A('p7')+1.5)); broke = since(t, 'p7', 'lache', -.4)
+    seabed(img, t, flow, broke)
+    repair_ship(img, 112+math.sin(t*.7)*3, 182+math.sin(t*1.6)*1.5, .48)
+    d = ImageDraw.Draw(img)
+    if go < 0:
+        for k in range(4):
+            u = (a*.6+k/4) % 1; r = 10+u*130; d.arc([112-r, 188-r, 112+r, 188+r], 55, 125, fill=mix((226,236,255), (40,86,170), u), width=2)
+    def ov(o):
+        titles(o, t, (A('p6'), "Qu'est-ce qui l'a *cassé* ?"), (A('p6', 'des', -.2), "Des scientifiques *enquêtent*"),
+               (A('p7'), "Une *avalanche* sous la mer"), (A('p7', 'grace', -.2), "Le secret : *l'heure*"))
+        if go < 0: o.punch([('?', 300, True)], since(t, 'p6', 'casser', -.2), y=380) if since(t, 'p6', 'des') < 0 else None
+        o.pix('ROCHES ET CENDRES', 540, 470, 6, ICE, go if t < A('p7', 'grace', -.2) else 0)
+        for i, x in enumerate((600, 880)):
+            o.card('', 'COUPÉ', x, 1490+i*90, broke-i*.5, size=34)
+        if since(t, 'p7', 'jusqua', -.3) <= 0: o.card('LES CHERCHEURS CALCULENT', 'SA VITESSE', 540, 470, since(t, 'p7', 'calcule', -.2))
+        o.punch([('122 KM/H', 190, True)], since(t, 'p7', 'jusqua', -.2), y=390)
+        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1650, 4, GREY, a-.3)
+    return ov
+
+# --- 8. Même fond : tout est enseveli ---
+@shot(A('p8'))
+def enseveli(img, t, a, dur):
+    deep_ = since(t, 'p8', 'vingt', -.3)
+    seabed(img, t, 1.0, 9, clamp(since(t, 'p8', 'ensevelis', -.4)/1.4))
+    repair_ship(img, 112+math.sin(t*.7)*3, 182+math.sin(t*1.6)*1.5, .48)
+    if deep_ > 0:
+        d = ImageDraw.Draw(img); y = lerp(312, 342, ease(deep_/.5)); d.line([190, 312, 190, y], fill=WHITE, width=2)
+        for yy in (312, y): d.line([184, yy, 196, yy], fill=WHITE, width=2)
+    def ov(o):
+        titles(o, t, (A('p8'), "Des *dizaines* de km"), (A('p8', 'parfois', -.2), "Parfois *enseveli*"))
+        if deep_ <= 0: o.card('CÂBLE', 'ARRACHÉ', 540, 470, since(t, 'p8', 'arraches', -.2))
+        o.card('SOUS', '20 MÈTRES', 540, 470, deep_)
+    return ov
+
+# --- 9. Le navire traverse le Pacifique sur la carte ---
+@shot(A('p9'))
+def voyage(img, t, a, dur):
+    cam = camlerp((158, -12, 4.0), (172, -16, 3.6), a/dur); d = draw_map(img, cam, fills={'Papua New Guinea': (58,122,222), 'Tonga': (120,190,255)})
+    p, q = cam(*PNG), cam(*TON); m = ((p[0]+q[0])/2, (p[1]+q[1])/2+22); pin(d, q[0], q[1], t, ICE)
+    u = clamp(since(t, 'p9', 'papouasie', -.6)/max(1.5, A('p10')-A('p9', 'papouasie')+.3))
+    dashed(d, [p, m, q], WHITE, u, on=5, off=3, width=2)
+    if u < .5: x, y = lerp(p[0], m[0], u*2), lerp(p[1], m[1], u*2)
+    else: x, y = lerp(m[0], q[0], u*2-1), lerp(m[1], q[1], u*2-1)
+    repair_ship(img, x, y, .34)
+    def ov(o):
+        titles(o, t, (A('p9'), "Un *navire spécial*"), (A('p9', 'et', -.2), "Il est *très loin*"))
+        o.tag('PAPOUASIE', full(p), (300, 700), since(t, 'p9', 'papouasie', -.2))
+        o.tag('TONGA', full(q), (850, 1500), a-.5)
+        o.card('DES MILLIERS', 'DE KILOMÈTRES', 540, 440, since(t, 'p9', 'milliers', -.2))
+    return ov
+
+# --- 10. La réparation, dans une seule image ---
+@shot(A('p10'))
+def reparation(img, t, a, dur):
+    d = operation(img, t)
+    hook_ = since(t, 'p10', 'et', -.3); solder = since(t, 'p10', 'puis', -.2); down = since(t, 'p10', 'un', 1.0) if False else 0
+    drop = ease(a/max(1.0, A('p10', 'et')-A('p10')))
+    lift_ = ease(hook_/1.6)
+    y = lerp(346, 250, lift_)
+    pts = [(-20, 346), (60, 345), (140, y), (190, 344), (236, 342)]
+    for p, q in zip(pts, pts[1:]): tube(img, p, q, 5)
+    d = ImageDraw.Draw(img)
+    gx, gy = lerp(46, 140, drop), lerp(180, y-4, drop)
+    d.line([(22, 156), (gx, gy-30)], fill=WHITE, width=1); grapnel(img, gx, gy)
+    z = ease(solder/.6)
+    if z > 0:
+        R = 58*z; cx, cy = 140, 268
+        sphere(img, cx, cy, R, RAMP_DARK); d = ImageDraw.Draw(img); d.ellipse([cx-R, cy-R, cx+R, cy+R], outline=ICE, width=2)
+        for k in range(5):
+            yy = cy+(k-2)*11*z; done = since(t, 'p10', 'fils', -.3)-k*.45
+            g = 14*(1-clamp(done/.4))
+            d.line([cx-R*.8, yy, cx-g, yy], fill=WHITE, width=2); d.line([cx+g, yy, cx+R*.8, yy], fill=WHITE, width=2)
+            if 0 < done < .9:
+                for j in range(8):
+                    an = j/8*6.283+t*6; d.line([cx, yy, cx+math.cos(an)*8, yy+math.sin(an)*8], fill=ICE)
+            elif done >= .9: d.ellipse([cx-3, yy-3, cx+3, yy+3], fill=ICE)
+    def ov(o):
+        titles(o, t, (A('p10'), "Un *grappin*"), (A('p10', 'et', -.2), "Il le *remonte*"), (A('p10', 'puis', -.2), "*Ressouder* le verre"))
+        o.pix('UN PAR UN', 540, 450, 9, ICE, since(t, 'p10', 'un', -.1) if solder > 1.0 else solder-1.4)
+        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1660, 4, GREY, a-.3)
+    return ov
+
+# --- 11. L'île se rallume ---
+@shot(A('p11'))
+def retour(img, t, a, dur):
+    on = since(t, 'p11', 'semaines', .2)
+    island(img, t, lit=clamp(on/.6), gap=1-clamp(on/.4))
+    def ov(o):
+        titles(o, t, (A('p11'), "Au *total*..."))
+        n = int(38*clamp((t-A('p11'))/max(1.0, A('p11', 'semaines')-A('p11'))))
+        o.pix(f'JOUR {n}', 540, 390, 10, WHITE, 1)
+        o.card('COUPÉS DU CÂBLE PLUS DE', '5 SEMAINES', 540, 560, since(t, 'p11', 'cinq', -.3))
+    return ov
+
+# --- 12. Le monde : pannes, causes, détour, puis un seul câble ---
+@shot(A('p12'))
+def pannes(img, t, a, dur):
+    cam = camlerp((-20, 26, 1.0), (-34, 30, 1.25), a/dur); d = draw_map(img, cam, atlas=C50)
+    routes = [((-74,40),(-5,50)), ((-74,40),(-9,39)), ((-80,26),(-38,-4)), ((-38,-4),(-9,39)), ((-9,39),(-17,15))]
+    alt = since(t, 'p12', 'vois', -.3)
+    for k, (p, q) in enumerate(routes):
+        pts = [cam(lerp(p[0], q[0], i/8), lerp(p[1], q[1], i/8)+math.sin(i/8*math.pi)*6) for i in range(9)]
+        if k == 0 and alt > -.3: dashed(d, pts, (40,70,130), 1, on=4, off=4, width=2)
+        else: dashed(d, pts, ICE if k == 1 and alt > 0 else WHITE, 1, on=6, off=2, width=3 if k == 1 and alt > 0 else 2, phase=-t*(60 if k == 1 and alt > 0 else 20))
+    for k, ll in enumerate(((-40,50), (-60,8), (-22,30), (12,36))):
+        if since(t, 'p12', 'quatre', -.2)-k*.35 > 0:
+            x, y = cam(*ll); r = 6+(t*16+k*3) % 8; d.ellipse([x-r, y-r, x+r, y+r], outline=WHITE); d.line([x-4, y-4, x+4, y+4], fill=WHITE, width=2); d.line([x+4, y-4, x-4, y+4], fill=WHITE, width=2)
+    cause = since(t, 'p12', 'peche', -.4)
+    if cause > 0 and alt <= 0:
+        ox = lerp(-100, 0, ease(cause/.5))
+        shaded(img, lambda d: d.rounded_rectangle([30+ox, 270, 186+ox, 368], 8, fill=255), RAMP_DARK, bevel=5)
+        d = ImageDraw.Draw(img); d.line([36+ox, 300, 180+ox, 300], fill=ICE)
+        shaded(img, lambda d: d.polygon([(52+ox,290),(104+ox,290),(96+ox,304),(60+ox,304)], fill=255), RAMP_BLUE, bevel=3)
+        d = ImageDraw.Draw(img)
+        for i in range(6): d.line([48+ox, 326+i*5, 84+ox-i*5, 356], fill=(150,200,255)); d.line([48+ox+i*6, 326, 84+ox, 356-i*6], fill=(90,150,240))
+        d.line([70+ox, 304, 48+ox, 326], fill=WHITE); tube(img, (36+ox, 360), (180+ox, 360), 4, RAMP_ICE)
+        if since(t, 'p12', 'ancre', -.3) > 0:
+            ay = lerp(306, 354, ease(since(t, 'p12', 'ancre', -.3)/.5)); d = ImageDraw.Draw(img)
+            tube(img, (148+ox, ay-28), (148+ox, ay), 3, RAMP_ICE); d = ImageDraw.Draw(img); d.arc([132+ox, ay-16, 164+ox, ay+8], 0, 180, fill=ICE, width=4)
+    one = since(t, 'p12', 'mais', -.2)
+    if one > 0:
+        u = ease(one/.6); yy = lerp(420, 300, u)
+        shaded(img, lambda d: d.rounded_rectangle([30, yy-30, 186, yy+68], 8, fill=255), RAMP_DARK, bevel=5)
+        shaded(img, lambda d: d.ellipse([120, yy+8, 176, yy+38], fill=255), RAMP_BLUE, bevel=6)
+        palm(img, 150, yy+14, t, .9); tube(img, (34, yy+52), (126, yy+26), 4, RAMP_ICE); d = ImageDraw.Draw(img); bits(d, (34, yy+52), (126, yy+26), t, 4)
+    def ov(o):
+        titles(o, t, (A('p12'), "Et ça *recommence*"), (A('p12', 'toi', -.2), "Un *autre chemin*"), (A('p12', 'mais', -.2), "Certains n'en ont *qu'un*"))
+        if alt <= -.3: o.card('ENVIRON', '4 PANNES PAR SEMAINE', 540, 440, since(t, 'p12', 'quatre', -.1), size=58)
+        elif one <= 0: o.card('TOI, TU NE VOIS', 'RIEN', 540, 440, alt)
+        if cause > .5 and since(t, 'p12', 'toi') < 0: o.pix('PÊCHE OU ANCRE', 540, 1330, 6, WHITE, cause-.5)
+        o.pix('POINTS D\'EXEMPLE', 540, 1650, 4, GREY, since(t, 'p12', 'quatre') if one <= 0 else 0)
+    return ov
+
+# --- 13. La question ---
 @shot(A('p13'))
-def andyou(img, t, a, dur):
-    globe_tonga(img, t, a, False)
+def fin(img, t, a, dur):
+    island(img, t, lit=0, cable=True, gap=1)
+    d = ImageDraw.Draw(img); person(d, 168, SEAY-19, 1.6+.3*ease(a/dur), rim=WHITE)
     def ov(o):
-        title(o, a, "Et *toi*...", size=110)
-    return ov
-
-@shot(A('p13', 'combien', -.2))
-def you(img, t, a, dur):
-    night(img, t, ymax=240); spotlight(img, 108, 12, 92, y0=60); streaks(img, t, 3, 14); d = ImageDraw.Draw(img)
-    d.polygon([(0,H),(0,330),(216,316),(216,H)], fill=(4,8,20))
-    phone(img, 108, 272, .66+.1*ease(a/dur), t)
-    def ov(o):
-        title(o, a, "Sans *internet*", size=88)
-        o.card('TU TIENDRAIS', 'COMBIEN DE TEMPS ?', 540, 520, since(t, 'p13', 'combien', -.1))
+        titles(o, t, (A('p13'), "Et *toi*..."))
+        o.card('SANS INTERNET, TU TIENDRAIS', 'COMBIEN DE TEMPS ?', 540, 480, since(t, 'p13', 'combien', -.2), size=58)
     return ov
 
 @cover
@@ -693,8 +483,8 @@ def couverture(img):
         an = k/12*6.283; d.line([108+math.cos(an)*10, 282+math.sin(an)*10, 108+math.cos(an)*22, 282+math.sin(an)*22], fill=WHITE, width=2)
     return lambda o: title(o, 9, "Les câbles", "*sous la mer*", size=120, y=560)
 
-SFX += [('hook', .5, 'Impact, heavy, on a hard surface', .8), ('ninetynine', .05, 'Number landing', .7), ('light', .1, 'Shimmer, medium, sparkle', .5),
-        ('blast', .1, 'Rumble, long', .9), ('silence', .5, 'Signal drop', .7), ('avalanche', .2, 'Faller, 2 s, strong', .5),
-        ('speed', .05, 'Boom hit, medium', .7), ('needship', .1, 'Splash', .5), ('splice', 1.4, 'Latch, light', .7), ('breaks', .3, 'Alert, soft', .5)]
+SFX += [('ileouverture', 3.2, 'Power down', .6), ('monde', .2, 'Whoosh, slow and soft', .6), ('cable', .1, 'Shimmer, medium, soft', .4),
+        ('eruption', 3.0, 'Rumble, long', .9), ('enquete', 1.6, 'Blip, subtle', .5), ('enseveli', .4, 'Impact, deep, on a soft surface', .7),
+        ('voyage', .2, 'Splash', .5), ('reparation', 3.0, 'Latch, light', .7), ('retour', 3.0, 'Power up', .6), ('pannes', 1.0, 'Alert, soft', .4)]
 
 if __name__ == '__main__': main()
