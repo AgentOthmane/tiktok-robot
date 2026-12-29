@@ -49,7 +49,7 @@ Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y re
   Qwen avec voix/ref_ancienne.mp3, sans retouche de hauteur ni de débit, réglée dans voice.py, ne pas changer ; secours « Tom A ».
   Elle parle plus vite que l'ancienne (environ 3,3 mots par seconde sur le court essai, à remesurer sur la première vidéo) :
   prévoir 320 à 380 mots pour tenir entre 1 min 35 et 2 min 10. Écrire comme on parle, 2 à 3 phrases enchaînées par scène.
-- Musique de fond différente à chaque vidéo (champ "mood" : triste, tension, epique, mystere), environ 15 dB sous la voix (discrète, demandé le 30/12).
+- Musique de fond différente à chaque vidéo (champ "mood" : triste, tension, epique, mystere), environ 22 dB sous la voix (demandé le 30/12 : « la musique est trop forte », ne pas remonter).
 - Effets sonores : 6 à 10 par vidéo, choisis dans la bibliothèque @fastmotion/sfx selon le sujet (liste SFX de
   pixel_scene.py), seulement quand l'image les justifie, jamais la même sélection que les vidéos précédentes.
 - La miniature (@cover) occupe les 0,2 dernières secondes.
