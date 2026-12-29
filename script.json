@@ -1,73 +1,19 @@
 {
- "slug": "tuvalu-le-pays-face-a-la-mer",
- "publish_at": "2026-12-29 09:30",
- "mood": "triste",
- "cover_ms": 93789,
- "caption": "Tuvalu, le pays que la mer menace d'avaler\nNeuf petites îles du Pacifique, à deux mètres au-dessus de l'eau, préparent l'impensable.\n#tuvalu #geographie #monde #climat",
+ "slug": "sans-combinaison-espace",
+ "publish_at": "2026-12-29 19:00",
+ "mood": "mystere",
+ "cover_ms": 77000,
+ "caption": "Sans combinaison dans l'espace : 15 secondes\nPoumons, salive, gonflement : voici ce que le vide fait vraiment à un corps humain.\n#science #espace #nasa #apprendresurtiktok",
  "scenes": [
-  [
-   "hook",
-   "Que fait un pays quand la mer menace de l'avaler ? C'est ce que vit Tuvalu, dans l'océan Pacifique."
-  ],
-  [
-   "where",
-   "Tuvalu, ce sont neuf petites îles de corail, entre Hawaï et l'Australie. Environ {11 000|onze mille} habitants."
-  ],
-  [
-   "size",
-   "Toutes les terres réunies font à peine {26|vingt-six} kilomètres carrés."
-  ],
-  [
-   "low",
-   "En moyenne, le sol est à environ deux mètres au-dessus de la mer. Le point le plus haut ne dépasse pas cinq mètres."
-  ],
-  [
-   "capital",
-   "Plus de la moitié des habitants vivent au même endroit, sur l'atoll de Funafuti, la capitale. Ici, pas de montagne où se réfugier."
-  ],
-  [
-   "rise",
-   "Et la mer monte. Selon la {NASA|naza}, elle a gagné environ quinze centimètres en trente ans. Une fois et demie plus vite que la moyenne mondiale."
-  ],
-  [
-   "flood",
-   "Les grandes marées inondent des terres. Et l'eau salée s'infiltre dans les réserves d'eau douce."
-  ],
-  [
-   "future",
-   "La {NASA|naza} prévient : d'ici {2050|deux mille cinquante}, une grande partie du territoire pourrait se retrouver sous le niveau de la marée haute."
-  ],
-  [
-   "century",
-   "Et à la fin du siècle, sans nouvelles protections, il pourrait y avoir plus de cent jours d'inondation par an."
-  ],
-  [
-   "treaty",
-   "Alors, en {2023|deux mille vingt-trois}, Tuvalu signe un accord avec l'Australie. Chaque année, {280|deux cent quatre-vingts} personnes peuvent aller s'y installer."
-  ],
-  [
-   "ballot",
-   "Au premier tirage au sort, en {2025|deux mille vingt-cinq}, plus de {8 000|huit mille} personnes sont inscrites. La grande majorité du pays."
-  ],
-  [
-   "stay",
-   "Mais partir n'est pas la seule réponse. Sur place, on renforce les côtes et les bâtiments. Car pour ses habitants, cette terre, c'est leur langue, leurs ancêtres et toute leur histoire."
-  ],
-  [
-   "law",
-   "Tuvalu a aussi changé sa Constitution : le pays continuera d'exister, même si ses terres disparaissent."
-  ],
-  [
-   "digital",
-   "Et il veut devenir la première nation numérique, en recréant ses îles et sa culture dans un monde virtuel."
-  ],
-  [
-   "tv",
-   "Un détail étonnant : les adresses internet en point {TV|té vé} appartiennent à Tuvalu, et elles lui rapportent de l'argent."
-  ],
-  [
-   "end",
-   "Neuf petites îles au milieu du Pacifique, qui se préparent à rester un pays, même sans terre."
-  ]
+  ["p0", "Que se passe-t-il si tu sors dans l'espace sans combinaison ? Il te reste environ quinze secondes avant de perdre connaissance."],
+  ["p1", "Oublie les films. Ton corps n'explose pas, et tu ne gèles pas d'un seul coup. Le vrai danger, c'est qu'il n'y a plus de pression. Plus d'air. Plus rien."],
+  ["p2", "Surtout, ne bloque pas ta respiration. L'air enfermé dans tes poumons gonflerait, et pourrait les déchirer."],
+  ["p3", "Ensuite, l'eau se met à bouillir à la température de ton corps. Et tu gonfles, presque jusqu'au double. Mais ta peau, elle, tient le coup."],
+  ["p4", "Un homme l'a presque vécu. En {1966|mille neuf cent soixante-six}, à Houston, {Jim|Djim} LeBlanc teste une combinaison de la {NASA|naza} dans une chambre à vide."],
+  ["p5", "Soudain, le tuyau de pression se détache. La dernière chose dont il se souvient ? Sa salive qui bouillonne sur sa langue. Puis, le noir."],
+  ["p6", "On fait revenir l'air en urgence. Il reprend connaissance, et il n'a gardé aucune séquelle."],
+  ["p7", "En {1960|mille neuf cent soixante}, {Joe|Djo} {Kittinger|Kitinnegueur} monte à plus de trente kilomètres, et le gant de sa main droite perd sa pression. Sa main double de volume. Quelques heures plus tard, elle est redevenue normale."],
+  ["p8", "En {1971|mille neuf cent soixante et onze}, trois cosmonautes ont eu moins de chance. Au retour sur Terre, une valve s'ouvre dans leur capsule Soyouz. L'air s'échappe. Aucun ne survit."],
+  ["p9", "Ta vie tient à une fine couche d'air. Et toi… est-ce que tu accepterais de sortir dans l'espace ?"]
  ]
 }

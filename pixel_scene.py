@@ -1,428 +1,437 @@
-"""Vidéo « frontières absurdes » (modèle du format pixel). python3 pixel_scene.py check | render muet.mp4"""
+"""Vidéo « sans combinaison dans l'espace ». python3 pixel_scene.py check | render muet.mp4"""
 import os, sys, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pixel'))
 from base import *
 
-# ----- repères géographiques -----
-BT = [(33.17,22.0),(34.08,22.0),(34.01,21.88),(33.95,21.76),(33.70,21.73),(33.50,21.80),(33.30,21.93)]
-HAL = [(34.08,22.0),(36.90,22.0),(36.55,22.35),(36.2,22.65),(35.85,22.95),(35.62,23.14),(34.9,22.62)]
-ADMIN = [(31.35,22.0),(31.45,22.19),(31.6,22.23),(31.5,22.0),(33.17,22.0),(33.30,21.93),(33.50,21.80),(33.70,21.73),(33.95,21.76),(34.01,21.88),(34.08,22.0),(34.9,22.62),(35.62,23.14)]
-POL = [(24.98,22.0),(36.9,22.0)]
-EG = ('Egypt', 'Sudan', 'Bir Tawil')
-NOMS = {'Egypt': 'Egypt'}
+SKIN, SUIT, SHADE = (222,180,150), (226,236,255), (150,170,210)
+def space(img, t, planet=True, py=520, r=230):
+    vgrad(img, [(0, NIGHT), (1, DEEP)]); d = ImageDraw.Draw(img); stars(d, t, 384)
+    if planet:
+        d.ellipse([108-r-5, py-r-5, 108+r+5, py+r+5], fill=(28,66,140))
+        d.ellipse([108-r, py-r, 108+r, py+r], fill=(14,44,104), outline=ICE)
+        rr = random.Random(3)
+        for i in range(26):
+            x = (rr.random()*300 + t*3) % 300 - 40; y = py-r+8+rr.random()*90
+            if (x-108)**2+(y-py)**2 < (r-14)**2: d.ellipse([x, y, x+14+rr.random()*26, y+5+rr.random()*6], fill=(44,90,170))
+    return ImageDraw.Draw(img)
 
-def nile_map(img, cam, egypt=LAND2, sudan=LAND):
-    d = draw_map(img, cam, fills={'Egypt': egypt, 'Sudan': sudan, 'Bir Tawil': sudan}, noedge=EG)
-    d.polygon([cam(*p) for p in BT], fill=sudan if sudan != egypt else LAND)
+def body(d, x, y, s=1.0, col=BLUE, skin=SKIN, swell=1.0, tilt=0.0, suit=False, t=0):
+    """Personnage pixel centré en (x, y) = poitrine."""
+    c, sn = math.cos(tilt), math.sin(tilt)
+    def P(px, py): return (x+(px*c-py*sn)*s, y+(px*sn+py*c)*s)
+    def limb(a, b, w, f):
+        d.line([P(*a), P(*b)], fill=INK, width=int(w*s*swell)+2); d.line([P(*a), P(*b)], fill=f, width=max(1, int(w*s*swell)))
+    w = math.sin(t*1.7)*3
+    arm = SUIT if suit else col
+    limb((-8,-8), (-24, 4+w), 7, arm); limb((8,-8), (24,-14-w), 7, arm)
+    limb((-5,14), (-12,40-w), 8, SUIT if suit else (26,40,84)); limb((5,14), (13,38+w), 8, SUIT if suit else (26,40,84))
+    for hx, hy in ((-25,5+w),(25,-15-w)):
+        px, py = P(hx, hy); r = 4*s*swell; d.ellipse([px-r, py-r, px+r, py+r], fill=SHADE if suit else skin, outline=INK)
+    bw = 10*swell
+    d.polygon([P(-bw,-13), P(bw,-13), P(bw*.85,17), P(-bw*.85,17)], fill=SUIT if suit else col, outline=INK)
+    hx, hy = P(0,-23); r = 10*s*(1+(swell-1)*.5)
+    if suit:
+        d.ellipse([hx-r*1.35, hy-r*1.35, hx+r*1.35, hy+r*1.35], fill=SUIT, outline=INK)
+        d.ellipse([hx-r*.9, hy-r*.8, hx+r*.9, hy+r*.8], fill=(20,40,90), outline=ICE)
+        d.line([hx-r*.5, hy-r*.4, hx-r*.1, hy-r*.55], fill=WHITE)
+    else:
+        d.ellipse([hx-r, hy-r, hx+r, hy+r], fill=skin, outline=INK)
+        d.chord([hx-r, hy-r, hx+r, hy+r*.5], 180, 360, fill=(30,24,30))
+        d.point((hx-r*.35, hy+1), fill=INK); d.point((hx+r*.35, hy+1), fill=INK)
+        d.line([hx-r*.25, hy+r*.55, hx+r*.25, hy+r*.55], fill=INK)
+
+def gridbg(img, col=(14,26,54), bg=(8,14,30)):
+    d = ImageDraw.Draw(img); d.rectangle([0,0,W,H], fill=bg)
+    for x in range(0, W, 12): d.line([x,0,x,H], fill=col)
+    for y in range(0, H, 12): d.line([0,y,W,y], fill=col)
     return d
-def poly(d, cam, pts, fill, outline=None):
-    d.polygon([cam(*p) for p in pts], fill=fill, outline=outline)
-def bt_pulse(d, cam, t):
-    u = .5+.5*math.sin(t*6)
-    poly(d, cam, BT, mix((140,190,255), WHITE, u), INK)
 
-# =============== 1. accroche : le globe ===============
 @shot(0)
-def globe_hook(img, t, a, dur):
-    d = ImageDraw.Draw(img); vgrad(img, [(0, NIGHT), (1, DEEP)]); stars(ImageDraw.Draw(img), t, 384)
-    u = ease(a/2.6); R = 74+22*u
-    lon = -55+88*u + a*1.4; globe(img, lon, 18, 108, 214, R)
-    d = ImageDraw.Draw(img)
-    if a > 1.7:
-        dx = (33.7-lon)*.0; la0 = math.radians(18); la = math.radians(21.9); dl = math.radians(33.7-lon)
-        x = 108+R*math.cos(la)*math.sin(dl); y = 214-R*(math.cos(la0)*math.sin(la)-math.sin(la0)*math.cos(la)*math.cos(dl))
-        pin(d, x, y, t)
+def hook(img, t, a, dur):
+    d = space(img, t)
+    body(d, 108+math.sin(a*.8)*8, 205-a*4, 1.5+a*.06, tilt=-.35+a*.09, t=t)
     def ov(o):
-        o.title([L("Un endroit dont"), L("*personne* ne veut")], a+.5, y=200, size=78)
-        if a > 2.2: o.pix('AUCUN PAYS', 540, 1620, 9, ICE, a-2.2)
+        o.title([L("Dans l'espace"), L("*sans combinaison* ?")], a+.5, y=200, size=78)
     return ov
 
-@shot(A('p0', 'et'))
-def teaser(img, t, a, dur):
-    vgrad(img, [(0, NIGHT), (.6, DEEP), (1, NIGHT)]); d = ImageDraw.Draw(img); stars(d, t, 384)
-    r = random.Random(5)
-    pieces = [(30,110,88,150),(126,128,186,188),(40,210,96,262),(120,232,190,280),(76,300,142,332),(92,168,120,212)]
-    for i, (x0, y0, x1, y1) in enumerate(pieces):
-        u = pop((a-i*.12)/.35)
-        if a < i*.12: continue
-        cx, cy = (x0+x1)/2, (y0+y1)/2 + math.sin(t*2+i)*2
-        pts = []
-        for k in range(10):
-            an = k/10*6.283; rr = r.uniform(.6, 1.15)
-            pts.append((cx+math.cos(an)*(x1-x0)/2*rr*u, cy+math.sin(an)*(y1-y0)/2*rr*u))
-        d.polygon([(x+3, y+4) for x, y in pts], fill=(0,0,0))
-        d.polygon(pts, fill=[BLUE, LAND2, (60,130,230)][i % 3], outline=ICE)
-        d.text((cx-3, cy-6), '?', fill=WHITE)
+@shot(A('p0', 'il'))
+def timer(img, t, a, dur):
+    d = space(img, t, False)
+    u = clamp(a/dur); d.ellipse([48,150,168,270], outline=(40,60,110), width=8)
+    d.arc([48,150,168,270], -90, -90+360*(1-u), fill=ICE, width=8)
+    body(d, 108, 212, .9, tilt=u*.8, t=t)
     def ov(o):
-        o.title([L("Et ce n'est pas"), L("la *plus bizarre*")], a, y=200, size=78)
+        o.title([L("Il te reste"), L("*environ 15 secondes*")], a, y=200, size=68)
+        o.pix(f'{max(0, int(15*(1-u)+.99))} S', 540, 1500, 16, WHITE, 9)
+        o.pix('AVANT DE PERDRE CONNAISSANCE', 540, 1630, 4, ICE, a-.5)
     return ov
 
-# =============== 2. Bir Tawil ===============
 @shot(A('p1'))
-def bt_zoom(img, t, a, dur):
-    cam = camlerp((22, 18, 3.6), (33.2, 21.7, 34), a/2.4)
-    d = nile_map(img, cam)
-    if cam.s > 8: bt_pulse(d, cam, t); x, y = cam(33.65, 21.87); pin(d, x, y-2, t, WHITE)
+def cinema(img, t, a, dur):
+    d = ImageDraw.Draw(img); d.rectangle([0,0,W,H], fill=(6,8,18))
+    d.rectangle([14,120,202,268], fill=(16,28,60), outline=WHITE, width=3)
+    for x in range(20, 200, 16):
+        d.rectangle([x,124,x+7,130], fill=WHITE); d.rectangle([x,258,x+7,264], fill=WHITE)
+    body(d, 108, 196, 1.0, t=t)
+    r = random.Random(4)
+    for i in range(14):
+        an = i/14*6.283; rr = 38+10*math.sin(t*9+i)
+        d.line([108+math.cos(an)*30, 194+math.sin(an)*30, 108+math.cos(an)*rr*1.3, 194+math.sin(an)*rr*1.1], fill=(120,160,230), width=2)
+    k = ease((a-.5)/.25)
+    if k > 0:
+        d.line([20,126,20+176*k,126+136*k], fill=BLUE, width=9); d.line([196,126,196-176*k,126+136*k], fill=BLUE, width=9)
+    for y in range(300, 384, 20):
+        for x in range((y//20 % 2)*12, W, 26): d.ellipse([x,y,x+20,y+22], fill=(3,4,10))
     def ov(o):
-        o.title([L("Son nom : *Bir Tawil*")], a, y=200, size=70)
-        if a > 2.0:
-            o.tag('ÉGYPTE', full(cam(32.0, 23.3)), (300, 640), a-2.0)
-            o.tag('SOUDAN', full(cam(31.8, 20.2)), (320, 1500), a-2.25)
-            o.tag('BIR TAWIL', full(cam(33.65, 21.87)), (790, 1300), a-2.6, fill=ICE)
+        o.title([L("Oublie"), L("les *films*")], a, y=200, size=80)
     return ov
 
-def desert(img, t, flag=False, a=9):
-    vgrad(img, [(0, NIGHT), (.45, (12,26,64)), (.68, (32,66,140)), (1, (20,40,90))], 0, 260)
-    d = ImageDraw.Draw(img); stars(d, t, 190)
-    d.ellipse([142,122,184,164], fill=(214,232,255))
-    for x, y, r in ((154,134,4),(168,148,6),(160,154,3),(172,132,3)): d.ellipse([x-r,y-r,x+r,y+r], fill=(170,196,238))
-    def dune(base, amp, col, sp, ph, edge):
-        pts = [(x, base+amp*math.sin(x*sp+ph)+amp*.4*math.sin(x*sp*2.7+ph*2)) for x in range(0, W+4, 3)]
-        d.polygon(pts+[(W, H), (0, H)], fill=col); d.line(pts, fill=edge)
-    dune(236, 12, (24,48,102), .033, 1.0, (70,120,210))
-    dune(264, 16, (17,36,80), .024, 3.6, (58,104,190))
-    dune(318, 14, (11,24,56), .030, 5.2, (44,80,154))
-    dune(362, 8, (7,14,34), .045, 2.0, (30,56,110))
-    r = random.Random(11)
-    for i in range(70):                          # sable qui file au vent
-        x = (r.random()*260 - t*(20+30*r.random())) % 240 - 12; y = 250+r.random()*120
-        d.line([x, y, x+2+r.random()*4, y], fill=(90,130,200))
-    return d
-
-@shot(A('p1', 'environ'))
-def desert_night(img, t, a, dur):
-    d = desert(img, t)
-    x = -30+a*11                                  # chameau et guide qui avancent
-    y = 252; s = (4,8,20)
-    step = int(a*6) % 2
-    d.ellipse([x, y-14, x+26, y], fill=s); d.ellipse([x+7, y-20, x+18, y-8], fill=s)
-    d.line([x+24, y-8, x+32, y-20], fill=s, width=4); d.rectangle([x+30, y-24, x+38, y-19], fill=s)
-    for i, lx in enumerate((3, 8, 18, 23)):
-        o = 2 if (i+step) % 2 else -2
-        d.line([x+lx, y-4, x+lx+o, y+10], fill=s, width=2)
-    gx = x+50; d.rectangle([gx-2, y-8, gx+2, y+3], fill=s); d.ellipse([gx-3, y-15, gx+3, y-8], fill=s)
-    d.line([gx-1, y+3, gx-1+(2 if step else -2), y+10], fill=s, width=2); d.line([gx+1, y+3, gx+1-(2 if step else -2), y+10], fill=s, width=2)
-    d.line([gx-2, y-5, x+38, y-20], fill=s)
+@shot(A('p1', 'ton'))
+def noboom(img, t, a, dur):
+    d = space(img, t, False)
+    body(d, 108, 206, 1.35, tilt=-.12, t=t)
+    for i in range(12):
+        an = i/12*6.283; u = (a*.8) % 1
+        d.line([108+math.cos(an)*(48+u*30), 206+math.sin(an)*(60+u*30), 108+math.cos(an)*(58+u*30), 206+math.sin(an)*(72+u*30)], fill=(60,100,170))
     def ov(o):
-        o.title([L("Que du *désert*")], a, y=200, size=72)
-        v = int(2060*ease((a-.3)/1.1) // 10 * 10)
-        o.card('SUPERFICIE', f'{v:,} KM²'.replace(',', ' '), 540, 420, a-.3)
-        if a > 1.8: o.pix("PERSONNE N'Y HABITE", 540, 1600, 7, ICE, a-1.8)
+        o.title([L("Pas d'*explosion*")], a, y=200, size=74)
+        o.pix("TON CORPS N'EXPLOSE PAS", 540, 1630, 5, WHITE, a-.3)
     return ov
+
+@shot(A('p1', 'tu', -.3))
+def frost(img, t, a, dur):
+    d = space(img, t, False)
+    body(d, 108, 216, 1.45, col=(120,180,240), t=t*.25)
+    r = random.Random(14)
+    for i in range(int(46*ease(a/1.8))):
+        x, y = 44+r.random()*128, 130+r.random()*170
+        for dx, dy in ((5,0),(0,5),(3,3),(3,-3)): d.line([x-dx*.7,y-dy*.7,x+dx*.7,y+dy*.7], fill=(200,230,255))
+    def ov(o):
+        o.title([L("Pas de *gel*"), L("d'un seul coup")], a, y=200, size=72)
+    return ov
+
+@shot(A('p1', 'vrai', -.35))
+def pressure(img, t, a, dur):
+    d = space(img, t, False)
+    body(d, 108, 210, 1.3, t=t)
+    u = clamp(a/1.6)
+    for i in range(8):
+        an = i/8*6.283+.39; r = 92 - 8*math.sin(t*4+i)
+        x, y = 108+math.cos(an)*r*.95, 210+math.sin(an)*r
+        if i/8 > u*.999:
+            d.line([x, y, x-math.cos(an)*26, y-math.sin(an)*26], fill=ICE, width=4)
+            px, py = x-math.cos(an)*30, y-math.sin(an)*30
+            d.ellipse([px-3,py-3,px+3,py+3], fill=ICE)
+    def ov(o):
+        o.title([L("Le vrai danger"), L("*plus de pression*")], a, y=200, size=68)
+        v = int(round(100*(1-ease(a/1.8))))
+        o.card('PRESSION AUTOUR DE TOI', f'{v} %', 540, 420, a-.2)
+        if a > 1.8: o.pix("PLUS D'AIR. PLUS RIEN.", 540, 1630, 6, WHITE, a-1.8)
+    return ov
+
+def lungs_art(d, k, col):
+    cx, cy = 108, 222
+    d.rectangle([cx-4, cy-72, cx+4, cy-20], fill=SHADE, outline=INK)
+    for y in range(cy-68, cy-24, 8): d.line([cx-4,y,cx+4,y], fill=INK)
+    for side in (-1, 1):
+        pts = [(cx+side*6, cy-34), (cx+side*(30*k), cy-44*k), (cx+side*(58*k), cy-10), (cx+side*(64*k), cy+46*k), (cx+side*(36*k), cy+58*k), (cx+side*8, cy+34)]
+        d.polygon(pts, fill=col, outline=ICE)
+        d.line([cx+side*3, cy-22, cx+side*24*k, cy+4, cx+side*44*k, cy+28*k], fill=WHITE, width=2)
+        d.line([cx+side*24*k, cy+4, cx+side*18*k, cy+34*k], fill=WHITE)
+        d.line([cx+side*24*k, cy+4, cx+side*46*k, cy-6], fill=WHITE)
 
 @shot(A('p2'))
-def lines(img, t, a, dur):
-    cam = camlerp((31.2, 21.9, 24), (33.6, 22.1, 33), a/dur)
-    d = nile_map(img, cam, egypt=LAND2, sudan=LAND)
-    dashed(d, [cam(*p) for p in POL], WHITE, (a-.5)/.9, 5, 3, 2, t*8)
-    dashed(d, [cam(*p) for p in ADMIN], ICE, (a-1.4)/1.0, 3, 2, 2, t*8)
+def lungs(img, t, a, dur):
+    d = gridbg(img); lungs_art(d, .95+.05*math.sin(t*3), (44,96,190))
     def ov(o):
-        o.title([L("Pourquoi ?"), L("*Deux* frontières")], a, y=200, size=72)
-        if a > 1.3: o.tag('TRACÉ DE 1899', full(cam(32.2, 22.0)), (330, 640), a-1.3)
-        if a > 2.2: o.tag('TRACÉ DE 1902', full(cam(34.9, 22.62)), (760, 1420), a-2.2, fill=ICE)
+        o.title([L("Surtout,"), L("*ne bloque pas* ton souffle")], a, y=200, size=60)
+        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1630, 4, GREY, a)
     return ov
 
-def claim(img, t, a, line, owner):
-    cam = camlerp((34.4, 22.0, 34), (34.6, 22.1, 41), a/3.5)
-    eg, sd = (BLUE, LAND) if owner == 'eg' else (LAND, BLUE)
-    d = nile_map(img, cam, egypt=LAND2 if owner == 'eg' else LAND, sudan=LAND if owner == 'eg' else LAND2)
-    u = ease((a-.5)/.5)
-    poly(d, cam, HAL, mix(LAND, (90,170,255), u*(.8+.2*math.sin(t*7))), WHITE)
-    poly(d, cam, BT, (60,74,108) , ICE)
-    dashed(d, [cam(*p) for p in (POL if line == 1899 else ADMIN)], WHITE, 1, 5, 3, 2, t*8)
-    return cam
-
-@shot(A('p2', 'avec'))
-def claim_egypt(img, t, a, dur):
-    cam = claim(img, t, a, 1899, 'eg')
+@shot(A('p2', 'lair'))
+def lungs_big(img, t, a, dur):
+    d = gridbg(img); k = 1+.38*ease(a/2.2); lungs_art(d, k, mix((44,96,190), (150,200,255), ease(a/2.5)))
+    if a > 2.0:
+        for side in (-1,1):
+            x = 108+side*40
+            d.line([x,200,x+side*5,214,x-side*3,224,x+side*6,240], fill=INK, width=3)
+    for side in (-1,1):
+        x = 108+side*(78+6*math.sin(t*6))
+        d.line([x-side*14,240,x,240], fill=ICE, width=3); d.polygon([(x,233),(x+side*9,240),(x,247)], fill=ICE)
     def ov(o):
-        o.title([L("Avec l'un : *l'Égypte*")], a, y=200, size=66)
-        o.card('LE GROS MORCEAU', '20 580 KM²', 540, 420, a-.8)
-        if a > 1.3:
-            o.tag('HALAÏB', full(cam(35.4, 22.45)), (800, 640), a-1.3, fill=ICE)
-            o.tag('BIR TAWIL', full(cam(33.6, 21.85)), (300, 1450), a-1.6)
-    return ov
-
-@shot(A('p2', 'dix', -1.3))
-def squares(img, t, a, dur):
-    vgrad(img, [(0, NIGHT), (.5, DEEP), (1, NIGHT)]); d = ImageDraw.Draw(img)
-    for x in range(0, W, 12): d.line([x, 0, x, H], fill=(14,26,54))
-    for y in range(0, H, 12): d.line([0, y, W, y], fill=(14,26,54))
-    big = 150*pop(a/.45); small = big*math.sqrt(2060/20580)
-    d.rectangle([33+4, 250-big+4, 33+big+4, 250+4], fill=(0,0,0))
-    d.rectangle([33, 250-big, 33+big, 250], fill=BLUE, outline=ICE, width=2)
-    if a > .5:
-        d.rectangle([33, 318-small, 33+small, 318], fill=(120,140,180), outline=WHITE, width=1)
-    def ov(o):
-        o.title([L("*10 fois* plus grand")], a, y=200, size=72)
-        o.pix('HALAÏB', 540, 33*5+600, 9, WHITE, a-.3)
-        o.pix('20 580 KM²', 540, 33*5+700, 8, WHITE, a-.45)
-        o.pix('BIR TAWIL', 660, 1455, 8, ICE, a-.6)
-        o.pix('2 060 KM²', 660, 1540, 7, ICE, a-.75)
-    return ov
-
-@shot(A('p2', 'lautre', -.35))
-def claim_sudan(img, t, a, dur):
-    cam = claim(img, t, a, 1902, 'sd')
-    def ov(o):
-        o.title([L("Avec l'autre : *le Soudan*")], a, y=200, size=64)
-        if a > .5:
-            o.tag('HALAÏB', full(cam(35.4, 22.45)), (800, 640), a-.5, fill=ICE)
-            o.tag('BIR TAWIL', full(cam(33.6, 21.85)), (300, 1450), a-.8)
+        o.title([L("L'air enfermé"), L("*gonflerait*")], a, y=200, size=72)
+        if a > 2.0: o.card('RISQUE', 'DÉCHIRURE', 540, 420, a-2.0)
+        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1630, 4, GREY, a)
     return ov
 
 @shot(A('p3'))
-def dossier(img, t, a, dur):
-    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(10,18,40))
-    for y in range(0, H, 16):
-        d.line([0, y, W, y], fill=(16,28,58))
-        for x in range((y//16 % 2)*20, W, 40): d.line([x, y, x, y+16], fill=(16,28,58))
-    d.rectangle([14, 96, 202, 316], fill=(34,52,92), outline=(70,104,170), width=3)
+def boil(img, t, a, dur):
+    d = gridbg(img)
+    d.polygon([(52,130),(164,130),(152,296),(64,296)], fill=(12,24,52), outline=WHITE)
+    d.polygon([(56,170),(160,170),(152,292),(64,292)], fill=(34,84,180))
+    r = random.Random(6)
+    for i in range(46):
+        sp = 24+40*r.random(); x = 68+r.random()*80; y = 290-((t*sp + r.random()*120) % 120); s = 2+r.random()*5
+        d.ellipse([x-s/2,y-s/2,x+s/2,y+s/2], outline=WHITE)
+    for x in range(56, 160, 6): d.line([x,170+int(2*math.sin(t*9+x)),x+5,170+int(2*math.sin(t*9+x+2))], fill=ICE, width=2)
+    def ov(o):
+        o.title([L("L'eau se met"), L("à *bouillir*")], a, y=200, size=74)
+        o.card('PAS PAR LA CHALEUR', 'À 37 °C', 540, 420, a-1.0)
+    return ov
+
+@shot(A('p3', 'et'))
+def swell(img, t, a, dur):
+    d = space(img, t, False); k = 1+.75*ease((a-.2)/2.0)
+    d.rectangle([20,304,196,306], fill=(40,60,110))
+    body(d, 62, 232, 1.35, t=0)
+    body(d, 150, 232, 1.35, swell=k, t=0)
+    def ov(o):
+        o.title([L("Tu *gonfles*")], a, y=200, size=84)
+        o.card('VOLUME DU CORPS', 'PRESQUE × 2', 540, 420, a-.8)
+        o.pix('NORMAL', 310, 1600, 6, ICE, a-.3); o.pix('DANS LE VIDE', 750, 1600, 6, WHITE, a-.8)
+    return ov
+
+@shot(A('p3', 'mais'))
+def skin(img, t, a, dur):
+    d = gridbg(img)
+    for i, (y, col) in enumerate(((170,(236,196,164)), (196,(214,150,128)), (232,(170,92,90)))):
+        pts = [(x, y-22*math.sin(math.pi*x/216)*ease(a/1.2)+2*math.sin(x*.08+i)) for x in range(0,217,4)]
+        d.polygon(pts+[(216,300),(0,300)], fill=col); d.line(pts, fill=INK, width=2)
     r = random.Random(2)
-    for _ in range(500): d.point((r.randrange(18, 198), r.randrange(100, 312)), fill=(48,70,116))
-    def doc(x, y, w, h):
-        d.rectangle([x+3, y+4, x+w+3, y+h+4], fill=(5,10,24))
-        d.rectangle([x, y, x+w, y+h], fill=(226,236,255), outline=INK)
-        d.rectangle([x+w//2-2, y-3, x+w//2+2, y+2], fill=BLUE, outline=INK)
-        for j in range(4): d.line([x+8, y+30+j*8, x+w-30-(j*13 % 22), y+30+j*8], fill=(130,150,190))
-    doc(26, 112, 164, 82); doc(26, 214, 164, 82)
-    d.line([190, 153, 198, 200, 190, 255], fill=ICE)
-    d.polygon([(158,150),(182,153),(180,166),(166,172),(156,160)], fill=(150,170,210), outline=INK)
-    d.polygon([(150,268),(184,268),(170,240)], fill=BLUE, outline=INK)
-    def stamp(o, text, x, y, age):
-        if age <= 0: return
-        k = 1+1.2*(1-ease(age/.18)); s = int(58*k); f = font(s); w = f.getlength(text)+40
-        layer = Image.new('RGBA', (int(w)+20, s+50), (0,0,0,0)); ld = ImageDraw.Draw(layer)
-        ld.rectangle([8, 8, w+8, s+36], outline=BLUE+(255,), width=8)
-        ld.text((w/2+8, s/2+22), text, font=f, fill=BLUE+(255,), anchor='mm')
-        layer = layer.rotate(9, expand=True, resample=Image.NEAREST)
-        o.im.paste(layer, (int(x-layer.width/2), int(y-layer.height/2)), layer)
+    for i in range(40):
+        x, y = r.randrange(216), 240+r.randrange(56); d.ellipse([x,y,x+3,y+3], fill=(120,60,70))
     def ov(o):
-        o.title([L("La réclamer ?"), L("*Trop risqué*")], a, y=200, size=72)
-        o.pix('PRENDRE BIR TAWIL', 540, 635, 6, INK, a-.2, shadow=False)
-        o.pix('PERDRE HALAÏB', 540, 1145, 6, INK, a-1.2, shadow=False)
-        stamp(o, 'BOF', 600, 870, a-.9)
-        stamp(o, 'NON !', 600, 1385, a-2.0)
+        o.title([L("Mais ta *peau*"), L("tient le coup")], a, y=200, size=72)
+        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1630, 4, GREY, a)
     return ov
 
-# =============== 3. Baarle ===============
+def chamber(img, t, hose=True, loose=0.0, person=True, dim=1.0, air=0.0):
+    d = gridbg(img, (20,30,58), (9,13,28))
+    d.rectangle([0,306,W,H], fill=(14,22,44))
+    d.rounded_rectangle([26,126,190,310], 40, fill=(30,46,86), outline=(120,150,210), width=4)
+    d.ellipse([52,142,164,296], fill=(8,16,38), outline=ICE, width=3)
+    for k in range(16):
+        an = k/16*6.283; x, y = 108+math.cos(an)*66, 219+math.sin(an)*86; d.ellipse([x-2,y-2,x+2,y+2], fill=(170,190,230))
+    if person: body(d, 108, 222, 1.15, suit=True, t=0 if loose else t*.4)
+    if hose:
+        end = (100-loose*52, 228+loose*52+ (math.sin(t*22)*8*loose))
+        d.line([(30,280), (52,282), (70,262+loose*26), end], fill=(230,190,90), width=4)
+    if air > 0:
+        r = random.Random(8)
+        for i in range(int(80*air)):
+            x = 56+((r.random()*110 + t*46) % 104); y = 170+r.random()*100
+            d.line([x,y,x+5,y], fill=WHITE)
+    return d
+
 @shot(A('p4'))
-def europe(img, t, a, dur):
-    cam = camlerp((8, 49, 6), (4.93, 51.44, 46), a/(dur*.85))
-    fills = {'Netherlands': LAND2, 'Belgium': BLUE}
-    d = draw_map(img, cam, fills=fills)
-    if a > dur*.55: x, y = cam(4.93, 51.44); pin(d, x, y, t, WHITE)
+def human(img, t, a, dur):
+    d = space(img, t, False)
+    body(d, 108, 222, 1.7, suit=True, t=t)
     def ov(o):
-        o.title([L("À *Baarle*,"), L("c'est l'inverse")], a, y=200, size=72)
-        if a > dur*.55:
-            o.tag('PAYS-BAS', full(cam(5.5, 52.2)), (810, 640), a-dur*.55)
-            o.tag('BELGIQUE', full(cam(4.6, 50.7)), (300, 1500), a-dur*.55-.2, fill=ICE)
+        o.title([L("Un homme"), L("l'a *presque vécu*")], a, y=200, size=72)
     return ov
 
-NL, BE = (24,46,92), (52,128,246)
-def blob(cx, cy, rx, ry, seed, n=9):
-    r = random.Random(seed)
-    return [(cx+math.cos(i/n*6.283)*rx*r.uniform(.7,1.2), cy+math.sin(i/n*6.283)*ry*r.uniform(.7,1.2)) for i in range(n)]
-ENC = []
-_r = random.Random(4)
-_pos = [(62,150),(104,138),(150,146),(182,170),(44,190),(88,176),(128,182),(160,206),(36,234),(70,220),(112,214),(142,238),(184,240),
-        (54,266),(94,252),(122,268),(166,270),(40,300),(80,292),(110,306),(146,298),(180,304)]
-for i, (x, y) in enumerate(_pos):
-    big = 1.9 if i == 10 else 1
-    ENC.append(blob(x, y+14, _r.uniform(9,15)*big, _r.uniform(8,13)*big, i))
-
-def fields(d):
-    d.rectangle([0, 0, W, H], fill=NL); r = random.Random(8)
-    for y in range(0, H, 22):
-        for x in range(0, W, 26):
-            d.rectangle([x, y, x+24, y+20], fill=mix(NL, (34,62,116), r.random()*.6))
-    d.line([0, 330, 70, 250, 110, 214, 160, 130, 216, 90], fill=(60,84,132), width=3)
-    d.line([0, 130, 60, 190, 112, 214, 216, 300], fill=(60,84,132), width=3)
-    for _ in range(90):
-        x, y = r.randrange(W), r.randrange(H)
-        d.rectangle([x, y, x+3, y+2], fill=(96,118,164)); d.point((x+1, y-1), fill=(150,170,212))
-
-@shot(A('p4', 'la'))
-def enclaves(img, t, a, dur):
-    d = ImageDraw.Draw(img); fields(d)
-    n = int(clamp((a-.3)/min(2.2, dur*.6))*22+.001)
-    for i in range(n):
-        age = (a-.3) - i*min(2.2, dur*.6)/22
-        col = mix(WHITE, BE, clamp(age/.3))
-        d.polygon(ENC[i], fill=col, outline=ICE)
+@shot(A('p4', '1966'))
+def houston(img, t, a, dur):
+    cam = camlerp((-97, 36, 4), (-95.1, 29.6, 30), a/(dur*.9))
+    d = draw_map(img, cam, fills={'United States of America': LAND2})
+    x, y = cam(-95.09, 29.56); pin(d, x, y, t, WHITE)
     def ov(o):
-        o.title([L("La *Belgique*..."), L("chez les Néerlandais")], a, y=200, size=64)
-        o.pix(f'{n}', 540, 500, 20, WHITE, 9)
-        o.pix('MORCEAUX BELGES', 540, 650, 7, ICE, a-.3)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1680-90, 4, GREY, a)
+        o.title([L("Houston, *1966*")], a, y=200, size=76)
+        o.tag('CENTRE DE LA NASA', full((x, y)), (540, 1420), a-1.0)
+    return ov
+
+@shot(A('p4', 'jim'))
+def test(img, t, a, dur):
+    d = chamber(img, t)
+    def ov(o):
+        o.title([L("*Jim LeBlanc*")], a, y=200, size=80)
+        o.pix('TEST DE COMBINAISON', 540, 1630, 5, WHITE, a-.8)
+        o.card('DANS UNE', 'CHAMBRE À VIDE', 540, 420, a-max(.6, dur-2.0), size=58)
     return ov
 
 @shot(A('p5'))
-def counter(img, t, a, dur):
-    d = ImageDraw.Draw(img); fields(d)
-    k = 1+2.6*ease(a/1.3)
-    def Z(p): return ((p[0]-112)*k+108, (p[1]-228)*k+222)
-    for i in (5, 6, 9, 11, 14, 15, 10): d.polygon([Z(p) for p in ENC[i]], fill=BE, outline=ICE)
-    for j, (cx, cy, rx, ry) in enumerate(((104,222,5,4),(120,232,4,5),(108,238,3,3))):
-        if a > .9+j*.3:
-            u = pop((a-.9-j*.3)/.35)
-            d.polygon([Z(p) for p in blob(cx, cy, rx*u, ry*u, 40+j)], fill=NL, outline=WHITE)
+def leak(img, t, a, dur):
+    d = chamber(img, t, loose=ease((a-.4)/.35))
+    if a > .7:
+        for i in range(14):
+            u = (t*2+i/14) % 1
+            d.line([48-u*36, 280+math.sin(i*3)*u*30, 48-u*36-5, 280+math.sin(i*3)*u*30], fill=WHITE, width=2)
     def ov(o):
-        o.title([L("Et dedans..."), L("des *Pays-Bas* !")], a, y=200, size=72)
-        o.tag('BELGIQUE', full(Z((100, 242))), (290, 1500), a-1.4, fill=ICE)
-        o.tag('PAYS-BAS', full(Z((120, 232))), (810, 640), a-1.6)
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1590, 4, GREY, a)
+        o.title([L("Le tuyau"), L("se *détache*")], a, y=200, size=76)
+        v = int(round(100*(1-.97*ease((a-.7)/2.0))))
+        o.card('PRESSION DE SA COMBINAISON', 'EN CHUTE' if a > 2.0 else 'NORMALE', 540, 420, a-.2, size=58)
     return ov
 
-def flag(d, x, y, kind, t):
-    d.line([x, y, x, y+30], fill=WHITE)
-    cols = {'be': [(20,20,24),(244,200,60),(214,50,60)], 'nl': [(200,40,60),(244,246,252),(34,70,170)],
-            'ru': [(244,246,252),(36,70,180),(206,44,60)]}
-    for i in range(12):
-        dy = int(math.sin(t*5+i*.6)*1.5)
-        if kind == 'be': d.line([x+1+i, y+dy, x+1+i, y+9+dy], fill=cols[kind][i//4])
-        elif kind == 'us':
-            for j in range(10): d.point((x+1+i, y+dy+j), fill=(34,60,140) if (i < 5 and j < 5) else ((206,44,60) if (j//2) % 2 == 0 else (244,246,252)))
-        else:
-            for j in range(9): d.point((x+1+i, y+dy+j), fill=cols[kind][j//3])
-
-@shot(A('p5', 'la'))
-def house(img, t, a, dur):
-    vgrad(img, [(0, NIGHT), (1, (24,48,104))], 0, 300); d = ImageDraw.Draw(img); stars(d, t, 140)
-    d.rectangle([0, 300, W, H], fill=(14,26,54)); d.rectangle([0, 340, W, H], fill=(9,16,36))
-    for x in range(-20, W, 34): d.line([x, 366, x+16, 366], fill=(90,110,160))
-    d.rectangle([28, 168, 188, 300], fill=(44,62,104), outline=INK, width=2)
-    for y in range(174, 298, 8):
-        for x in range(30+(y//8 % 2)*8, 180, 16): d.line([x, y, x+9, y], fill=(56,78,126))
-    d.polygon([(18,170),(108,112),(198,170)], fill=(18,30,64), outline=ICE)
-    d.rectangle([150, 122, 164, 152], fill=(30,44,80), outline=INK)
-    for i in range(5): u = (t*.35+i*.2) % 1; d.ellipse([157+u*14-3-u*5, 118-u*44-3-u*5, 157+u*14+3+u*5, 118-u*44+3+u*5], fill=(80,100,150))
-    for x in (40, 144):
-        d.rectangle([x, 192, x+32, 222], fill=(170,214,255), outline=INK, width=2); d.line([x+16, 192, x+16, 222], fill=INK); d.line([x, 207, x+32, 207], fill=INK)
-        d.rectangle([x, 244, x+32, 272], fill=(100,150,220), outline=INK, width=2); d.line([x+16, 244, x+16, 272], fill=INK)
-    d.rectangle([66, 244, 92, 300], fill=(30,100,220), outline=INK, width=2); d.point((87, 273), fill=WHITE); d.ellipse([76,132,88,144], fill=(170,214,255))
-    dashed(d, [(118, 100), (118, H)], WHITE, (a-.3)/.8, 6, 4, 3, t*10)
-    flag(d, 14, 250, 'be', t); flag(d, 198, 250, 'nl', t)
-    px = min(79, -12+a*34); s = (4,8,20); st = int(a*7) % 2 if px < 79 else 0
-    d.ellipse([px-4, 268, px+4, 277], fill=(214,180,160), outline=INK); d.rectangle([px-5, 277, px+5, 300], fill=s)
-    d.line([px-3, 300, px-3-st*4, 314], fill=s, width=3); d.line([px+3, 300, px+3+st*4, 314], fill=s, width=3)
+@shot(A('p5', 'sa', -.2))
+def tongue(img, t, a, dur):
+    d = gridbg(img)
+    d.ellipse([28,130,188,300], fill=(170,110,100), outline=INK, width=3)
+    d.ellipse([48,152,168,278], fill=(40,8,22))
+    for i in range(7):
+        x = 58+i*15; d.rectangle([x,156+abs(i-3)*5,x+12,170+abs(i-3)*5], fill=WHITE, outline=INK)
+    d.ellipse([66,210,150,290], fill=(220,100,120), outline=INK, width=2); d.line([108,222,108,270], fill=(170,70,96), width=2)
+    r = random.Random(12)
+    for i in range(34):
+        u = (t*1.8+r.random()) % 1; x = 72+r.random()*72; y = 216+r.random()*44-u*14; s = 1+u*5
+        d.ellipse([x-s,y-s,x+s,y+s], outline=WHITE)
     def ov(o):
-        o.title([L("La frontière *coupe*"), L("des maisons")], a, y=200, size=66)
-        o.pix('BELGIQUE', 250, 1640-70, 6, ICE, a-.6); o.pix('PAYS-BAS', 850, 1640-70, 6, ICE, a-.8)
-        o.card('CE QUI DÉCIDE', 'LA PORTE', 540, 420, a-max(1.6, dur-2.0))
+        o.title([L("Sa salive"), L("*bouillonne*")], a, y=200, size=76)
+        o.pix('SON DERNIER SOUVENIR', 540, 1630, 5, ICE, a-.4)
     return ov
 
-# =============== 4. Diomède ===============
+@shot(A('p5', 'puis'))
+def black(img, t, a, dur):
+    d = ImageDraw.Draw(img); d.rectangle([0,0,W,H], fill=(0,0,0))
+    u = 1-ease(a/.8)
+    if u > 0: d.ellipse([108-150*u, 210-190*u, 108+150*u, 210+190*u], fill=(16,30,66))
+    def ov(o):
+        o.pix('LE NOIR', 540, 900, 14, WHITE, a-.2)
+    return ov
+
 @shot(A('p6'))
-def bering(img, t, a, dur):
-    cam = camlerp((-170, 58, 2.6), (-169, 65.7, 13), a/(dur*.8))
-    d = draw_map(img, cam, fills={'Russia': LAND2, 'United States of America': BLUE})
-    if a > dur*.45:
-        x, y = cam(-168.98, 65.78); pin(d, x, y, t, WHITE)
+def air(img, t, a, dur):
+    d = chamber(img, t, hose=False, air=ease(a/1.0))
     def ov(o):
-        o.title([L("Le détroit"), L("de *Béring*")], a, y=200, size=72)
-        if a > dur*.6:
-            o.tag('RUSSIE', full(cam(-174.5, 66.3)), (270, 700), a-dur*.6)
-            o.tag('ALASKA (USA)', full(cam(-163.5, 65.0)), (770, 1440), a-dur*.6-.2, fill=ICE)
+        o.title([L("L'air *revient*")], a, y=200, size=78)
+        v = int(100*ease(a/2.0))
+        o.card('PRESSION', 'ELLE REMONTE', 540, 420, a-.2, size=58)
     return ov
 
-def sea_islands(img, t, night=True):
-    vgrad(img, [(0, NIGHT), (.6, (16,36,86)), (1, (40,84,170))], 0, 232); d = ImageDraw.Draw(img); stars(d, t, 150)
-    vgrad(img, [(0, (34,72,150)), (1, (6,14,34))], 232, H); d = ImageDraw.Draw(img)
-    def island(cx, w, h, seed):
-        r = random.Random(seed)
-        pts = [(cx-w/2, 234)] + [(cx-w/2+w*i/8, 234-h*math.sin(math.pi*(i/8))**.45*r.uniform(.82,1.08)) for i in range(1, 8)] + [(cx+w/2, 234)]
-        d.polygon(pts, fill=(14,24,50), outline=(96,140,220))
-        for i in range(1, 7, 2): d.polygon([pts[i], pts[i+1], ((pts[i][0]+pts[i+1][0])/2+3, pts[i][1]+14)], fill=(150,180,236))
-        for k in range(12): d.line([cx-w/2+k*w/12, 240+k % 3*3, cx-w/2+k*w/12+w/14, 240+k % 3*3], fill=(20,36,76))
-    island(48, 86, 70, 3); island(176, 62, 46, 9)
-    r = random.Random(21)
-    for i in range(90):
-        y = 250+r.random()**1.3*130; x = (r.random()*W + math.sin(t*1.3+i)*5 + t*3) % W
-        d.line([x, y, x+3+(y-240)/18, y], fill=(70,120,210) if i % 4 else ICE)
-    for i in range(14):                          # glaces qui dérivent
-        x = (i*37 - t*(3+i % 3)) % (W+30)-15; y = 262+(i*29) % 100
-        d.polygon([(x, y), (x+9, y-3), (x+15, y+1), (x+6, y+3)], fill=(204,226,255))
-    return d
-
-@shot(A('p6', 'deux'))
-def islands(img, t, a, dur):
-    d = sea_islands(img, t)
-    if a > .5: flag(d, 46, 134, 'ru', t)
-    if a > .9: flag(d, 174, 158, 'us', t)
+@shot(A('p6', 'il'))
+def awake(img, t, a, dur):
+    vgrad(img, [(0, NIGHT), (.6, DEEP), (1, (30,70,150))]); d = ImageDraw.Draw(img)
+    for i in range(16):
+        an = i/16*6.283+t*.25
+        d.line([108+math.cos(an)*56, 214+math.sin(an)*56, 108+math.cos(an)*150, 214+math.sin(an)*150], fill=(26,52,110), width=5)
+    body(d, 108, 228, 1.6, col=(60,130,240), t=t)
     def ov(o):
-        o.title([L("Deux îles"), L("*face à face*")], a, y=200, size=72)
-        o.pix('GRANDE DIOMÈDE', 290, 500, 5, WHITE, a-.6); o.pix('RUSSIE', 240, 575, 5, ICE, a-.8)
-        o.pix('PETITE DIOMÈDE', 790, 660, 5, WHITE, a-1.6); o.pix('USA', 880, 735, 5, ICE, a-1.8)
+        o.title([L("Il *se réveille*")], a, y=200, size=76)
+        o.card('SÉQUELLES', 'AUCUNE', 540, 420, a-1.0)
     return ov
+
+def balloon(d, x, y, r):
+    d.ellipse([x-r, y-r*1.2, x+r, y+r], fill=(206,220,250), outline=INK, width=2)
+    d.arc([x-r*.5, y-r*1.2, x+r*.5, y+r], 90, 270, fill=SHADE); d.arc([x-r*.5, y-r*1.2, x+r*.5, y+r], 270, 90, fill=SHADE)
+    d.line([x-r*.6, y+r*.75, x-5, y+r+30], fill=WHITE); d.line([x+r*.6, y+r*.75, x+5, y+r+30], fill=WHITE)
+    d.rectangle([x-9, y+r+28, x+9, y+r+44], fill=(230,190,90), outline=INK)
 
 @shot(A('p7'))
-def distance(img, t, a, dur):
-    cam = camlerp((-169, 65.77, 330), (-168.99, 65.77, 520), a/dur)
-    d = draw_map(img, cam, fills={'Russia': LAND2, 'United States of America': BLUE})
-    x0, y0 = cam(-169.02, 65.775); x1, y1 = cam(-168.95, 65.755)
-    dashed(d, [(x0, y0), (x1, y1)], WHITE, (a-.4)/.6, 4, 2, 2, t*8)
+def ascent(img, t, a, dur):
+    u = ease(a/dur)
+    vgrad(img, [(0, NIGHT), (.45, mix((40,90,180), NIGHT, u)), (1, mix((120,190,255), (30,70,160), u))]); d = ImageDraw.Draw(img); stars(d, t, int(60+200*u))
+    d.ellipse([-90, 330+u*20, 306, 620], fill=(20,52,110), outline=ICE)
+    balloon(d, 108+math.sin(t)*3, 230-u*40, 34)
     def ov(o):
-        o.title([L("Très *proches*")], a, y=200, size=72)
-        o.card('À PEINE', '3,8 KM', 540, 420, a-.6)
-        o.tag('RUSSIE', full(cam(-169.07, 65.79)), (270, 1450), a-.9)
-        o.tag('USA', full(cam(-168.92, 65.755)), (820, 1500), a-1.1, fill=ICE)
+        o.title([L("*1960* : Joe Kittinger")], a, y=200, size=66)
+        km = int(30*ease((a-.4)/max(1.0, dur*.7)))
+        o.card('ALTITUDE', f'PLUS DE {km} KM' if km >= 30 else f'{km} KM', 540, 420, a-.4)
     return ov
 
-@shot(A('p7', 'mais'))
-def dateline(img, t, a, dur):
-    cam = camlerp((-169, 65.77, 420), (-169, 65.77, 250), a/dur)
-    d = draw_map(img, cam, fills={'Russia': LAND2, 'United States of America': BLUE})
-    x = cam(-169.0, 65.77)[0]
-    dashed(d, [(x, 100), (x, H)], WHITE, (a-.2)/.9, 7, 4, 2, t*10)
+def hand(d, x, y, k, glove):
+    col = SHADE if glove else SKIN
+    def cap(a, b, w):
+        d.line([a, b], fill=INK, width=int(w)+3); d.line([a, b], fill=col, width=int(w))
+        d.ellipse([b[0]-w/2, b[1]-w/2, b[0]+w/2, b[1]+w/2], fill=col, outline=INK)
+    for i, (dx, ln) in enumerate(((-21,44),(-7,54),(7,52),(21,40))):
+        cap((x+dx*k*.9, y), (x+dx*k*1.15, y-ln), 10*k)
+    cap((x-22*k, y+22), (x-44*k, y-4), 11*k)
+    d.ellipse([x-28*k, y-16, x+28*k, y+44], fill=col, outline=INK, width=2)
+    d.rectangle([x-19, y+36, x+19, y+90], fill=SUIT, outline=INK, width=2); d.rectangle([x-22, y+44, x+22, y+54], fill=BLUE, outline=INK)
+
+@shot(A('p7', 'et', -.9))
+def glove(img, t, a, dur):
+    d = gridbg(img); hand(d, 108, 222, 1.0, True)
+    if a > .8:
+        for i in range(8):
+            u = (t*2.2+i/8) % 1
+            d.line([136+u*40, 214-u*22+math.sin(i)*8, 140+u*40, 212-u*22+math.sin(i)*8], fill=WHITE, width=2)
     def ov(o):
-        o.title([L("Entre elles,"), L("la *date change*")], a, y=200, size=68)
-        o.pix('DEMAIN', 260, 700, 8, WHITE, a-.9); o.pix("AUJOURD'HUI", 820, 700, 7, ICE, a-1.2)
-        o.pix('LIGNE DE DATE', 540, 1590, 5, GREY, a-.5)
+        o.title([L("Son gant droit"), L("*perd la pression*")], a, y=200, size=66)
     return ov
 
-@shot(A('p7', 'avec'))
-def clocks(img, t, a, dur):
-    d = sea_islands(img, t)
-    dashed(d, [(118, 100), (118, H)], WHITE, a/.8, 6, 4, 2, t*10)
-    def clock(cx, cy, h, m):
-        d.ellipse([cx-27, cy-27, cx+27, cy+27], fill=(226,236,255), outline=BLUE, width=3)
-        for k in range(12): an = k/12*6.283; d.point((cx+math.sin(an)*21, cy-math.cos(an)*21), fill=INK)
-        an = (h % 12+m/60)/12*6.283; d.line([cx, cy, cx+math.sin(an)*13, cy-math.cos(an)*13], fill=INK, width=2)
-        an = m/60*6.283; d.line([cx, cy, cx+math.sin(an)*20, cy-math.cos(an)*20], fill=BLUE)
-    m = (a*6) % 60
-    if a > .5: clock(56, 122, 9, m); clock(176, 122, 12, m)
+@shot(A('p7', 'sa', .0))
+def hand_big(img, t, a, dur):
+    d = gridbg(img); hand(d, 108, 222, 1+.55*ease(a/1.3), False)
     def ov(o):
-        o.title([L("Tu vois presque"), L("*demain*")], a, y=200, size=72)
-        o.pix('MERCREDI', 280, 1330, 6, WHITE, a-.7); o.pix('9 H', 280, 1420, 9, ICE, a-.8)
-        o.pix('MARDI', 880, 1330, 6, WHITE, a-.9); o.pix('12 H', 880, 1420, 9, ICE, a-1.0)
-        o.card('DÉCALAGE', '21 HEURES', 540, 420, a-.3)
-        o.pix('EXEMPLE', 540, 1590, 4, GREY, a-1)
+        o.title([L("Sa main *gonfle*")], a, y=200, size=76)
+        o.card('VOLUME', '× 2', 540, 420, a-.6)
     return ov
 
-# =============== 5. conclusion ===============
+@shot(A('p7', 'quelques'))
+def hand_ok(img, t, a, dur):
+    d = gridbg(img); hand(d, 108, 222, 1.55-.55*ease((a-.2)/1.6), False)
+    def ov(o):
+        o.title([L("Quelques heures"), L("plus tard : *normale*")], a, y=200, size=62)
+    return ov
+
+def capsule(img, t, a, chute=True, gas=0.0):
+    vgrad(img, [(0, NIGHT), (.6, (16,36,86)), (1, (60,120,210))]); d = ImageDraw.Draw(img); stars(d, t, 200)
+    y = 228+math.sin(t*1.4)*3
+    if chute:
+        d.chord([48, 110, 168, 190], 180, 360, fill=(210,224,255), outline=INK)
+        for x in range(52, 168, 23): d.line([x, 150, 108, y-30], fill=WHITE)
+    d.pieslice([72, y-34, 144, y+66], 200, 340, fill=(110,130,170), outline=INK)
+    d.polygon([(74,y+4),(84,y-28),(132,y-28),(142,y+4),(128,y+30),(88,y+30)], fill=(130,148,188), outline=INK)
+    d.ellipse([96,y-14,120,y+10], fill=(14,26,60), outline=WHITE, width=2)
+    for i in range(int(20*gas)):
+        u = (t*1.6+i/20) % 1
+        d.ellipse([140+u*46, y-12-u*30+math.sin(i*5)*8*u, 143+u*46, y-9-u*30+math.sin(i*5)*8*u], outline=WHITE)
+    return d
+
 @shot(A('p8'))
+def soyuz(img, t, a, dur):
+    capsule(img, t, a, chute=False)
+    d = ImageDraw.Draw(img); d.ellipse([-90, 330, 306, 620], fill=(20,52,110), outline=ICE)
+    def ov(o):
+        o.title([L("*1971* : Soyouz 11")], a, y=200, size=76)
+        o.pix('TROIS COSMONAUTES', 540, 1590, 6, WHITE, a-1.0)
+    return ov
+
+@shot(A('p8', 'au'))
+def valve(img, t, a, dur):
+    capsule(img, t, a, chute=False, gas=ease((a-.9)/.5))
+    def ov(o):
+        o.title([L("Une *valve*"), L("s'ouvre")], a, y=200, size=76)
+        if a > 1.2: o.tag('L\'AIR S\'ÉCHAPPE', full((150, 206)), (640, 640), a-1.2)
+    return ov
+
+@shot(A('p8', 'aucun', -.2))
+def memorial(img, t, a, dur):
+    d = ImageDraw.Draw(img); vgrad(img, [(0, NIGHT), (1, DEEP)]); d = ImageDraw.Draw(img); stars(d, t, 300)
+    for i, x in enumerate((60, 108, 156)):
+        v = .7+.3*math.sin(t*2+i*2)
+        for r in (9, 5): d.ellipse([x-r,210-r,x+r,210+r], fill=mix(DEEP, WHITE, v if r == 5 else .25))
+    def ov(o):
+        o.title([L("Aucun ne *survit*")], a, y=200, size=70)
+    return ov
+
+@shot(A('p9'))
+def thin(img, t, a, dur):
+    d = space(img, t, False)
+    globe(img, 10+a*10, 20, 108, 232, 74); d = ImageDraw.Draw(img)
+    d.arc([31, 155, 185, 309], 0, 360, fill=ICE, width=1)
+    def ov(o):
+        o.title([L("Une fine"), L("*couche d'air*")], a, y=200, size=76)
+    return ov
+
+@shot(A('p9', 'et'))
 def outro(img, t, a, dur):
-    vgrad(img, [(0, NIGHT), (.75, (14,30,74)), (1, (30,66,140))], 0, H); d = ImageDraw.Draw(img); stars(d, t, 300)
-    globe(img, 30+a*9, 12, 108, 222, 52+a*3); d = ImageDraw.Draw(img)
-    d.polygon([(0,H),(0,338),(40,326),(96,334),(150,322),(216,336),(216,H)], fill=(4,8,20))
-    s = (3,6,16); x = 108                       # silhouette de dos qui regarde la Terre
-    d.ellipse([x-9, 292, x+9, 311], fill=s); d.polygon([(x-18,316),(x-9,310),(x+9,310),(x+18,316),(x+14,352),(x-14,352)], fill=s)
-    d.line([x-8, 350, x-10, 374], fill=s, width=7); d.line([x+8, 350, x+10, 374], fill=s, width=7)
-    d.arc([x-9, 292, x+9, 311], 200, 340, fill=ICE)
+    d = space(img, t, True, 560, 260)
+    body(d, 108, 232-a*2, 1.0, suit=True, tilt=math.sin(t*.7)*.12, t=t)
+    d.line([108,250, 150,300, 216,318], fill=WHITE, width=2)
     def ov(o):
         o.title([L("Et *toi*...")], a+.1, y=200, size=92)
-        o.title([L("tu savais qu'une terre"), L("pouvait n'être à *personne* ?")], a-.9, y=340, size=52) if a > .9 else None
+        if a > .8: o.title([L("tu accepterais de sortir"), L("dans *l'espace* ?")], a-.8, y=340, size=56)
     return ov
 
 @cover
 def couverture(img):
-    cam = Cam(33.6, 22.1, 36, 210); d = nile_map(img, cam); poly(d, cam, HAL, BLUE, WHITE); poly(d, cam, BT, WHITE, INK)
-    return lambda o: o.title([L("3 frontières"), L("*absurdes*")], 9, y=780, size=130)
+    d = space(img, 1.0, True, 540, 240); body(d, 108, 268, 1.35, tilt=-.3, t=1.0)
+    return lambda o: o.title([L("Sans"), L("combinaison"), L("dans *l'espace*")], 9, y=640, size=112)
 
-# bruitages : (plan, décalage en s, son de la bibliothèque @fastmotion/sfx, volume). Choisis pour CE sujet, 6 à 10.
-SFX += [('globe_hook', .05, 'Cinematic drum hit, big', .9), ('bt_zoom', .1, 'Zoom in', .9), ('lines', .5, 'Pen drawing', .9),
-                            ('squares', .1, 'Bar growing', .9), ('dossier', 2.0, 'Impact, medium, on a hard surface', 1), ('enclaves', .3, 'Count-up, medium', .8),
-                            ('house', .3, 'Doorbell', .6), ('dateline', .2, 'Pencil drawing', .9), ('clocks', .4, 'Clock ticking', .5), ('outro', .0, 'Shimmer, long, soft', .8)]
+SFX += [('hook', .05, 'Sub drop, long', .9), ('timer', .1, 'Stopwatch', .8), ('cinema', .5, 'Impact, medium, on a soft surface', .9),
+        ('swell', .3, 'Inflate', 1), ('boil', .2, 'Drips', .8), ('leak', .4, 'Latch, light', 1), ('black', .0, 'Power down', .7),
+        ('air', .1, 'Reverse whoosh, long and soft', .8), ('valve', .9, 'Signal drop', .7), ('outro', .0, 'Shimmer, long, bright', .7)]
 
 if __name__ == '__main__': main()
