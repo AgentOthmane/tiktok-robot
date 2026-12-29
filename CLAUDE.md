@@ -1,4 +1,11 @@
 # Robot vidéos TikTok (français)
+
+## NOUVEAU FORMAT (demandé le 29/12 à 20h39, prime sur TOUTES les règles de style ci-dessous)
+Format « pixel 2D » bleu foncé et noir : moteur pixel/ (engine.py + video.py), même montage que les anciennes vidéos du propriétaire
+(titre court en haut, plans de 3 à 4 s, cartes et scènes pixel, cartouches chiffrés, sans sous-titres mot à mot), voix, petite musique
+de fond, effets sonores différents d'un type de vidéo à l'autre.
+TANT QUE le dossier pixel/ n'est pas sur main et que la fabrication ne sait pas l'utiliser : NE FABRIQUE ET NE POUSSE AUCUNE VIDÉO.
+Le propriétaire supprime lui-même les vidéos programmées à refaire : ne rien refaire avant qu'il l'ait confirmé (jamais deux fois).
 Chaque jour : choisir des sujets de géopolitique, d'histoire, de géographie, de science ou du monde qui font rester,
 vérifier chaque fait avec des sources, réécrire script.json et scene.js, contrôler les images (cues.py), pousser sur main.
 
