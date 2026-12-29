@@ -61,6 +61,14 @@ try:
             if best is None or score>best[0]: best=(score,x)
         return best[1]
     FILTER='highpass=f=50,acompressor=threshold=-18dB:ratio=2:makeup=1.6,alimiter=limit=0.95'
+    # « Voix grave 4 », choisie par le propriétaire le 29/12 : plus grave (rééchantillonnage, sans effet robot), débit 1,08.
+    # Appliqué à chaque paragraphe AVANT le minutage, pour que les mots restent calés.
+    _brut=say
+    def say(text):
+        x=_brut(text).astype(np.float32)
+        return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-f','f32le','-ac','1','-ar',str(sr),'-i','-',
+            '-af',f'asetrate={int(sr*.92)},aresample={sr},atempo={1.08/.92:.6f}','-f','f32le','-ar',str(sr),'-'],
+            input=x.tobytes(),capture_output=True,check=True).stdout,np.float32).astype(float)
     print('voix : Qwen',flush=True)
 except Exception as e:
     print('voix de secours Tom A :',e,flush=True)

@@ -26,7 +26,8 @@ Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y re
   (cartes, globe, caméra, polices, cartouches). Au moins un plan nouveau dessiné pour le sujet, pas de décor recopié tel quel.
 - Aucun texte sur un autre : `python3 pixel_scene.py check` (n'affiche aucune ligne « PB »), puis regarder chk/*.jpg.
   Les schémas sont marqués « SCHÉMA SIMPLIFIÉ ». Chaque chiffre affiché est vérifié comme le texte.
-- Voix : Qwen (voix/ref.mp3), secours « Tom A ». Écrire comme on parle, 2 à 3 phrases enchaînées par scène.
+- Voix : « Voix grave 4 » (choisie le 29/12, réglée dans voice.py, ne pas changer) : Qwen (voix/ref.mp3) rendue plus grave,
+  débit 1,08, secours « Tom A ». Débit rapide : prévoir assez de texte pour atteindre 1 min 05 (environ 190 à 260 mots). Écrire comme on parle, 2 à 3 phrases enchaînées par scène.
 - Musique de fond différente à chaque vidéo (champ "mood" : triste, tension, epique, mystere), environ 9 dB sous la voix.
 - Effets sonores : 6 à 10 par vidéo, choisis dans la bibliothèque @fastmotion/sfx selon le sujet (liste SFX de
   pixel_scene.py), seulement quand l'image les justifie, jamais la même sélection que les vidéos précédentes.
