@@ -23,3 +23,8 @@
 - Le chat de Schrödinger (science, 31/12/2026 09h30, demandé par le propriétaire)
 - La réserve mondiale de graines du Svalbard (géographie, 31/12/2026 12h30, demandé par le propriétaire)
 - Le piège de Thucydide (géopolitique, 31/12/2026 19h00, demandé par le propriétaire)
+- 30/12 (carrousels, envoi de midi) : lieux presque interdits (île aux Serpents, North Sentinel, Surtsey, Lascaux)
+- 30/12 : volcans qui ont changé le monde (Tambora, Laki, Krakatoa, montagne Pelée)
+- 30/12 : disparitions jamais expliquées (MH370, Amelia Earhart, vol 19, Mary Celeste)
+- 30/12 : ruses incroyables (faux Paris, armée fantôme, opération Mincemeat, faux film de Téhéran)
+- 30/12 : petites erreurs, désastres (Mars Climate Orbiter, Ariane 5, planeur de Gimli, Knight Capital)

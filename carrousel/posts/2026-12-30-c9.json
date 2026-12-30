@@ -1,0 +1,51 @@
+{
+ "caption": "Des ruses incroyables\nUn faux Paris, une armée gonflable, de faux documents, un faux film.\n#histoire #géopolitique #guerre #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "DES RUSES",
+  "INCROYABLES"
+ ],
+ "cover_prompt": "a military officer silhouette moving small wooden pieces on a large map in a dim smoky room",
+ "subjects": [
+  {
+   "label": "Le faux Paris\n1917",
+   "label_prompt": "a fake city of wooden and canvas buildings with dim lights in a river bend at night",
+   "text_prompt": "old propeller biplane bombers flying at night above a darkened Paris",
+   "texts": [
+    "Pendant la Première Guerre mondiale, Paris est bombardé la nuit.",
+    "La France imagine une fausse ville, avec de fausses lumières.",
+    "La guerre s’arrête avant qu’elle soit terminée."
+   ]
+  },
+  {
+   "label": "L’armée fantôme\n1944",
+   "label_prompt": "soldiers inflating a life size rubber tank in a green field, 1944",
+   "text_prompt": "large loudspeakers mounted on a military truck in a misty forest at night",
+   "texts": [
+    "Une unité américaine est chargée de tromper l’ennemi.",
+    "Chars gonflables, faux messages radio et bruits diffusés par haut-parleurs.",
+    "Les Allemands croient voir des troupes qui n’existent pas."
+   ]
+  },
+  {
+   "label": "Opération Mincemeat\n1943",
+   "label_prompt": "a british submarine surfacing at dawn off a calm spanish coast",
+   "text_prompt": "a leather briefcase with sealed wartime letters on a wooden desk under a lamp",
+   "texts": [
+    "Les Britanniques laissent flotter un corps avec de faux papiers secrets.",
+    "Les documents annoncent un débarquement en Grèce.",
+    "Les Allemands y croient. Les Alliés débarquent en Sicile."
+   ]
+  },
+  {
+   "label": "Le faux film\nTéhéran, 1980",
+   "label_prompt": "a vintage movie camera and a science fiction film script on a hotel table",
+   "text_prompt": "a 1980 passenger jet taking off from an airport with snowy mountains at dawn",
+   "texts": [
+    "Six diplomates américains se cachent en Iran en pleine crise.",
+    "La CIA et le Canada les font passer pour une équipe de cinéma.",
+    "Avec des passeports canadiens, ils prennent l’avion et s’échappent."
+   ]
+  }
+ ]
+}

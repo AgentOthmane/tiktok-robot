@@ -1,0 +1,52 @@
+{
+ "caption": "Des lieux où presque personne ne peut aller\nUne île couverte de serpents, un peuple isolé, une île née de la mer, une grotte fermée.\n#géographie #monde #histoire #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "DES LIEUX",
+  "PRESQUE",
+  "INTERDITS"
+ ],
+ "cover_prompt": "a tiny dark forbidden island alone in a stormy sea, seen from a small boat at dusk",
+ "subjects": [
+  {
+   "label": "L’île aux Serpents\nBrésil",
+   "label_prompt": "a small steep rocky green island with a lone white lighthouse in the Atlantic ocean",
+   "text_prompt": "a golden yellow viper coiled on a mossy branch in a dense humid forest",
+   "texts": [
+    "Au large du Brésil, une petite île est couverte de vipères très venimeuses.",
+    "Cette espèce, le fer-de-lance doré, ne vit nulle part ailleurs.",
+    "La marine en interdit l’accès, sauf à de rares chercheurs."
+   ]
+  },
+  {
+   "label": "North Sentinel\nInde",
+   "label_prompt": "aerial view of a round island covered in thick jungle with a ring of turquoise coral reef",
+   "text_prompt": "an empty white sand beach at sunrise facing a dense dark jungle, a wooden dugout canoe on the shore",
+   "texts": [
+    "Sur cette île vit un peuple qui refuse le contact avec l’extérieur.",
+    "L’Inde interdit d’en approcher, aussi pour les protéger des maladies.",
+    "En 2018, un Américain a ignoré l’interdiction. Il y a perdu la vie."
+   ]
+  },
+  {
+   "label": "Surtsey\nIslande",
+   "label_prompt": "a volcanic island being born from the sea with a huge column of steam and ash, 1960s",
+   "text_prompt": "small green pioneer plants growing on black volcanic rock near the sea, seabirds flying",
+   "texts": [
+    "En 1963, une éruption fait surgir une île neuve au milieu de l’océan.",
+    "Les savants veulent voir comment la vie s’installe sur une terre vierge.",
+    "Depuis, seuls quelques scientifiques ont le droit d’y débarquer."
+   ]
+  },
+  {
+   "label": "Lascaux\nFrance",
+   "label_prompt": "a narrow dark limestone cave entrance in a french forest, warm lantern light inside",
+   "text_prompt": "prehistoric cave paintings of horses and bulls on a rough rock wall lit by a torch",
+   "texts": [
+    "Des peintures vieilles d’environ 17 000 ans couvrent ses parois.",
+    "Le souffle des visiteurs a fini par les abîmer.",
+    "La grotte est fermée au public depuis 1963. On en visite des copies."
+   ]
+  }
+ ]
+}

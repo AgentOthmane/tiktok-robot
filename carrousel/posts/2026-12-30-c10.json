@@ -1,0 +1,52 @@
+{
+ "caption": "De petites erreurs qui ont coûté très cher\nUne unité oubliée, un bout de code, un mauvais calcul, un logiciel fou.\n#science #technologie #histoire #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "UNE PETITE",
+  "ERREUR,",
+  "UN DÉSASTRE"
+ ],
+ "cover_prompt": "a single small brass gear lying broken in front of a huge complex machine, dramatic light",
+ "subjects": [
+  {
+   "label": "Mars Climate\nOrbiter, 1999",
+   "label_prompt": "a small space probe with a solar panel approaching the red planet Mars",
+   "text_prompt": "an engineer desk from the 1990s with blueprints, rulers and a calculator",
+   "texts": [
+    "Une sonde de la NASA arrive près de Mars après neuf mois de voyage.",
+    "Une équipe calcule en unités américaines, l’autre en unités métriques.",
+    "La sonde passe trop bas et disparaît : des millions de dollars perdus."
+   ]
+  },
+  {
+   "label": "Ariane 5\n1996",
+   "label_prompt": "a tall white space rocket lifting off from a tropical launch pad",
+   "text_prompt": "burning fragments of a rocket falling from a cloudy sky above a mangrove forest",
+   "texts": [
+    "Pour son premier vol, la nouvelle fusée européenne décolle.",
+    "Elle réutilise un programme conçu pour l’ancienne fusée, Ariane 4.",
+    "Un calcul déborde : moins d’une minute après, elle explose."
+   ]
+  },
+  {
+   "label": "Le planeur\nde Gimli, 1983",
+   "label_prompt": "a white 1980s airliner gliding silently over flat Canadian farmland at sunset",
+   "text_prompt": "an airport fuel truck and hose beside an airplane wing on a grey morning",
+   "texts": [
+    "Au ravitaillement, on confond les livres et les kilogrammes.",
+    "En plein vol, l’avion de ligne tombe en panne sèche.",
+    "Les pilotes planent jusqu’à une ancienne base. Personne ne meurt."
+   ]
+  },
+  {
+   "label": "Knight Capital\n2012",
+   "label_prompt": "tall financial district skyscrapers of New York in a cold rainy morning",
+   "text_prompt": "an empty trading room with many glowing screens showing falling charts",
+   "texts": [
+    "Une société de Bourse active un logiciel mal mis à jour.",
+    "Il passe des ordres en masse, sans que personne l’ait voulu.",
+    "En environ 45 minutes, elle perd plus de 400 millions de dollars."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "caption": "Des volcans qui ont changé le monde\nTambora, Laki, Krakatoa, montagne Pelée : leurs effets ont dépassé leur île.\n#science #histoire #volcan #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "DES VOLCANS",
+  "QUI ONT",
+  "TOUT CHANGÉ"
+ ],
+ "cover_prompt": "a colossal volcanic eruption column lit by lightning above a dark ocean, seen from very far",
+ "subjects": [
+  {
+   "label": "Tambora\nIndonésie, 1815",
+   "label_prompt": "a gigantic volcano with a wide collapsed crater under an ash filled orange sky, tropical island",
+   "text_prompt": "a frozen european wheat field under grey snow in summer, a stone farmhouse, 1816",
+   "texts": [
+    "C’est la plus puissante éruption de l’histoire écrite.",
+    "Ses particules voilent le Soleil sur une grande partie du globe.",
+    "En 1816, il gèle en plein été : c’est « l’année sans été »."
+   ]
+  },
+  {
+   "label": "Laki\nIslande, 1783",
+   "label_prompt": "a long line of fire fountains from a volcanic fissure across a barren icelandic plain",
+   "text_prompt": "a thick eerie dry fog over an 18th century village and its church, a dim red sun",
+   "texts": [
+    "La terre s’ouvre et crache de la lave et des gaz pendant huit mois.",
+    "En Islande, la famine qui suit tue environ un habitant sur cinq.",
+    "Un étrange brouillard toxique s’étend jusque sur l’Europe."
+   ]
+  },
+  {
+   "label": "Krakatoa\nIndonésie, 1883",
+   "label_prompt": "a volcanic island exploding in the middle of a strait, a sailing ship tossed by waves in the foreground",
+   "text_prompt": "a huge tsunami wave rising toward an empty tropical coast with palm trees under a dark sky",
+   "texts": [
+    "L’explosion s’entend à plus de 4 000 kilomètres.",
+    "Des vagues géantes ravagent les côtes voisines.",
+    "Environ 36 000 personnes meurent, la plupart à cause de ces vagues."
+   ]
+  },
+  {
+   "label": "Montagne Pelée\nMartinique, 1902",
+   "label_prompt": "a green mountain volcano with a dark cloud rolling down its slope toward a colonial harbor town",
+   "text_prompt": "silent grey ruins of a colonial town covered in ash by the Caribbean sea",
+   "texts": [
+    "Au printemps, le volcan gronde au-dessus de la ville de Saint-Pierre.",
+    "Le 8 mai, une nuée brûlante dévale la pente.",
+    "La ville est détruite en quelques minutes. Environ 28 000 morts."
+   ]
+  }
+ ]
+}

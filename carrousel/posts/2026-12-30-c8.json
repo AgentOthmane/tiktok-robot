@@ -1,0 +1,52 @@
+{
+ "caption": "Des disparitions jamais expliquées\nUn avion de ligne, une aviatrice, cinq bombardiers, un navire vide.\n#mystère #histoire #monde #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "DISPARUS",
+  "SANS",
+  "EXPLICATION"
+ ],
+ "cover_prompt": "a lonely small aircraft fading into an enormous bank of fog above a grey ocean",
+ "subjects": [
+  {
+   "label": "Le vol MH370\n2014",
+   "label_prompt": "a large white passenger jet flying at night above clouds, moonlight",
+   "text_prompt": "a deep sea search ship on rough southern ocean waves under heavy grey clouds",
+   "texts": [
+    "Un avion de ligne part de Kuala Lumpur avec 239 personnes.",
+    "Il disparaît des radars et continue de voler pendant des heures.",
+    "Malgré d’immenses recherches, son épave reste introuvable."
+   ]
+  },
+  {
+   "label": "Amelia Earhart\n1937",
+   "label_prompt": "a silver 1930s twin engine propeller airplane flying alone over the endless Pacific",
+   "text_prompt": "a tiny flat sand island in the middle of the ocean with a waiting 1930s ship nearby",
+   "texts": [
+    "Une célèbre aviatrice tente de faire le tour du monde.",
+    "Elle vise une île minuscule au milieu du Pacifique.",
+    "Ses messages radio s’arrêtent. On ne l’a jamais retrouvée."
+   ]
+  },
+  {
+   "label": "Le vol 19\n1945",
+   "label_prompt": "five dark blue 1940s torpedo bombers flying in formation toward a storm",
+   "text_prompt": "a vintage seaplane searching over a black night sea with a searchlight",
+   "texts": [
+    "Cinq bombardiers américains partent pour un simple entraînement.",
+    "Perdus, ils n’ont bientôt plus de carburant et disparaissent.",
+    "Un avion parti à leur secours disparaît aussi. 27 hommes au total."
+   ]
+  },
+  {
+   "label": "La Mary Celeste\n1872",
+   "label_prompt": "a two masted 19th century sailing ship drifting alone with loose sails on a calm sea",
+   "text_prompt": "an empty wooden ship cabin with a table, an open logbook and an oil lamp, 19th century",
+   "texts": [
+    "Un navire est retrouvé en pleine mer, sans personne à bord.",
+    "La cargaison est encore là, mais le canot a disparu.",
+    "On n’a jamais su pourquoi l’équipage l’a abandonné."
+   ]
+  }
+ ]
+}
