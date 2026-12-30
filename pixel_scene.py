@@ -1,199 +1,192 @@
-"""Le détroit de Malacca."""
+"""Les dix jours effacés de 1582."""
 import os, sys, math, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pixel'))
 from scene import *
 
-CH = {'China': (232,176,70)}
-VOIS = {'China': (232,176,70), 'Malaysia': (90,150,110), 'Indonesia': (150,90,140), 'Singapore': (255,90,70)}
-ROUTE = [(56,25),(62,20),(73,7),(80,5.5),(94,6),(100,3.2),(104,1.2),(108,6),(114,16),(114,22)]
-def chemin(cam, pts, n=12):
-    out = []
-    for a, b in zip(pts, pts[1:]):
-        for i in range(n): out.append(cam(a[0]+(b[0]-a[0])*i/n, a[1]+(b[1]-a[1])*i/n))
-    out.append(cam(*pts[-1])); return out
-def route(d, cam, pts, u, t, col=(255,240,200), w=3):
-    p = chemin(cam, pts); p = p[:max(2, int(len(p)*ease(clamp(u))))]
-    dashed(d, p, col, 1, 5, 3, w, t*14); x, y = p[-1]; d.ellipse([x-4,y-4,x+4,y+4], fill=(255,255,255))
-def petrolier(G, x, y, s, t, val=20, edge=220):
-    P = lambda dx, dy: (x+dx*s, y+dy*s)
-    rim(G, lambda d: [d.polygon([P(-50,0), P(52,0), P(42,18), P(-40,18)], fill=255), d.rectangle([*P(-44,-16), *P(-24,0)], fill=255),
-                      d.rectangle([*P(-38,-28), *P(-30,-16)], fill=255), d.line([P(-20,-4), P(40,-4)], fill=255, width=max(2,int(4*s)))], val, edge)
-    smoke(G, t, *P(-34,-28), int(26*s)) if s > .8 else None
-def large(G, t, y0=300):
-    mer(G, t, y0, 30, 140)
-def baril(G, x, y, s, lum=170):
-    solid(G, lambda d: d.rectangle([x-14*s, y-36*s, x+14*s, y], fill=255), 40, lum, 4)
-    d = ImageDraw.Draw(G)
-    for k in (.25,.75): d.line([x-14*s, y-36*s*k, x+14*s, y-36*s*k], fill=230, width=2)
-def nuit(t, a=110, sol=12, soly=400): return fond(6, 46, 8, 135, 270, 160, a, sol=sol, soly=soly)
+def page(G, x, y, w, jour, mois, lum=225):
+    d = ImageDraw.Draw(G); h = w*1.2
+    d.rectangle([x-w/2+5, y-h/2+5, x+w/2+5, y+h/2+5], fill=4); d.rectangle([x-w/2, y-h/2, x+w/2, y+h/2], fill=lum, outline=20, width=2)
+    d.rectangle([x-w/2, y-h/2, x+w/2, y-h/2+h*.24], fill=90); d.text((x, y-h/2+h*.12), mois, font=font(max(8, int(w*.14))), fill=250, anchor='mm')
+    d.text((x, y+h*.12), str(jour), font=font(int(w*.56)), fill=16, anchor='mm')
+def grille(G, barres, x0=30, y0=210):
+    d = ImageDraw.Draw(G); d.rectangle([x0-8, y0-28, x0+218, y0+180], fill=218, outline=30, width=2)
+    d.rectangle([x0-8, y0-28, x0+218, y0-4], fill=90); d.text((x0+105, y0-16), 'DÉCEMBRE 1582', font=font(13), fill=250, anchor='mm')
+    for j in range(1, 32):
+        c, l = (j-1) % 7, (j-1)//7; x, y = x0+c*31+15, y0+l*36+14
+        d.text((x, y), str(j), font=font(15), fill=20, anchor='mm')
+        if 10 <= j <= 19 and j-10 < barres:
+            d.line([x-11, y-11, x+11, y+11], fill=60, width=3); d.line([x+11, y-11, x-11, y+11], fill=60, width=3)
+def chambre(t, lune=True, a=80):
+    G = fond(6, 30, 8, 200, 230, 110, a, sol=12, soly=420); d = ImageDraw.Draw(G)
+    d.rectangle([156,180,240,286], fill=40, outline=130, width=3); d.line([198,180,198,286], fill=130, width=2)
+    if lune: d.ellipse([168,196,192,220], fill=240)
+    else: glow(G, 196, 232, 60, 220)
+    return G
+def lit(G, t, dort=True):
+    rim(G, lambda d: [d.rectangle([30,390,230,418], fill=255), d.rectangle([30,330,44,440], fill=255), d.rectangle([216,370,230,440], fill=255),
+                      d.ellipse([52,358,92,396], fill=255), d.polygon([(86,394),(100,368+math.sin(t*1.6)*3),(216,378),(216,394)], fill=255)], 30, 180)
+def soleil_terre(G, t, a, ecart=0.0):
+    d = ImageDraw.Draw(G); d.ellipse([37,224,233,376], outline=110, width=2); glow(G, 135, 300, 60, 220); d = ImageDraw.Draw(G); d.ellipse([115,280,155,320], fill=255)
+    x, y = 135+98*math.cos(a), 300+76*math.sin(a); d.ellipse([x-10,y-10,x+10,y+10], fill=190, outline=250)
+    if ecart: x, y = 135+98*math.cos(a-ecart), 300+76*math.sin(a-ecart); d.ellipse([x-10,y-10,x+10,y+10], outline=250, width=2)
 
-@S('hook', t1='Regarde', t2='*la Chine.*', ramp=EMBER, z=.1)
+@S('hook', t1='Imagine.', t2='*Tu t\'endors.*', ramp=DUSK, z=.14, cy=330)
 def h1(t, lt, dur):
-    k = clamp(lt/dur); cam = Cam(104, 35, 4.6+.8*k, cy=290); return carte(cam, CH)
-@S('hook', 'économie', -.2, t1='Des usines,', t2='*des missiles.*', ramp=EMBER, ban='2E ÉCONOMIE DU MONDE', banw='deuxième')
+    G = chambre(t); lit(G, t); page(G, 72, 250, 70, 9, 'DÉC.')
+    for i in range(3):
+        u = (t*.35+i/3) % 1; ImageDraw.Draw(G).text((90+u*30, 340-u*70), 'z', font=font(10+int(12*u)), fill=int(250-110*u))
+    return G
+@S('hook', 'réveilles', -.5, t1='Le lendemain,', t2='*nous sommes le 20.*', size=72, ramp=PAPER, punch='10 JOURS', punchw='Dix', py=1480)
 def h2(t, lt, dur):
-    G = nuit(t, 140, soly=420); usine(G, t, 420, 2, 16); usine(G, t, 440, 5, 8)
-    return G
-@S('hook', 'Maintenant', -.3, t1='Ce minuscule', t2="*couloir d'eau.*", ramp=COLD)
+    G = chambre(t, lune=False, a=150); n = 9+int(11*clamp(since(t,'hook','nous',-.2)/.9)); page(G, 135, 320, 120, n, 'DÉCEMBRE'); return G
+@S('hook', 'film', -.9, t1='En France,', t2="*c'est arrivé.*", ramp=COLD)
 def h3(t, lt, dur):
-    cam = camlerp((95, 20, 3.0), (101.5, 2.8, 22), ease(clamp(lt/2.6)), cy=295)
-    im = carte(cam, VOIS); d = ImageDraw.Draw(im); x, y = cam(101.6, 2.4); u = t % 1
-    d.ellipse([x-10-24*u, y-10-24*u, x+10+24*u, y+10+24*u], outline=(255,110,80), width=2); return im
-@S('hook', 'ferme', -.7, t1="S'il se ferme,", t2='*le géant étouffe.*', ramp=EMBER, punch='BLOQUÉ', punchw='ferme', py=1450, shake=lambda lt: 2 if .6 < lt < 1.0 else 0)
-def h4(t, lt, dur):
-    G = nuit(t, 130, 10, 420); large(G, t, 340); petrolier(G, 80, 340, .9, t)
-    u = ease(clamp(since(t,'hook','ferme')/.5)); d = ImageDraw.Draw(G)
-    d.rectangle([160, 150+200*u-200, 176, 150+200*u+30], fill=200, outline=10)
-    for i in range(int(12*u)): d.line([160, 170+i*18, 176, 160+i*18], fill=40, width=4)
+    k = clamp(lt/dur); cam = Cam(2.5, 46.6, 17+4*k, cy=300); im = carte(cam, {'France': (90,130,220)}); return im
+@S('annee', t1='Pour comprendre,', t2='*remontons.*', ramp=SEPIA, ban='16 SIÈCLES EN ARRIÈRE', banw='seize')
+def a1(t, lt, dur):
+    G = fond(8, 50, 8, 135, 300, 160, 110); d = ImageDraw.Draw(G)
+    for i in range(14):
+        y = 200+((i*30+t*(120 if 0 < since(t,'annee','remonter') < 2.2 else 8)) % 270); d.line([40,y,230,y], fill=90); d.rectangle([128,y-4,142,y+4], fill=200)
     return G
-@S('lieu', t1='Le détroit', t2='*de Malacca.*', ramp=COLD, ban='MALAISIE • SUMATRA', banw='Sumatra', col=(40,90,150))
-def l1(t, lt, dur):
-    k = clamp(lt/dur); cam = Cam(101, 3, 17+5*k, cy=300); return carte(cam, VOIS)
-@S('lieu', 'point', -.5, t1='*Près de Singapour.*', ramp=COLD, num='< 3 km', numw='trois', numcol=(255,150,120))
-def l2(t, lt, dur):
-    cam = camlerp((102, 2.4, 25), (103.7, 1.25, 120), ease(clamp(lt/2.4)), cy=310)
-    im = carte(cam, VOIS); d = ImageDraw.Draw(im); x, y = cam(103.75, 1.2); u = t % 1
-    d.ellipse([x-5-20*u, y-5-20*u, x+5+20*u, y+5+20*u], outline=(255,255,255)); d.ellipse([x-4,y-4,x+4,y+4], fill=(255,110,80)); return im
-@S('navires', t1="L'une des routes", t2='*les plus chargées.*', size=72, ramp=DUSK)
-def n1(t, lt, dur):
-    G = fond(12, 90, 30, 190, 280, 130, 120); large(G, t, 300)
-    for i, (x, y, s) in enumerate(((40,306,.45),(190,318,.6),(90,352,.85),(230,380,.9),(60,420,1.1))):
-        petrolier(G, (x+t*(8+i*3)) % 330-30, y+math.sin(t*2+i)*2, s, t+i)
+@S('annee', 'homme', -1.0, t1='Un homme :', t2='*Jules César.*', ramp=EMBER, ban='ROME, ANTIQUITÉ', banw='César')
+def a2(t, lt, dur):
+    G = fond(8, 90, 10, 135, 250, 150, 130)
+    d = ImageDraw.Draw(G)
+    for x in (24, 222): d.rectangle([x,180,x+24,440], fill=34); d.rectangle([x-5,172,x+29,184], fill=70)
+    rim(G, lambda d: profile(d, 128, 290, 108), 14, 235, (4,-2))
+    d = ImageDraw.Draw(G)
+    for i in range(12):
+        a = -2.9+i*.17; x, y = 128+62*math.cos(a), 258+70*math.sin(a); d.ellipse([x-9,y-4,x+9,y+4], fill=190, outline=40)
     return G
-@S('navires', 'dizaines', -.5, t1='Chaque année,', t2='*des dizaines de milliers.*', size=64, ramp=COLD,
-   num=lambda t, lt: f"{int(60000*ease(lt/2.4)):,}".replace(',', ' ')+' +' , numcol=(190,230,255))
-def n2(t, lt, dur):
-    G = Image.new('L', (W, H), 14); d = ImageDraw.Draw(G)
-    for y in range(230, 470, 4):
-        for x in range(0, W, 9): d.point((x+int(math.sin(y*.3+t)*4), y), fill=50)
-    n = int(clamp(lt/2.6)*28)
-    for i in range(n):
-        r = i % 4; x = (i*71+t*(14 if r % 2 else -14)) % 310-20
-        petrolier(G, x, 270+r*52, .5, t, 60, 230)
+@S('cesar', t1='365 jours,', t2='*plus un tous les 4 ans.*', size=64, ramp=SEPIA)
+def c1(t, lt, dur):
+    G = fond(8, 50, 8)
+    for i in range(4):
+        u = clamp((lt-.3-i*.55)/.35)
+        if u > 0: page(G, 48+i*58, 300-20*(1-u), 50, 366 if i == 3 else 365, f'AN {i+1}', 245 if i == 3 else 190)
     return G
-@S('petrole', t1='Voilà', t2='*le piège.*', ramp=EMBER, punch='PÉTROLE', punchw='pétrole', py=1450)
+@S('cesar', 'simple', -.9, t1='Simple, propre,', t2='*et faux.*', ramp=SEPIA, punch='FAUX', punchw='faux', py=1450)
+def c2(t, lt, dur):
+    G = fond(8, 56, 8); page(G, 135, 300, 130, 365, 'UNE ANNÉE')
+    if since(t,'cesar','faux') > 0:
+        d = ImageDraw.Draw(G); d.line([60,220,210,390], fill=30, width=9)
+    return G
+@S('erreur', t1='La Terre', t2='*tourne autour du Soleil.*', size=64, ramp=DUSK, note='SCHÉMA SIMPLIFIÉ')
+def e1(t, lt, dur):
+    G = fond(4, 20, 4); ciel(G, t, 80, 460); soleil_terre(G, t, t*1.2); return G
+@S('erreur', 'différence', -.7, t1='Chaque année,', t2="*une petite erreur.*", ramp=DUSK, num='≈ 11 min', numw='onze', note='SCHÉMA SIMPLIFIÉ')
+def e2(t, lt, dur):
+    G = fond(4, 20, 4); ciel(G, t, 80, 460); soleil_terre(G, t, t*.9, .35); return G
+@S('erreur', 'Personne', -.3, t1='Personne', t2='*ne les sent.*', ramp=COLD)
+def e3(t, lt, dur):
+    G = fond(6, 40, 6, sol=14, soly=420); d = ImageDraw.Draw(G); d.ellipse([60,225,210,375], fill=26, outline=220, width=5)
+    for i in range(12):
+        a = i*math.pi/6; d.line([135+60*math.cos(a),300+60*math.sin(a),135+70*math.cos(a),300+70*math.sin(a)], fill=220, width=2)
+    a = -math.pi/2+1.15*ease(lt/dur); d.line([135,300,135+62*math.cos(a),300+62*math.sin(a)], fill=255, width=4); d.line([135,300,135+40,300], fill=220, width=5)
+    figure(G, 42, 448, 110, 'femme', face=1, seed=3); figure(G, 228, 448, 110, 'monsieur', face=-1, seed=5); return G
+@S('derive', t1='Mais elles', t2="*s'accumulent.*", ramp=EMBER)
+def d1(t, lt, dur):
+    G = fond(8, 70, 10, 135, 330, 150, 110); n = int(clamp(lt/max(dur-1,1))*10)
+    for i in range(n): page(G, 46+(i % 5)*45, 285+(i//5)*66, 38, i+1, 'JOUR')
+    return G
+@S('derive', 'bout', -.6, t1='16 siècles plus tard :', t2='*10 jours de retard.*', size=64, ramp=COLD, note='SCHÉMA SIMPLIFIÉ')
+def d2(t, lt, dur):
+    G = fond(6, 36, 6); d = ImageDraw.Draw(G)
+    d.text((36,238), 'CIEL', font=font(14), fill=255, anchor='lm'); d.text((36,338), 'CALENDRIER', font=font(14), fill=255, anchor='lm')
+    u = ease(lt/2.4)
+    for y in (264, 364):
+        d.line([30,y,240,y], fill=140, width=3)
+        for x in range(30, 241, 21): d.line([x,y-6,x,y+6], fill=140)
+    for x, y in ((210, 264), (210-105*u, 364)): d.ellipse([x-12,y-12,x+12,y+12], fill=255)
+    d.line([210,280,210,348], fill=110); return G
+@S('derive', 'printemps', -.5, t1='Le printemps', t2='*est décalé.*', ramp=TEAL)
+def d3(t, lt, dur):
+    G = fond(30, 110, 20, 190, 220, 120, 100, sol=18, soly=410); d = ImageDraw.Draw(G)
+    d.rectangle([96,300,110,420], fill=20); d.line([103,330,60,280], fill=20, width=7); d.line([103,320,150,268], fill=20, width=7)
+    r = random.Random(8)
+    for i in range(int(clamp(lt/2.4)*90)):
+        x, y = 104+r.uniform(-72,72), 268+r.uniform(-52,44); d.ellipse([x-4,y-4,x+4,y+4], fill=r.randrange(180,255))
+    page(G, 214, 250, 56, '?', 'MARS'); return G
+@S('pape', t1='Pâques dépend', t2='*du printemps.*', ramp=SEPIA)
 def p1(t, lt, dur):
-    G = nuit(t, 140, soly=420)
-    for i, (x, s) in enumerate(((66,1.5),(135,2.0),(204,1.5))): 
-        if lt > .2+i*.35: baril(G, x, 420, s)
+    G = fond(10, 70, 10, 135, 220, 130, 140, sol=16, soly=420); d = ImageDraw.Draw(G)
+    d.rectangle([60,270,210,420], fill=34); d.pieslice([60,210,210,330], 180, 360, fill=46); d.line([135,178,135,214], fill=230, width=4); d.line([124,190,146,190], fill=230, width=4)
+    d.rectangle([118,360,152,420], fill=150)
+    for x in (80,170): d.pieslice([x,300,x+22,324], 180, 360, fill=190); d.rectangle([x,312,x+22,346], fill=190)
     return G
-@S('petrole', 'vient', -.6, t1='Moyen-Orient', t2='*et Afrique.*', ramp=DUSK, note='SCHÉMA SIMPLIFIÉ')
+@S('pape', 'pape', -.6, t1='Grégoire XIII', t2='*va trancher.*', ramp=EMBER, ban='PAPE DE 1572 À 1585', banw='Grégoire')
 def p2(t, lt, dur):
-    cam = Cam(72, 14, 2.5, cy=300); im = carte(cam, {'Saudi Arabia': (190,110,60), 'Iraq': (190,110,60), 'Iran': (190,110,60), 'Angola': (190,110,60), **CH}); d = ImageDraw.Draw(im)
-    route(d, cam, [(48,26),(62,20),(73,7),(94,6),(104,1.2),(114,18)], lt/2.4, t)
-    route(d, cam, [(13,-10),(42,-12),(73,3),(94,5)], lt/2.4-.2, t, (255,180,120))
-    return im
-@S('petrole', 'arriver', -.5, t1='La route courte :', t2='*Malacca.*', ramp=COLD, note='SCHÉMA SIMPLIFIÉ')
+    G = fond(8, 70, 10, 135, 240, 150, 130, sol=16, soly=440)
+    rim(G, lambda d: [d.polygon([(112,212),(135,148),(158,212)], fill=255), d.ellipse([113,204,157,250], fill=255), d.polygon([(70,440),(104,252),(166,252),(200,440)], fill=255),
+                      d.line([196,190,206,440], fill=255, width=5), d.line([182,208,212,206], fill=255, width=4)], 40, 235)
+    d = ImageDraw.Draw(G); d.line([135,262,135,330], fill=250, width=3); d.line([118,282,152,282], fill=250, width=3); return G
+@S('pape', 'ralentir', -.7, t1='Il va couper', t2='*le temps.*', ramp=EMBER, shake=lambda lt: 0)
 def p3(t, lt, dur):
-    cam = camlerp((86, 12, 3.0), (103, 6, 7), ease(clamp(lt/dur)), cy=300); im = carte(cam, VOIS); d = ImageDraw.Draw(im)
-    route(d, cam, ROUTE, .2+lt/dur, t); return im
-@S('hu', t1='*Hu Jintao.*', num='2003', numw='2003', ramp=SEPIA)
-def u1(t, lt, dur):
-    G = nuit(t, 110, 16, 420); d = ImageDraw.Draw(G)
-    d.rectangle([20,240,250,420], fill=30); 
-    for x in range(30, 250, 22): d.line([x,244,x,416], fill=44, width=6)
-    figure(G, 135, 430, 130, 'docteur', face=1, seed=14, arms=[None,(168,340)]); d = ImageDraw.Draw(G); d.polygon([(100,372),(170,372),(160,470),(110,470)], fill=60, outline=200)
-    for x in (30, 76, 196, 244): rim(G, lambda d, x=x: [d.ellipse([x-10,424,x+10,446], fill=255), d.polygon([(x-20,480),(x-13,448),(x+13,448),(x+20,480)], fill=255)], 6, 120)
+    G = fond(8, 50, 8); u = ease(clamp(since(t,'pape','couper')/.5)); d = ImageDraw.Draw(G)
+    for i in range(7): page(G, 27+i*36, 300+(46*u if i in (2,3,4) else 0), 32, 3+i, 'J')
+    a = since(t,'pape','couper',-.6); x = 40+200*clamp(a/.8); d = ImageDraw.Draw(G); d.line([x-14,238,x+14,268], fill=255, width=5); d.line([x+14,238,x-14,268], fill=255, width=5); d.ellipse([x-24,224,x-10,240], outline=255, width=3); d.ellipse([x+10,224,x+24,240], outline=255, width=3)
     return G
-@S('hu', 'environ', -.3, t1='Du pétrole importé', t2='*passe par là.*', size=72, ramp=SEPIA, num=lambda t, lt: f'≈ {int(80*ease(lt/1.6))} %', note="CHIFFRE CITÉ EN 2003")
-def u2(t, lt, dur):
-    G = nuit(t, 110)
-    for i in range(5):
-        x = 43+i*46; on = i < 4 and lt > .2+i*.35; baril(G, x, 380, 1.4, 230 if on else 60)
+@S('coupe', t1='Jeudi 4,', t2='*puis vendredi 15.*', ramp=PAPER, ban='ROME, OCTOBRE 1582', banw='Rome', col=(150,90,30))
+def k1(t, lt, dur):
+    G = fond(20, 80, 16, 135, 300, 170, 80); u = clamp(since(t,'coupe','suivi',-.2)/.5)
+    page(G, 76, 310, 96, 4, 'OCT.', 225 if u < .5 else 150)
+    if u > 0: page(G, 194, 310-30*(1-u), 104, 15, 'OCT.', 245)
     return G
-@S('hu', 'presse', -.7, t1='Le dilemme', t2='*de Malacca.*', ramp=PAPER, z=.14)
-def u3(t, lt, dur):
-    G = fond(30, 70, 24, 135, 280, 170, 80); d = ImageDraw.Draw(G)
-    d.rectangle([36,190,234,420], fill=215, outline=20, width=3); d.text((135,214), 'LE JOURNAL', font=font(20), fill=20, anchor='mm'); d.line([46,230,224,230], fill=20, width=3)
-    d.rectangle([48,242,222,322], fill=120); large(G, t, 296) if False else None
-    d = ImageDraw.Draw(G); petrolier(G, 135, 292, .9, t)
-    d = ImageDraw.Draw(G)
-    for y in range(336, 410, 10):
-        d.line([48,y,128,y], fill=80, width=3); d.line([142,y,222,y], fill=80, width=3)
+@S('coupe', 'France', -.5, t1='En France :', t2='*en décembre.*', ramp=PAPER)
+def k2(t, lt, dur):
+    G = fond(20, 70, 16); grille(G, int(clamp((lt-.6)/2.6)*10)); return G
+@S('coupe', 'anniversaires', -.5, t1='Rayés', t2="*d'un trait.*", ramp=EMBER, ban='10 → 19 DÉCEMBRE', banw='rayés')
+def k3(t, lt, dur):
+    G = fond(8, 50, 8)
+    for i in range(10):
+        a = clamp(lt-.2-i*.22, 0, 3); page(G, 46+(i % 5)*45, 260+(i//5)*66+a*a*26, 38, 10+i, 'DÉC.')
     return G
-@S('puissance', t1='Quelle grande', t2='*puissance ?*', ramp=COLD, punch='?', punchw='puissance', py=1450)
-def g1(t, lt, dur):
-    G = nuit(t, 90); large(G, t, 380); rim(G, lambda d: d.polygon([(30,380),(90,350),(130,300),(150,300),(156,344),(250,372),(232,400),(50,400)], fill=255), 6, 120); return G
-@S('puissance', 'États', -.5, t1='La marine', t2='*des États-Unis.*', ramp=COLD)
-def g2(t, lt, dur):
-    G = fond(8, 70, 16, 80, 250, 120, 110); large(G, t, 330)
-    for i, (x, y, s) in enumerate(((150,344,1.3),(56,330,.7),(226,400,.9))):
-        xx = x-30+30*ease(lt/dur); rim(G, lambda d: [d.polygon([(xx-60*s,y),(xx+64*s,y),(xx+44*s,y+20*s),(xx-46*s,y+20*s)], fill=255),
-            d.rectangle([xx-16*s,y-22*s,xx+18*s,y], fill=255), d.line([xx,y-22*s,xx,y-52*s], fill=255, width=3), d.line([xx+30*s,y-6*s,xx+52*s,y-14*s], fill=255, width=4)], 14, 225)
-    d = ImageDraw.Draw(G); a = t*2; d.line([150,296,150+26*math.cos(a),296+8*math.sin(a)], fill=255, width=2); return G
-@S('puissance', 'bloquer', -.8, t1='Bloquer les navires,', t2='*sans toucher la Chine.*', size=64, ramp=EMBER, note='SCÉNARIO, PAS UN FAIT')
-def g3(t, lt, dur):
-    cam = Cam(100, 14, 4.4+.5*clamp(lt/dur), cy=300); im = carte(cam, CH); d = ImageDraw.Draw(im); x, y = cam(100.5, 3.5)
-    route(d, cam, [(90,6),(99,4.4)], lt/1.2, t)
-    u = ease(clamp(lt/.8)); d.line([x-22*u,y-22*u,x+22*u,y+22*u], fill=(255,70,50), width=7); d.line([x+22*u,y-22*u,x-22*u,y+22*u], fill=(255,70,50), width=7)
-    return im
-def tuyau(G, pts, t, u):
-    d = ImageDraw.Draw(G)
-    d.line(pts, fill=150, width=9, joint='curve')
-@S('tuyaux', t1='Des sorties', t2='*de secours.*', ramp=TEAL)
-def y1(t, lt, dur):
-    G = nuit(t, 110, 14, 420); d = ImageDraw.Draw(G)
-    for y in (300, 356):
-        d.rectangle([0,y,W,y+26], fill=90, outline=200)
-        for x in range(10, W, 50): d.rectangle([x,y-5,x+8,y+31], fill=130)
-        for i in range(5): u = (i*60+t*70) % 300; d.ellipse([u-6,y+7,u+6,y+19], fill=250)
-    return G
-@S('tuyaux', 'Birmanie', -1.0, t1='Par la Birmanie,', t2='*la Russie...*', ramp=TEAL, note='TRACÉS SIMPLIFIÉS')
-def y2(t, lt, dur):
-    cam = Cam(95, 34, 3.2, cy=300); im = carte(cam, {**CH, 'Myanmar': (90,160,120), 'Russia': (110,90,150), 'Kazakhstan': (150,110,80)}); d = ImageDraw.Draw(im)
-    route(d, cam, [(93.6,19.4),(97,23),(102.7,25)], lt/1.0, t, (120,255,180), 4)
-    route(d, cam, [(123,54),(125,46.5)], since(t,'tuyaux','Russie')/.8, t, (210,180,255), 4)
-    route(d, cam, [(52,46),(70,45),(82.5,45),(87,44)], since(t,'tuyaux','centrale',-.4)/1.0, t, (255,210,150), 4)
-    return im
-@S('tuyaux', 'ports', -.4, t1='Des ports sur', t2="*l'océan Indien.*", ramp=COLD, note='EXEMPLES')
-def y3(t, lt, dur):
-    cam = Cam(81, 14, 4.2, cy=300); im = carte(cam, CH); d = ImageDraw.Draw(im)
-    for i, (lo, la, nom) in enumerate(((62.3,25.1,'Gwadar'),(81.1,6.1,'Hambantota'),(93.6,19.4,'Kyaukpyu'))):
-        if lt > .2+i*.5:
-            x, y = cam(lo, la); u = (t+i*.3) % 1; d.ellipse([x-5-14*u,y-5-14*u,x+5+14*u,y+5+14*u], outline=(255,200,120)); d.rectangle([x-4,y-4,x+4,y+4], fill=(255,220,150)); d.text((x, y+14), nom, font=font(11), fill=(255,255,255), anchor='mm')
-    return im
-@S('flotte', t1='Une marine', t2='*immense.*', ramp=EMBER, ban='N°1 MONDIAL EN NOMBRE DE NAVIRES', banw='première', bs=48)
-def q1(t, lt, dur):
-    G = fond(8, 90, 16, 135, 250, 150, 120); large(G, t, 290); n = int(clamp(lt/2.4)*15)
-    for i in range(n):
-        r = i//5; x = 30+(i % 5)*52+r*10; y = 302+r*46; s = .34+r*.13
-        rim(G, lambda d: [d.polygon([(x-60*s,y),(x+64*s,y),(x+44*s,y+20*s),(x-46*s,y+20*s)], fill=255), d.rectangle([x-16*s,y-22*s,x+18*s,y], fill=255), d.line([x,y-22*s,x,y-52*s], fill=255, width=2)], 14, 225)
-    return G
-@S('flotte', 'stocke', -.6, t1='Et elle stocke', t2='*du pétrole.*', ramp=SEPIA)
-def q2(t, lt, dur):
-    G = nuit(t, 100, 20, 420)
-    for i, x in enumerate((55, 135, 215)):
-        solid(G, lambda d: d.rectangle([x-34,300,x+34,420], fill=255), 30, 160, 8); d = ImageDraw.Draw(G)
-        d.ellipse([x-34,292,x+34,308], fill=90, outline=220); h = 100*ease(clamp(lt/2.2-i*.12)); d.rectangle([x+16,414-h,x+24,414], fill=250)
-    return G
-@S('limite', t1='Un tuyau', t2='*ne suffit pas.*', ramp=COLD, note='SCHÉMA SIMPLIFIÉ')
-def m1(t, lt, dur):
-    G = nuit(t, 100, 14, 460); d = ImageDraw.Draw(G)
-    d.rectangle([20,246,250,266], fill=90, outline=200)
-    for i in range(3): u = 20+(i*80+t*50) % 225; d.ellipse([u,250,u+10,262], fill=250)
-    large(G, t, 340)
-    for i in range(int(clamp(lt/2)*9)): petrolier(G, 45+(i % 3)*90+math.sin(t+i)*4, 352+(i//3)*40, .6, t)
-    return G
-@S('limite', 'autres', -.5, t1='Plus long,', t2='*plus cher.*', ramp=DUSK, note='SCHÉMA SIMPLIFIÉ')
+@S('monde', t1='Tout le monde', t2="*n'obéit pas.*", ramp=COLD)
+def m1(t, lt, dur): return globe_plan(t, R=104, lon=-10, lat=40, v=12)
+@S('monde', 'Angleterre', -.7, t1="L'Angleterre", t2='*attend 1752.*', ramp=COLD)
 def m2(t, lt, dur):
-    cam = Cam(106, 2, 4.4, cy=300); im = carte(cam, VOIS); d = ImageDraw.Draw(im)
-    route(d, cam, [(92,6),(100,3.2),(104,1.2),(112,12)], 1, t)
-    route(d, cam, [(92,4),(103,-9),(115.7,-8.6),(118,-2),(120,4),(120,14),(115,18)], lt/2.2, t, (255,120,90), 4)
-    return im
-@S('fin', t1="Un géant qui dépend", t2="*d'un couloir.*", size=68, ramp=EMBER, z=.1)
+    cam = Cam(-2, 54, 19+2*clamp(lt/dur), cy=300); return carte(cam, {'United Kingdom': (230,120,90)})
+@S('monde', 'Russie', -.6, t1='La Russie', t2='*attend 1918.*', ramp=COLD)
+def m3(t, lt, dur):
+    cam = Cam(70, 60, 2.1+.2*clamp(lt/dur), cy=300); return carte(cam, {'Russia': (230,120,90)})
+@S('monde', 'Voilà', -.3, t1="Révolution d'Octobre :", t2='*en novembre.*', size=64, ramp=EMBER)
+def m4(t, lt, dur):
+    G = fond(10, 100, 14, 135, 240, 160, 130, sol=16, soly=430)
+    for x in range(20, 260, 30): figure(G, x, 448, 100, 'ouvrier', face=1, seed=x, light=200)
+    u = since(t,'monde','novembre',-.4); page(G, 135, 260, 100, 7 if u > 0 else 25, 'NOV. 1917' if u > 0 else 'OCT. 1917'); return G
+@S('auj', t1='Ce calendrier,', t2='*c\'est le tien.*', ramp=TEAL)
+def j1(t, lt, dur):
+    G = fond(8, 60, 8, sol=14, soly=420); rim(G, lambda d: d.rounded_rectangle([86,190,184,410], 14, fill=255), 30, 230)
+    page(G, 135, 300, 70, 31, 'DÉC.'); figure(G, 40, 448, 120, 'femme', face=1, seed=9); return G
+@S('auj', 'Demain', -.3, t1='Demain,', t2="*on change d'année.*", size=72, ramp=DUSK)
+def j2(t, lt, dur):
+    G = fond(4, 30, 4, 135, 420, 190, 90, sol=10, soly=430); ciel(G, t, 60, 300); d = ImageDraw.Draw(G)
+    for k, (x, y) in enumerate(((66,230),(198,260),(130,190))):
+        u = (t*.55+k*.33) % 1
+        for i in range(18):
+            a = i*math.pi/9; r = 6+52*u; d.line([x+r*.6*math.cos(a), y+r*.6*math.sin(a), x+r*math.cos(a), y+r*math.sin(a)], fill=int(255-200*u), width=2)
+    page(G, 135, 350, 90, 1, 'JANVIER'); return G
+@S('auj', 'date', -.6, t1='Corrigée,', t2='*négociée.*', ramp=SEPIA)
+def j3(t, lt, dur):
+    G = fond(10, 60, 10); page(G, 135, 300, 140, 1, 'JANVIER'); d = ImageDraw.Draw(G); a = math.sin(t*3)*22
+    d.line([170+a,360,230+a,440], fill=80, width=10); d.line([170+a,360,178+a,371], fill=255, width=10); return G
+@S('fin', t1='Le temps', t2='*est-il fixe ?*', ramp=COLD)
 def f1(t, lt, dur):
-    cam = camlerp((104, 30, 4.4), (103, 6, 9), ease(clamp(lt/dur)), cy=300); im = carte(cam, VOIS); d = ImageDraw.Draw(im)
-    route(d, cam, ROUTE, 1, t); return im
-@S('fin', 'Nous', -.6, t1='Des routes', t2='*invisibles.*')
+    G = fond(6, 40, 6); d = ImageDraw.Draw(G)
+    d.polygon([(95,200),(175,200),(141,300),(175,400),(95,400),(129,300)], outline=230, width=4)
+    u = clamp(lt/dur); d.polygon([(104+22*u,215+60*u),(166-22*u,215+60*u),(135,296)], fill=190); d.polygon([(135-34*u,398),(135+34*u,398),(135,398-60*u)], fill=190)
+    d.line([135,300,135,396], fill=220, width=1); motes(G, t, 40, 200); return G
+@S('fin', 'dates', -.5, t1="C'est nous", t2='*qui les inventons.*', size=72, ramp=PAPER)
 def f2(t, lt, dur):
-    im = globe_plan(t, R=100, lon=60, lat=12, v=12); d = ImageDraw.Draw(im)
-    for i, r in enumerate((112, 126)): d.arc([135-r,285-r*.45,135+r,285+r*.45], t*60+i*180, t*60+i*180+200, fill=(255,220,150), width=2)
-    return im
-@S('fin', 'toi', -.8, t1='Et toi…', ramp=DUSK, ban="PAR OÙ PASSE TA VIE ?", banw='passe', banoff=-1.2, z=.14)
+    G = fond(20, 70, 16)
+    r = random.Random(4)
+    for i in range(14): page(G, r.randrange(30,240), (r.randrange(180,450)+t*14*(1+i % 3)) % 320+160, 40, r.randrange(1,31), '')
+    return G
+@S('fin', 'toi', -.8, t1='Et toi…', ramp=DUSK, ban="QUELS JOURS GARDERAIS-TU ?", banw='voudrais', banoff=-1.0, bs=54, z=.14)
 def f3(t, lt, dur):
-    G = fond(14, 100, 12, 135, 270, 150, 120); large(G, t, 320); petrolier(G, 70+lt*14, 326, .7, t)
-    d = ImageDraw.Draw(G); d.polygon([(0,480),(0,420),(150,408),(200,480)], fill=10); figure(G, 66, 418, 100, 'ouvrier', face=1, seed=2, light=235); return G
+    G = chambre(t); figure(G, 76, 430, 150, 'femme', face=1, seed=12, light=235); grille_ = None
+    page(G, 190, 360, 74, 20, 'DÉC.'); return G
 
-cover_std(lambda: (lambda G: (mer(G, .4, 330, 30, 140), petrolier(G, 135, 345, 1.9, .4), G)[-1])(fond(10, 90, 14, 135, 280, 160, 130)), 'LE PIÈGE', 'DE LA CHINE', 'DÉTROIT DE MALACCA', EMBER)
-go([('h1', .1, 'Cinematic drum hit, big', .5), ('h4', .6, 'Cinematic metal hit, massive', .5), ('l2', .2, 'Zoom in', .5), ('n1', .2, 'Rumble, long', .35),
-    ('u1', .1, 'Shutter, heavy', .6), ('g2', .2, 'Sub drop, medium', .5), ('g3', .2, 'Impact, heavy, on a hard surface', .5), ('y1', .1, 'Drips', .5), ('f3', .1, 'Riser, 2 s, soft', .25)])
+cover_std(lambda: (lambda G: (page(G, 135, 330, 150, 20, 'DÉCEMBRE'), G)[-1])(fond(10, 90, 12, 135, 300, 170, 130)), '10 JOURS', 'EFFACÉS', 'DÉCEMBRE 1582', EMBER)
+go([('h2', .2, 'Riser, 1 s, strong', .4), ('h2', 1.0, 'Page turn', .9), ('a1', .2, 'Clock ticking', .4), ('c1', .3, 'Count-up, short', .5), ('d1', .1, 'Fast ticking', .35),
+    ('p3', 1.0, 'Scissors', .9), ('k3', .2, 'Paper slide', .8), ('j2', .2, 'Firework', .4), ('f1', .1, 'Sub drop, long', .45)])

@@ -31,3 +31,4 @@
 - Comment l'Europe a pris le contrôle du monde (histoire/géopolitique, 30/12/2026 16h15, demandé par le propriétaire)
 - La machine d'Anticythère (histoire/science, 31/12/2026 12h30)
 - Le détroit de Malacca, point faible de la Chine (géopolitique, 31/12/2026 19h00)
+- Les dix jours effacés de 1582 (histoire, 01/01/2027 09h30)

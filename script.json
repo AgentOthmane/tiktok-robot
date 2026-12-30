@@ -1,20 +1,20 @@
 {
- "slug": "le-detroit-de-malacca",
- "mood": "tension",
+ "slug": "les-dix-jours-effaces",
+ "mood": "mystere",
  "tempo": 0.97,
  "cover_ms": 120000,
- "publish_at": "2026-12-31 19:00",
- "caption": "Le point faible de la Chine\nUn passage de moins de trois kilomètres, et une grande partie du pétrole d'un géant qui passe dedans.\n#geopolitique #chine #monde #economie",
+ "publish_at": "2027-01-01 09:30",
+ "caption": "Les 10 jours qui n'ont jamais existé\nEn 1582, des millions de personnes se sont couchées un soir et réveillées dix jours plus tard. Voici pourquoi.\n#histoire #calendrier #nouvelan #insolite",
  "scenes": [
-  ["hook", "Regarde la Chine. Des usines, des missiles, la deuxième économie du monde. Maintenant regarde ce minuscule couloir d'eau, à des milliers de kilomètres. Si quelqu'un le ferme, le géant commence à étouffer."],
-  ["lieu", "Ce couloir s'appelle le détroit de Malacca. Il passe entre la Malaisie et l'île indonésienne de Sumatra. À son point le plus étroit, près de Singapour, il mesure moins de trois kilomètres."],
-  ["navires", "Et pourtant, c'est l'une des routes les plus chargées de la planète. Des dizaines de milliers de navires chaque année. Des pétroliers, des porte-conteneurs, serrés les uns contre les autres."],
-  ["petrole", "Voilà le piège. La Chine achète une grande partie de son pétrole à l'étranger. Et ce pétrole vient surtout du Moyen-Orient et d'Afrique. Pour arriver chez elle, la route la plus courte passe par Malacca."],
-  ["hu", "En {2003|deux mille trois}, le président Hu Jintao le dit devant les siens : environ quatre cinquièmes du pétrole importé passent par là, et de grandes puissances veulent contrôler ce passage. La presse appelle ça le dilemme de Malacca."],
-  ["puissance", "Quelle grande puissance ? Tout le monde pense aux États-Unis. Leur marine est la plus puissante du monde. En cas de guerre, elle pourrait tenter de bloquer les navires. Sans envahir la Chine. Sans la toucher."],
-  ["tuyaux", "Alors Pékin cherche des sorties de secours. Des oléoducs qui arrivent par la Birmanie. D'autres depuis la Russie et l'Asie centrale. Des ports financés le long de l'océan Indien."],
-  ["flotte", "Elle construit aussi une marine immense, aujourd'hui la première du monde en nombre de navires. Et elle stocke du pétrole, comme on remplit un placard avant la tempête."],
-  ["limite", "Mais un tuyau transporte beaucoup moins qu'une armée de pétroliers. Et les autres passages sont plus longs, plus chers. Le problème n'a pas disparu."],
-  ["fin", "Une puissance gigantesque qui dépend d'un couloir qu'elle ne contrôle pas. Nous aussi, nous vivons grâce à des routes que nous ne voyons jamais. Et toi… tu sais par où passe ce qui remplit ta vie ?"]
+  ["hook", "Imagine. Tu t'endors le {9|neuf} décembre. Tu te réveilles le lendemain matin. Et nous sommes le {20|vingt}. Dix jours ont disparu. Personne ne t'a rien volé, et pourtant ces jours n'existeront jamais. Ce n'est pas un film. Cette nuit a vraiment eu lieu, en France."],
+  ["annee", "Nous sommes en {1582|mille cinq cent quatre-vingt-deux}. Et pour comprendre ce qu'on a fait à ces gens, il faut remonter seize siècles en arrière, jusqu'à un homme : Jules César."],
+  ["cesar", "César veut mettre de l'ordre. Une année de {365|trois cent soixante-cinq} jours, et un jour de plus tous les quatre ans. C'est simple, c'est propre. Et c'est légèrement faux."],
+  ["erreur", "Le temps que la Terre met à faire le tour du Soleil est un peu plus court. La différence ? Environ onze minutes par an. Onze minutes. Le temps d'un café. Personne ne les sent passer, ni toi, ni ton voisin."],
+  ["derive", "Mais elles s'accumulent. Un jour, puis deux, puis cinq. Au bout de seize siècles, le calendrier a dix jours de retard sur le ciel. Le printemps n'arrive plus à la bonne date."],
+  ["pape", "Pour l'Église, c'est un problème, car la date de Pâques dépend du printemps. Alors le pape Grégoire Treize décide de trancher. On ne va pas ralentir le temps. On va le couper."],
+  ["coupe", "À Rome, le jeudi {4|quatre} octobre est suivi du vendredi {15|quinze} octobre. La France fait le saut deux mois plus tard, en décembre. Imagine ton anniversaire dans ce trou. Des anniversaires, des échéances, des jours entiers, rayés d'un trait."],
+  ["monde", "Mais tout le monde n'obéit pas. L'Angleterre attend {1752|mille sept cent cinquante-deux}. La Russie attend {1918|mille neuf cent dix-huit}. Voilà pourquoi leur révolution d'Octobre a eu lieu, pour nous, en novembre."],
+  ["auj", "Et ce calendrier, c'est le tien. Demain, on change d'année grâce à lui. Ton âge, tes fêtes, tes souvenirs sont rangés dans une date que des hommes ont corrigée, déplacée, négociée."],
+  ["fin", "Nous croyons que le temps est fixe. Mais les dates, c'est nous qui les inventons. Et toi… si on t'enlevait dix jours cette année, lesquels voudrais-tu garder ?"]
  ]
 }
