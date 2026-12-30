@@ -1,17 +1,22 @@
-{"slug":"piege-de-thucydide","publish_at":"2026-12-31 19:00","mood":"tension","cover_ms":110000,
-"caption":"Chine, États-Unis : le piège de Thucydide\nUne idée vieille de 2400 ans, que Xi Jinping a posée à Donald Trump.\n#geopolitique #histoire #chine #etatsunis",
-"scenes":[
-["p0","La Chine et les États-Unis peuvent-ils éviter la guerre ? En mai dernier, le président chinois a posé la question à Donald Trump. Et il a cité un piège vieux de {2400|deux mille quatre cents} ans."],
-["p1","Ce piège porte le nom de Thucydide. C'est un Grec, un ancien général, qui a raconté la grande guerre entre deux cités : Sparte et Athènes."],
-["p2","Sparte était la puissance installée, avec une armée redoutée. Et en face, Athènes montait très vite, avec sa flotte, son commerce et ses alliés."],
-["p3","Pour Thucydide, la vraie cause de la guerre est là : Athènes grandit, et ça fait peur à Sparte. À force de méfiance, la guerre finit par éclater."],
-["p4","Elle dure {27|vingt-sept} ans. Athènes la perd, mais Sparte en sort épuisée. Au fond, c'est toute la Grèce qui s'est affaiblie."],
-["p5","Bien plus tard, un professeur de Harvard, Graham Allison, se demande si ça se répète. Il étudie {500|cinq cents} ans d'histoire."],
-["p6","Il retient seize moments où une puissance qui monte menace de dépasser la première. Et douze fois sur seize, ça finit par une guerre."],
-["p7","Par exemple, au début du vingtième siècle, l'Allemagne grandit, construit des navires de guerre, et inquiète le Royaume-Uni. En {1914|mille neuf cent quatorze}, tout explose."],
-["p8","Mais quatre fois, la guerre a été évitée. Entre les États-Unis et l'Union soviétique, on est passé tout près, surtout à Cuba en {1962|mille neuf cent soixante-deux}. Pourtant, ils ne se sont jamais affrontés directement."],
-["p9","Aujourd'hui, c'est la Chine qui monte. Son économie est devenue la deuxième du monde, sa marine est la plus grande en nombre de navires, et Taïwan est au cœur des tensions."],
-["p10","Attention : beaucoup d'historiens critiquent cette idée. Ils disent que les exemples sont choisis, et qu'aucune guerre n'est écrite d'avance."],
-["p11","Allison lui-même le dit : ce n'est pas une fatalité. C'est un avertissement, pour que les dirigeants ne se laissent pas entraîner par la peur."],
-["p12","Et toi... tu crois qu'ils sauront éviter le piège ?"]
-]}
+{
+ "slug": "europe-domine-le-monde",
+ "mood": "abime",
+ "tempo": 0.92,
+ "cover_ms": 138000,
+ "publish_at": "2026-12-30 16:15",
+ "valide": true,
+ "caption": "Comment l'Europe a pris le contrôle du monde ?\nUn petit continent, divisé et en guerre, a fini par dominer presque toute la planète. Ce n'était écrit nulle part.\n#histoire #geopolitique #europe #colonisation",
+ "scenes": [
+  ["hook", "Regarde bien ce petit bout de terre, coincé à l'ouest de l'Asie. À peine {8|huit} pour cent des terres du monde. En quatre siècles, les Européens ont conquis {84|quatre-vingt-quatre} pour cent de la planète. Comment est-ce possible ?"],
+  ["chine", "Nous sommes en {1405|mille quatre cent cinq}. Si tu devais parier sur le futur maître du monde, tu ne choisirais pas l'Europe. Tu choisirais la Chine. Son amiral prend la mer avec plus de {27 000|vingt-sept mille} hommes et des navires géants."],
+  ["retour", "Et puis, en {1433|mille quatre cent trente-trois}, tout s'arrête. À la cour, on n'en veut plus. Un seul pouvoir a dit non, et la plus grande flotte du monde ne repart plus jamais."],
+  ["europe", "En Europe, c'est l'inverse. Des dizaines d'États serrés, qui se font la guerre presque sans arrêt. Quand un roi dit non, on frappe chez le voisin. Et Colomb finit par partir, avec trois petits bateaux."],
+  ["poudre", "Maintenant, regarde bien cette petite poudre noire. Elle n'a rien d'européen, elle vient de Chine. Mais à force de se battre, les Européens perfectionnent leurs canons et leurs navires. Chaque guerre prépare la suivante. Pour l'historien Philip Hoffman, tout est là."],
+  ["ameriques", "Puis ils débarquent en Amérique, et là, ça devient terrible. Une maladie voyage avec eux, invisible : la variole. Elle ravage la capitale aztèque, l'une des plus grandes villes du monde. Et les conquérants ne sont pas seuls : des milliers d'ennemis des Aztèques combattent avec eux."],
+  ["traite", "Ensuite, il leur faut des bras, toujours plus de bras. Environ {12,5|douze millions et demi} d'Africains sont embarqués de force sur des navires. Leur travail, sans liberté, enrichit des empires."],
+  ["charbon", "Vers {1800|mille huit cents}, le jeu n'est pas fini. Alors arrivent le charbon, les immenses usines qui ne s'arrêtent jamais, les bateaux à vapeur qui remontent les fleuves, et les mitrailleuses qui tirent des centaines de balles par minute. Et les richesses des colonies nourrissent la machine."],
+  ["afrique", "Regarde l'Afrique. En {1870|mille huit cent soixante-dix}, les Européens en tiennent un dixième. En {1914|mille neuf cent quatorze}, presque neuf dixièmes, en quarante-quatre ans. Le temps d'une vie. Des frontières sont tracées loin de ceux qui vivent là."],
+  ["retournement", "Tu te dis peut-être qu'ils vont régner pour toujours ? Eh bien non. Cette même année, ces armes perfectionnées pendant des siècles, ils les retournent contre eux-mêmes. Deux guerres mondiales leur coûtent des millions de morts, et leurs empires finissent par s'effondrer."],
+  ["fin", "Les historiens débattent encore des raisons exactes de cette domination. Mais une chose dérange : rien de tout ça n'était écrit d'avance. Nous vivons dans le monde né de ces violences. Et toi… à ton avis, qui écrira la suite ?"]
+ ]
+}

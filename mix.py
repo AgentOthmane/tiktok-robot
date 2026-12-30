@@ -120,6 +120,29 @@ def cinema(mood):
         if mood=='mystere' and b%8==0: add(mu,T_,np.sin(2*np.pi*semi(root-24)*tt(min(beat*8,dur-T_)))*fade(np.ones(int(min(beat*8,dur-T_)*SR)),1,1),.3)
         T_+=beat;b+=1
     return mu
+def abime():
+    """Ambiance immersive : bourdon grave qui respire, nappes mineures lentes, cloches lointaines, battement sourd, réverbération."""
+    r_=np.random.default_rng(H%2**32); t=tt(dur)[:N]; base=55*KEY
+    drone=sum(a*np.sin(2*np.pi*base*m*t+r_.random()*6) for m,a in ((1,1),(1.004,.8),(1.5,.35),(2.003,.3)))
+    drone*=.7+.3*np.sin(2*np.pi*t/13)
+    pad=np.zeros(N); CH=((0,3,7),(-4,0,3),(-7,-4,0),(-5,-1,2)); d=9.6; T_=0.; i=0
+    while T_<dur:
+        x=tt(d+2)
+        y=sum(np.sin(2*np.pi*base*4*2**(n/12)*(1+k)*x+r_.random()*6) for n in CH[i%4] for k in (-.003,0,.003))/9
+        add(pad,T_,fade(y,3.5,3.5),1.0); T_+=d; i+=1
+    bell=np.zeros(N); T_=6.
+    while T_<dur-4:
+        f=base*8*2**(r_.choice((0,3,7,8,12,14))/12); x=tt(3.5)
+        y=(np.sin(2*np.pi*f*x)+.3*np.sin(2*np.pi*f*2.76*x)*np.exp(-x*3))*np.exp(-x*1.5)*np.minimum(1,x*60)
+        add(bell,T_,y,1.0); T_+=r_.uniform(4.5,8.5)
+    beat=np.zeros(N); x=tt(.5); th=np.sin(2*np.pi*np.cumsum(38+40*np.exp(-x*25))/SR)*np.exp(-x*9); T_=0.
+    while T_<dur:
+        g=.25+.75*min(1,T_/dur); add(beat,T_,th,g); add(beat,T_+.34,th,g*.55); T_+=2.4
+    air=nz(dur,200,1100)[:N]; air=np.pad(air,(0,N-len(air)))*(.5+.5*np.sin(2*np.pi*t/17))
+    dry=drone*.22+pad*.55+bell*.30+beat*.55+air*.10
+    ir=r_.standard_normal(int(2.8*SR))*np.exp(-tt(2.8)*2.2); ir=band(ir,120,3500); ir/=np.sqrt((ir**2).sum())
+    n=1<<int(np.ceil(np.log2(N+len(ir)))); wet=np.fft.irfft(np.fft.rfft(dry,n)*np.fft.rfft(ir,n),n)[:N]
+    return fade(dry*.7+wet*.55,2.5,2)
 # score: slow minor pads + piano-like motif; scenes listed in script.json 'pulse' add a beat, 'soft' ones stay gentle
 SC=json.load(open('script.json')); mu=np.zeros(N); beat=60/(68+H%24)
 def note(f,d,dec):
@@ -140,11 +163,12 @@ while T<dur:
         t=tt(.35); add(mu,T,np.sin(2*np.pi*np.cumsum(48+80*np.exp(-t*30))/SR)*np.exp(-t*11),.4)
     b+=1;T+=beat
 if SC.get('mood') in ('triste','tension','epique','mystere'): mu=cinema(SC['mood'])
+if SC.get('mood')=='abime': mu=abime()
 with wave.open('vo.wav') as f: vo=np.frombuffer(f.readframes(f.getnframes()),np.int16).astype(float)/32768
 vo=np.pad(vo,(0,max(0,N-len(vo))))[:N]; vo*=.92/np.abs(vo).max()
 k=int(.25*SR); env=np.clip(np.convolve((np.abs(vo)>.02).astype(float),np.ones(k)/k,'same')*2,0,1)
 rms=lambda x:np.sqrt((x[np.abs(x)>1e-4]**2).mean())
-mu*=rms(vo)/rms(mu)*10**(-22/20)   # musique 22 dB sous la voix (« la musique est trop forte », 30/12)
+mu*=rms(vo)/rms(mu)*10**((-20.5 if SC.get('mood')=='abime' else -22)/20)   # musique 22 dB sous la voix (« la musique est trop forte », 30/12)
 mix=vo*1.05+mu+fx*(1-.3*env)*.75
 mix=np.tanh(mix); mix*=.93/np.abs(mix).max(); mix[-SR//2:]*=np.linspace(1,0,SR//2)
 with wave.open('audio.wav','wb') as f: f.setnchannels(1);f.setsampwidth(2);f.setframerate(SR);f.writeframes((mix*32000).astype(np.int16).tobytes())

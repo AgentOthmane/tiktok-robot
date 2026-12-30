@@ -10,7 +10,7 @@ except FileNotFoundError:                       # minutage provisoire en attenda
     META = []; t = 0
     for pid, txt in SC['scenes']:
         ws = []; a = t
-        for w in txt.split(): ws.append(dict(w=w, t=t)); t += (.16+.038*len(w))*1.08+(.3 if w[-1] in '.?!' else 0)
+        for w in txt.split(): ws.append(dict(w=w, t=t)); t += (.16+.038*len(w))*1.08/SC.get('tempo', 1)+(.3 if w[-1] in '.?!' else 0)
         META.append(dict(id=pid, a=a, b=t+.45, words=ws)); t += .45
 END = META[-1]['b']
 norm = lambda s: re.sub('[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode())
@@ -58,6 +58,8 @@ def overlaps(o):
     return bad
 
 FPS = 30
+COURT = 2.6       # durée minimale d'un plan
+VU = 1.4          # temps minimal de lecture d'un texte fini
 def main():
     SHOTS.sort(key=lambda s: s[0])
     mode = sys.argv[1]
@@ -74,6 +76,17 @@ def main():
             sheet = Image.new('RGB', (1800, 1280))
             for j, th in enumerate(thumbs[p:p+10]): sheet.paste(th, ((j % 5)*360, (j//5)*640))
             sheet.save(f'chk/s{p//10}.jpg', quality=88)
+        # rien ne doit apparaître trop tard : chaque texte reste au moins VU s à l'écran sous sa forme finale
+        for i, (a0, name, fn) in enumerate(SHOTS):
+            a1 = SHOTS[i+1][0] if i+1 < len(SHOTS) else END
+            if a1-a0 < COURT: print('COURT', name, round(a1-a0, 2))
+            first = {}; t = a0
+            while t < a1-1e-3:
+                for n, _ in frame(min(t, END-COVER-.01))[1].boxes: first.setdefault(n, t)
+                t += .1
+            for n, _ in frame(min(a1, END-COVER)-.05)[1].boxes:
+                reste = a1-first.get(n, a1)
+                if reste < VU: print('TARD', name, n, round(reste, 2))
         seen = set(); t = 0
         while t < END:
             _, o = frame(t)

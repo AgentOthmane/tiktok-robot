@@ -27,6 +27,11 @@ def listen(seg):
         if k.startswith(('▁',' ')) or not hw: hw.append([k.strip('▁ '),max(0,t-.3)])
         else: hw[-1][0]+=k
     return hw
+TEMPO=float(S.get('tempo',1))   # < 1 : voix plus lente, sans changer la hauteur (demandé le 30/12)
+def slow(x):
+    if TEMPO==1: return x
+    return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-f','f32le','-ac','1','-ar',str(sr),'-i','-','-af',f'atempo={TEMPO}','-f','f32le','-'],
+        input=np.asarray(x,np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).astype(float)
 def trim(x,maxp=.42):
     """Coupe les silences du début et de la fin et raccourcit les pauses trop longues."""
     x=x*.8/np.abs(x).max(); nz=np.where(np.abs(x)>.012)[0]; x=x[max(0,nz[0]-400):nz[-1]+1600]
@@ -78,8 +83,8 @@ except Exception as e:
         return np.concatenate(parts[:-1])
     FILTER='highpass=f=50,rubberband=pitch=0.9,bass=g=4:f=130,treble=g=-1.5:f=5000,acompressor=threshold=-18dB:ratio=2.5:makeup=2,alimiter=limit=0.95'
 for sid,t in L:
-    spoken,words=parse(t); x=say(spoken)
-    gap=.65 if sid in('hook','draw','child') else .45
+    spoken,words=parse(t); x=slow(say(spoken))
+    gap=1.0 if sid=='hook' else .7
     meta.append(dict(id=sid,a=T,b=T+len(x)/sr+gap,d=len(x)/sr,words=words)); out+=[x,np.zeros(int(gap*sr))]; T+=len(x)/sr+gap
 x=np.concatenate(out+[np.zeros(int(1.2*sr))]); meta[-1]['b']=len(x)/sr; x*=.9/np.abs(x).max()
 def save(n,x,r=sr):
