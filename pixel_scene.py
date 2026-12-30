@@ -27,46 +27,14 @@ def nombre(o, text, age, y, size=300, fill=(255,255,255)):
     f = font(int(size*(1+.18*(1-ease(age/.2))))); o.d.text((540, y), text, font=f, fill=fill+(255,), anchor='mm', stroke_width=8, stroke_fill=BLACK+(255,))
     w = font(size).getlength(text); o.log('titre:'+text, (540-w/2, y-size*.4, 540+w/2, y+size*.4))
 
-# ---------- transitions douces, jamais deux fois la même de suite, aucun flash ----------
-TRANS = dict(h2='fondu', h3='noir', h4='monte', h5='coupe', s1='noir', s2='iris', s3='monte', s4='fondu', c1='noir', c2='glisse', c3='fondu', c4='fondu',
-             m1='noir', m2='monte', m3='coupe', m4='fondu', sn1='noir', sn2='iris', sn3='fondu', sn4='volet', k1='noir', k2='noir', k3='coupe', k4='iris',
-             a1='noir', a2='fondu', a3='monte', b1='glisse', b2='fondu', v1='noir', v2='fondu', v3='glisse', v4='coupe', p1='noir', p2='coupe', p3='fondu', p4='noir',
-             q1='noir', q2='volet', q3='coupe', q4='fondu', r1='noir', r2='iris', r3='glisse', r4='monte', r5='coupe', f1='noir', f2='fondu', f3='iris', f4='fondu')
-DUREE = .45
-def raccord(prev, cur, mode, u):
-    """prev -> cur, u de 0 à 1."""
-    e = ease(u); w, h = cur.size
-    if mode == 'fondu': return Image.blend(prev, cur, e)
-    if mode == 'noir':
-        base_, k = (prev, 1-ease(u*2)) if u < .5 else (cur, ease(u*2-1))
-        return Image.blend(Image.new('RGB', cur.size), base_, k)
-    out = prev.copy()
-    if mode == 'glisse': x = int(w*e); out.paste(prev, (-x, 0)); out.paste(cur, (w-x, 0))
-    elif mode == 'monte': y = int(h*e); out.paste(prev, (0, -y)); out.paste(cur, (0, h-y))
-    else:
-        if mode == 'iris': m = np.hypot(XX-135, YY-270) < e*320
-        elif mode == 'volet': m = XX+(YY % 40 < 20)*30 < e*(w+30)
-        else: m = np.kron(np.random.default_rng(4).random((60, 34)), np.ones((8, 8)))[:h, :w] < e       # damier
-        out.paste(cur, (0, 0), Image.fromarray((m*255).astype(np.uint8)))
-    return out
-
-PREV = {}
+# coupes franches : aucun effet entre les plans (demandé le 30/12)
 def plan(p, word=None, off=0, fx=True):
     """Déclare un plan qui commence sur un mot."""
     def deco(fn):
         def run(img, t, lt, dur):
-            im, ov = fn(t, lt, dur); mode = TRANS.get(fn.__name__, 'coupe')
-            i = next(k for k, s in enumerate(SHOTS) if s[1] == fn.__name__)
-            d = min(DUREE, dur*.35)
-            if i and mode != 'coupe' and lt < d:
-                if i not in PREV:
-                    a0, _, before = SHOTS[i-1]; tmp = Image.new('RGB', im.size); start = SHOTS[i][0]
-                    before(tmp, start, start-a0, start-a0); PREV[i] = tmp
-                im = raccord(PREV[i], im, mode, lt/d)
-            img.paste(im); return ov
+            im, ov = fn(t, lt, dur); img.paste(im); return ov
         run.__name__ = fn.__name__
         SHOTS.append((0 if p == 'hook' and word is None else A(p, word, off), fn.__name__, run))
-        SHOTS.sort(key=lambda s: s[0])
         return fn
     return deco
 
