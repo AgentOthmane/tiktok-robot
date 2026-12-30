@@ -1,20 +1,20 @@
 {
- "slug": "la-machine-d-anticythere",
- "mood": "mystere",
+ "slug": "le-detroit-de-malacca",
+ "mood": "tension",
  "tempo": 0.97,
  "cover_ms": 120000,
- "publish_at": "2026-12-31 12:30",
- "caption": "La machine qui n'aurait pas dû exister\nTrouvée dans une épave, elle calculait le ciel avec des engrenages, il y a environ deux mille ans.\n#histoire #grece #archeologie #mystere",
+ "publish_at": "2026-12-31 19:00",
+ "caption": "Le point faible de la Chine\nUn passage de moins de trois kilomètres, et une grande partie du pétrole d'un géant qui passe dedans.\n#geopolitique #chine #monde #economie",
  "scenes": [
-  ["hook", "Regarde ce bloc de métal vert, rongé par la mer. On dirait un caillou. Pendant des mois, presque personne n'y fait attention. Et pourtant, à l'intérieur, se cache un objet qui n'aurait jamais dû exister."],
-  ["tempete", "Tout commence en {1900|mille neuf cents}. Des pêcheurs d'éponges grecs fuient une tempête et s'abritent près d'une petite île : Anticythère. Quand la mer se calme, l'un d'eux enfile son équipement et plonge, sans savoir ce qu'il va réveiller."],
-  ["epave", "Au fond, il découvre une épave antique. Des statues de marbre, du bronze, des objets précieux. Les fouilles durent des mois, à une profondeur où chaque plongée est dangereuse."],
-  ["bloc", "Parmi les trésors, ce bloc informe. En séchant, il se fend. Et à l'intérieur, on aperçoit quelque chose d'impossible : des roues dentées. Des engrenages, comme dans une horloge."],
-  ["impossible", "Arrête-toi un instant. Cette machine a environ deux mille ans. À cette époque, on connaît la roue, le moulin, mais personne n'imaginait une mécanique aussi fine, avec des dents d'à peine un millimètre."],
-  ["rayons", "Pour comprendre, il faudra un siècle. Les chercheurs la passent aux rayons X, puis, en {2005|deux mille cinq}, au scanner. Sous la croûte apparaissent des dizaines d'engrenages et des milliers de petites lettres gravées."],
-  ["ciel", "Tu tournes une manivelle, et le ciel se met à bouger. La machine suit le Soleil et la Lune. Elle reproduit même les petites irrégularités de la Lune, qui accélère puis ralentit."],
-  ["eclipse", "Et ce n'est pas tout. Elle annonce les éclipses, des années à l'avance. Et sur un petit cadran, elle indique même l'année des Jeux olympiques."],
-  ["qui", "Alors qui l'a fabriquée ? On ne le sait pas. Une telle précision ne s'invente pas d'un coup. Il y avait donc d'autres machines, d'autres artisans. Presque tout a disparu, sans doute fondu pour récupérer le métal."],
-  ["fin", "Il faudra attendre plus de mille ans pour revoir en Europe des engrenages aussi complexes. Nous croyons avancer toujours. Mais parfois, on oublie. Et toi… qu'est-ce que notre époque pourrait perdre à son tour ?"]
+  ["hook", "Regarde la Chine. Des usines, des missiles, la deuxième économie du monde. Maintenant regarde ce minuscule couloir d'eau, à des milliers de kilomètres. Si quelqu'un le ferme, le géant commence à étouffer."],
+  ["lieu", "Ce couloir s'appelle le détroit de Malacca. Il passe entre la Malaisie et l'île indonésienne de Sumatra. À son point le plus étroit, près de Singapour, il mesure moins de trois kilomètres."],
+  ["navires", "Et pourtant, c'est l'une des routes les plus chargées de la planète. Des dizaines de milliers de navires chaque année. Des pétroliers, des porte-conteneurs, serrés les uns contre les autres."],
+  ["petrole", "Voilà le piège. La Chine achète une grande partie de son pétrole à l'étranger. Et ce pétrole vient surtout du Moyen-Orient et d'Afrique. Pour arriver chez elle, la route la plus courte passe par Malacca."],
+  ["hu", "En {2003|deux mille trois}, le président Hu Jintao le dit devant les siens : environ quatre cinquièmes du pétrole importé passent par là, et de grandes puissances veulent contrôler ce passage. La presse appelle ça le dilemme de Malacca."],
+  ["puissance", "Quelle grande puissance ? Tout le monde pense aux États-Unis. Leur marine est la plus puissante du monde. En cas de guerre, elle pourrait tenter de bloquer les navires. Sans envahir la Chine. Sans la toucher."],
+  ["tuyaux", "Alors Pékin cherche des sorties de secours. Des oléoducs qui arrivent par la Birmanie. D'autres depuis la Russie et l'Asie centrale. Des ports financés le long de l'océan Indien."],
+  ["flotte", "Elle construit aussi une marine immense, aujourd'hui la première du monde en nombre de navires. Et elle stocke du pétrole, comme on remplit un placard avant la tempête."],
+  ["limite", "Mais un tuyau transporte beaucoup moins qu'une armée de pétroliers. Et les autres passages sont plus longs, plus chers. Le problème n'a pas disparu."],
+  ["fin", "Une puissance gigantesque qui dépend d'un couloir qu'elle ne contrôle pas. Nous aussi, nous vivons grâce à des routes que nous ne voyons jamais. Et toi… tu sais par où passe ce qui remplit ta vie ?"]
  ]
 }
