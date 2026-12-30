@@ -23,6 +23,13 @@ Demandes du 30/12 au soir (priment sur les règles plus bas) :
 - Durée : 1 min 40 à 3 min.
 - Accroche « à la Ego » : elle dérange, crée de la curiosité et donne envie de rester ; jamais une accroche simplette. Faits vérifiés, aucune image choquante.
 - Musique d'ambiance immersive qui fait plonger le spectateur (sous la voix, jamais forte).
+- Durée maximale : 2 min 30, jamais plus (demandé le 30/12 ; prévoir 350 à 390 mots avec tempo 0.87).
+- Écriture « version Ego » TOUJOURS (demandé le 30/12), observée sur ses vidéos (transcription lue le 30/12), sans jamais copier ses phrases :
+  on tutoie et on parle directement au spectateur (« regarde », « tu vois ? ») ; la première phrase intrigue avec un détail concret
+  et une promesse (« ça a l'air de rien, et pourtant… ») ; on raconte au présent, comme un voyage qu'on fait ensemble ; on part d'un
+  petit objet ou d'un fait précis et on élargit ; phrases courtes puis une longue ; questions au spectateur entre les étapes
+  (« tu commences à comprendre ? », « et là, ça devient étrange ») ; un retournement qui dérange avant la fin ; dernière question
+  personnelle. Jamais de ton scolaire ni d'accroche simplette.
 - Aucune transition entre les plans (ni flash, ni fondu, ni glissement) : coupes franches seulement. Chaque plan dure au moins 3 s environ.
 - Beaucoup de plans variés (gros plans, vues larges, coupes, cartes, graphiques), dynamiques ; pixels fins,
   silhouettes adultes, rien d'enfantin, textes sobres. Voir pixel_scene.py et pixel/cine.py sur la branche essai-couleur.
