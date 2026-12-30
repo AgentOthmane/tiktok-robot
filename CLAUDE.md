@@ -21,6 +21,8 @@ Demandes du 30/12 au soir (priment sur les règles plus bas) :
 - Animations plus abouties partout : personnages, décors, graphiques et statistiques animés.
 - Voix plus lente (champ "tempo" de script.json, en dessous de 1).
 - Durée : 1 min 40 à 3 min.
+- Accroche « à la Ego » : elle dérange, crée de la curiosité et donne envie de rester ; jamais une accroche simplette. Faits vérifiés, aucune image choquante.
+- Musique d'ambiance immersive qui fait plonger le spectateur (sous la voix, jamais forte).
 
 Chaque jour : choisir des sujets de géopolitique, d'histoire, de géographie, de science ou du monde qui font rester,
 vérifier chaque fait avec des sources, réécrire script.json et pixel_scene.py, contrôler les images (pixel_scene.py check), pousser sur main.
