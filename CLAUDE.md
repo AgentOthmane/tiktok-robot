@@ -23,7 +23,7 @@ Demandes du 30/12 au soir (priment sur les règles plus bas) :
 - Durée : 1 min 40 à 3 min.
 - Accroche « à la Ego » : elle dérange, crée de la curiosité et donne envie de rester ; jamais une accroche simplette. Faits vérifiés, aucune image choquante.
 - Musique d'ambiance immersive qui fait plonger le spectateur (sous la voix, jamais forte).
-- Aucune transition entre les plans (ni flash, ni fondu, ni glissement) : coupes franches seulement.
+- Aucune transition entre les plans (ni flash, ni fondu, ni glissement) : coupes franches seulement. Chaque plan dure au moins 3 s environ.
 - Beaucoup de plans variés (gros plans, vues larges, coupes, cartes, graphiques), dynamiques ; pixels fins,
   silhouettes adultes, rien d'enfantin, textes sobres. Voir pixel_scene.py et pixel/cine.py sur la branche essai-couleur.
 
