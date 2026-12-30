@@ -118,7 +118,7 @@ def camera(img, z=1.0, cx=None, cy=None, shake=0, t=0):
     """Zoom et recadrage (mouvement d'appareil), sans lissage."""
     cx = W/2 if cx is None else cx; cy = H/2 if cy is None else cy
     if shake: cx += math.sin(t*71)*shake; cy += math.cos(t*57)*shake
-    w, h = W/z, H/z
+    z = max(z, 1.0); w, h = W/z, H/z
     x0 = min(max(cx-w/2, 0), W-w); y0 = min(max(cy-h/2, 0), H-h)
     return img.resize((W, H), Image.NEAREST, box=(x0, y0, x0+w, y0+h))
 

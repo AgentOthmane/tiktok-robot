@@ -27,16 +27,46 @@ def nombre(o, text, age, y, size=300, fill=(255,255,255)):
     f = font(int(size*(1+.18*(1-ease(age/.2))))); o.d.text((540, y), text, font=f, fill=fill+(255,), anchor='mm', stroke_width=8, stroke_fill=BLACK+(255,))
     w = font(size).getlength(text); o.log('titre:'+text, (540-w/2, y-size*.4, 540+w/2, y+size*.4))
 
-PLANS = []
+# ---------- transitions douces, jamais deux fois la même de suite, aucun flash ----------
+TRANS = dict(h2='fondu', h3='noir', h4='monte', h5='coupe', s1='noir', s2='iris', s3='monte', s4='fondu', c1='noir', c2='glisse', c3='fondu', c4='fondu',
+             m1='noir', m2='monte', m3='coupe', m4='fondu', sn1='noir', sn2='iris', sn3='fondu', sn4='volet', k1='noir', k2='noir', k3='coupe', k4='iris',
+             a1='noir', a2='fondu', a3='monte', b1='glisse', b2='fondu', v1='noir', v2='fondu', v3='glisse', v4='coupe', p1='noir', p2='coupe', p3='fondu', p4='noir',
+             q1='noir', q2='volet', q3='coupe', q4='fondu', r1='noir', r2='iris', r3='glisse', r4='monte', r5='coupe', f1='noir', f2='fondu', f3='iris', f4='fondu')
+DUREE = .45
+def raccord(prev, cur, mode, u):
+    """prev -> cur, u de 0 à 1."""
+    e = ease(u); w, h = cur.size
+    if mode == 'fondu': return Image.blend(prev, cur, e)
+    if mode == 'noir':
+        base_, k = (prev, 1-ease(u*2)) if u < .5 else (cur, ease(u*2-1))
+        return Image.blend(Image.new('RGB', cur.size), base_, k)
+    out = prev.copy()
+    if mode == 'glisse': x = int(w*e); out.paste(prev, (-x, 0)); out.paste(cur, (w-x, 0))
+    elif mode == 'monte': y = int(h*e); out.paste(prev, (0, -y)); out.paste(cur, (0, h-y))
+    else:
+        if mode == 'iris': m = np.hypot(XX-135, YY-270) < e*320
+        elif mode == 'volet': m = XX+(YY % 40 < 20)*30 < e*(w+30)
+        else: m = np.kron(np.random.default_rng(4).random((60, 34)), np.ones((8, 8)))[:h, :w] < e       # damier
+        out.paste(cur, (0, 0), Image.fromarray((m*255).astype(np.uint8)))
+    return out
+
+PREV = {}
 def plan(p, word=None, off=0, fx=True):
-    """Déclare un plan qui commence sur un mot ; changement de plan net avec une brève déchirure."""
+    """Déclare un plan qui commence sur un mot."""
     def deco(fn):
         def run(img, t, lt, dur):
-            res = fn(t, lt, dur); im, ov = res
-            if fx and lt < .14: glitch(im, 1-lt/.14, len(fn.__name__))
+            im, ov = fn(t, lt, dur); mode = TRANS.get(fn.__name__, 'coupe')
+            i = next(k for k, s in enumerate(SHOTS) if s[1] == fn.__name__)
+            d = min(DUREE, dur*.35)
+            if i and mode != 'coupe' and lt < d:
+                if i not in PREV:
+                    a0, _, before = SHOTS[i-1]; tmp = Image.new('RGB', im.size); start = SHOTS[i][0]
+                    before(tmp, start, start-a0, start-a0); PREV[i] = tmp
+                im = raccord(PREV[i], im, mode, lt/d)
             img.paste(im); return ov
         run.__name__ = fn.__name__
         SHOTS.append((0 if p == 'hook' and word is None else A(p, word, off), fn.__name__, run))
+        SHOTS.sort(key=lambda s: s[0])
         return fn
     return deco
 
@@ -266,7 +296,7 @@ def s4(t, lt, dur):
     for i in range(9):
         an = i*.7+t*.12*(1 if i % 2 else -1); rr = 48+(i*29) % 80; x = 135+math.cos(an)*rr; y = 244+math.sin(an)*rr
         d.ellipse([x+4, y+4, x+16, y+13], fill=10); d.ellipse([x-5, y-5, x+5, y+5], fill=20, outline=190); d.ellipse([x-2, y-2, x+2, y+2], fill=8)
-    im = camera(tone(G, EMBER), 1.35-.3*ease(lt/dur), 135, 244, 2.0 if 0 < b < .5 else 0, t)
+    im = camera(tone(G, EMBER), 1.35-.3*ease(lt/dur), 135, 244, 0, t)
     def ov(o):
         titre(o, lt, 'Personne ne voit', '*la bombe*')
         if since(t,'soho','pieds') > 0: cap(o, 'SOUS LEURS PIEDS', since(t,'soho','pieds'))
@@ -517,7 +547,7 @@ def k1(t, lt, dur):
     d = ImageDraw.Draw(G)
     if hit > .6:
         for a in (2.6, 3.14, 3.7): d.line([hx-30+12*math.cos(a), 316+12*math.sin(a), hx-30+26*math.cos(a), 316+26*math.sin(a)], fill=250, width=2)
-    im = camera(tone(G, SEPIA), 1.0+.1*ease(lt/dur), 150, 300, 1.5 if hit > .7 else 0, t)
+    im = camera(tone(G, SEPIA), 1.0+.1*ease(lt/dur), 150, 300, 1 if hit > .7 else 0, t)
     def ov(o):
         titre(o, lt, 'Porte après', '*porte*', size=90)
     return im, ov
@@ -811,7 +841,7 @@ def p3(t, lt, dur):
         solid(G, lambda d: limb(d, [(300, 390), (232, 306), (162, 270)], [44, 24]), 10, 190, 6)
         solid(G, lambda d: limb(d, [(176, 244), (146, 272), (136, 270)], [10, 8]), 30, 245, 2)
     im = tone(G, DUSK)
-    im = camera(im, 1.6-.6*ease(max(0, off)/1.5) if off > 0 else 1.6, 140, 290, 3 if 0 < off < .4 else 0, t)
+    im = camera(im, 1.6-.6*ease(max(0, off)/1.5) if off > 0 else 1.6, 140, 290, 1 if 0 < off < .3 else 0, t)
     def ov(o):
         titre(o, lt, 'Dès le', '*lendemain*', size=90)
         if off > 0: cap(o, 'POIGNÉE RETIRÉE', off, 1620, RED, size=66)
@@ -859,7 +889,7 @@ def q1(t, lt, dur):
             while x < x0+(94 if col == 0 else 204):
                 w = r.randrange(6, 18); d.line([x, y, x+w, y], fill=92, width=2); x += w+4
     im = tone(G, PAPER)
-    im = camera(im, 1.12-.12*ease(lt/1.5), 135, 290, 3 if 0 < fa < .35 else 0, t)
+    im = camera(im, 1.12-.12*ease(lt/1.5), 135, 290, 1 if 0 < fa < .25 else 0, t)
     def ov(o):
         titre(o, lt, 'La légende :', '« tout s\'est *arrêté* »')
         if fa > 0:
@@ -994,7 +1024,7 @@ def r4(t, lt, dur):
 def r5(t, lt, dur):
     fu = since(t,'source','fuyait')
     im = coupe(t, .9, ease((fu+.6)/1.8))
-    im = camera(im, 1.0+.35*ease(lt/1.2), 150, 320, 2 if 0 < fu < .4 else 0, t)
+    im = camera(im, 1.0+.35*ease(lt/1.2), 150, 320, 1 if 0 < fu < .3 else 0, t)
     def ov(o):
         titre(o, lt, 'Juste à côté', 'du *puits*')
         if fu > 0: cap(o, 'LA FOSSE FUYAIT', fu, 1610, (92,120,30), size=70)
