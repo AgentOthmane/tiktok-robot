@@ -16,6 +16,8 @@ Le propriétaire supprime toutes les vidéos programmées dans Buffer et demande
 AUCUNE tâche programmée ne pousse de script.json sur main tant qu'il n'a pas validé l'essai : écris seulement ton résumé et termine.
 (Section à supprimer seulement après sa validation, écrite dans la discussion principale.)
 
+STYLE VALIDÉ par le propriétaire le 30/12 à 23h00 (heure chez lui), sur la vidéo Europe : « garde le même style, j'aime beaucoup ». Modèle : le pixel_scene.py de ce jour (commit « 30/12 16h15 »).
+
 Demandes du 30/12 au soir (priment sur les règles plus bas) :
 - Toutes les couleurs sont permises (plus seulement le bleu foncé et noir) ; le style reste le pixel 2D, et chaque vidéo raconte une histoire.
 - Animations plus abouties partout : personnages, décors, graphiques et statistiques animés.
