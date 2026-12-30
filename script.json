@@ -1,20 +1,19 @@
 {
- "slug": "les-dix-jours-effaces",
- "mood": "mystere",
+ "slug": "le-trou-de-kola",
+ "mood": "tension",
  "tempo": 0.97,
  "cover_ms": 120000,
- "publish_at": "2027-01-01 09:30",
- "caption": "Les 10 jours qui n'ont jamais existé\nEn 1582, des millions de personnes se sont couchées un soir et réveillées dix jours plus tard. Voici pourquoi.\n#histoire #calendrier #nouvelan #insolite",
+ "publish_at": "2027-01-01 12:30",
+ "caption": "Le trou le plus profond jamais creusé\nDes années à percer la Terre, et au fond, des choses que personne n'attendait.\n#science #terre #decouverte #urss",
  "scenes": [
-  ["hook", "Imagine. Tu t'endors le {9|neuf} décembre. Tu te réveilles le lendemain matin. Et nous sommes le {20|vingt}. Dix jours ont disparu. Personne ne t'a rien volé, et pourtant ces jours n'existeront jamais. Ce n'est pas un film. Cette nuit a vraiment eu lieu, en France."],
-  ["annee", "Nous sommes en {1582|mille cinq cent quatre-vingt-deux}. Et pour comprendre ce qu'on a fait à ces gens, il faut remonter seize siècles en arrière, jusqu'à un homme : Jules César."],
-  ["cesar", "César veut mettre de l'ordre. Une année de {365|trois cent soixante-cinq} jours, et un jour de plus tous les quatre ans. C'est simple, c'est propre. Et c'est légèrement faux."],
-  ["erreur", "Le temps que la Terre met à faire le tour du Soleil est un peu plus court. La différence ? Environ onze minutes par an. Onze minutes. Le temps d'un café. Personne ne les sent passer, ni toi, ni ton voisin."],
-  ["derive", "Mais elles s'accumulent. Un jour, puis deux, puis cinq. Au bout de seize siècles, le calendrier a dix jours de retard sur le ciel. Le printemps n'arrive plus à la bonne date."],
-  ["pape", "Pour l'Église, c'est un problème, car la date de Pâques dépend du printemps. Alors le pape Grégoire Treize décide de trancher. On ne va pas ralentir le temps. On va le couper."],
-  ["coupe", "À Rome, le jeudi {4|quatre} octobre est suivi du vendredi {15|quinze} octobre. La France fait le saut deux mois plus tard, en décembre. Imagine ton anniversaire dans ce trou. Des anniversaires, des échéances, des jours entiers, rayés d'un trait."],
-  ["monde", "Mais tout le monde n'obéit pas. L'Angleterre attend {1752|mille sept cent cinquante-deux}. La Russie attend {1918|mille neuf cent dix-huit}. Voilà pourquoi leur révolution d'Octobre a eu lieu, pour nous, en novembre."],
-  ["auj", "Et ce calendrier, c'est le tien. Demain, on change d'année grâce à lui. Ton âge, tes fêtes, tes souvenirs sont rangés dans une date que des hommes ont corrigée, déplacée, négociée."],
-  ["fin", "Nous croyons que le temps est fixe. Mais les dates, c'est nous qui les inventons. Et toi… si on t'enlevait dix jours cette année, lesquels voudrais-tu garder ?"]
+  ["hook", "Regarde ce petit couvercle de métal, rouillé, vissé dans le sol. Tu pourrais marcher dessus sans le voir. En dessous, il y a un trou de plus de douze kilomètres. Le plus profond que l'homme ait jamais creusé vers le centre de la Terre. Et personne n'était prêt pour ce qu'il contenait."],
+  ["guerre", "Tout commence pendant la guerre froide. Les Américains et les Soviétiques se battent pour l'espace. Mais il existe une autre course, silencieuse, vers le bas. En {1970|mille neuf cent soixante-dix}, dans le Grand Nord russe, sur la presqu'île de Kola, les foreuses démarrent."],
+  ["descente", "L'objectif : quinze kilomètres. Mètre après mètre, la roche remonte à la surface, et les géologues découvrent que leurs livres se trompaient. La couche qu'ils attendaient n'est pas là. Sous leurs foreuses, ce n'est pas la Terre qu'on leur avait enseignée."],
+  ["eau", "Et il y a plus étrange. À des kilomètres sous tes pieds, ils trouvent de l'eau. Elle n'est pas descendue de la surface. Elle semble venir des minéraux eux-mêmes, prisonnière sous une couche de roche."],
+  ["fossiles", "Puis, à plus de six kilomètres, sous le microscope, apparaissent de minuscules fossiles. Du plancton. Intacts, ou presque. Les restes d'êtres vivants, d'un océan disparu depuis des milliards d'années."],
+  ["chaleur", "Et plus on descend, plus ça chauffe. Ils attendaient environ cent degrés. Ils en trouvent près de cent quatre-vingts. La roche ne se comporte plus comme de la roche : elle devient presque molle."],
+  ["arret", "En {1989|mille neuf cent quatre-vingt-neuf}, le trou atteint {12 262|douze mille deux cent soixante-deux} mètres. Aller plus loin devient impossible, les outils ne supportent plus la chaleur. L'argent manque, l'Union soviétique disparaît, et le chantier est abandonné."],
+  ["echelle", "Et maintenant, le plus vertigineux. Douze kilomètres, c'est à peine deux millièmes du chemin jusqu'au centre. Si la Terre était une pomme, nous n'aurions même pas traversé la peau."],
+  ["fin", "Nous avons marché sur la Lune, envoyé des sondes au bout du système solaire. Et sous nos pieds, presque tout reste inconnu. Et toi… qu'est-ce que tu crois qu'il y a, tout en bas ?"]
  ]
 }
