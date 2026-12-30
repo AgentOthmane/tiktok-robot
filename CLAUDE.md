@@ -6,6 +6,8 @@ La discussion principale fabrique le 31/12 et le 01/01. AUCUNE tâche programmé
 tant qu'il n'a pas demandé de relancer la production quotidienne.
 Voix : « un peu plus naturelle » → "tempo": 0.97.
 
+Outils communs des vidéos pixel : pixel/scene.py (titres, plans @S, décors ; exemples : commits du 30/12 au soir).
+
 ## ARRÊT (29/12, 21h39 heure du propriétaire) : vidéos du 29/12 19:00 et du 30/12
 Le propriétaire a annulé les sujets lancés. Ces 4 vidéos sont faites par sa discussion principale.
 La tâche lancée le 29/12 à 13:31 UTC NE POUSSE PLUS AUCUN script.json : écris seulement ton résumé et termine.

@@ -22,6 +22,8 @@ def A(p, word=None, off=0):
     for same in (str.__eq__, str.startswith):        # le mot exact d'abord : « et » ne doit pas accrocher « États-Unis »
         for w in m['words']:
             if same(norm(w['w']), norm(word)): return w['t']-.1+off
+    for w in m['words']:                             # mot élidé : « intérieur » trouve « l'intérieur »
+        if norm(re.split("['’]", w['w'])[-1]).startswith(norm(word)): return w['t']-.1+off
     raise KeyError(p+' '+word)
 
 SHOTS = []; SFX = []; COVER_FN = []                                     # (début, nom, fonction)

@@ -1,22 +1,20 @@
 {
- "slug": "europe-domine-le-monde",
- "mood": "abime",
- "tempo": 0.92,
- "cover_ms": 138000,
- "publish_at": "2026-12-30 16:15",
- "valide": true,
- "caption": "Comment l'Europe a pris le contrôle du monde ?\nUn petit continent, divisé et en guerre, a fini par dominer presque toute la planète. Ce n'était écrit nulle part.\n#histoire #geopolitique #europe #colonisation",
+ "slug": "le-chat-de-schrodinger",
+ "mood": "mystere",
+ "tempo": 0.97,
+ "cover_ms": 120000,
+ "publish_at": "2026-12-31 09:30",
+ "caption": "Le chat mort et vivant à la fois\nLe piège qu'un physicien a inventé pour montrer que la science de l'infiniment petit avait un problème.\n#science #physique #quantique #schrodinger",
  "scenes": [
-  ["hook", "Regarde bien ce petit bout de terre, coincé à l'ouest de l'Asie. À peine {8|huit} pour cent des terres du monde. En quatre siècles, les Européens ont conquis {84|quatre-vingt-quatre} pour cent de la planète. Comment est-ce possible ?"],
-  ["chine", "Nous sommes en {1405|mille quatre cent cinq}. Si tu devais parier sur le futur maître du monde, tu ne choisirais pas l'Europe. Tu choisirais la Chine. Son amiral prend la mer avec plus de {27 000|vingt-sept mille} hommes et des navires géants."],
-  ["retour", "Et puis, en {1433|mille quatre cent trente-trois}, tout s'arrête. À la cour, on n'en veut plus. Un seul pouvoir a dit non, et la plus grande flotte du monde ne repart plus jamais."],
-  ["europe", "En Europe, c'est l'inverse. Des dizaines d'États serrés, qui se font la guerre presque sans arrêt. Quand un roi dit non, on frappe chez le voisin. Et Colomb finit par partir, avec trois petits bateaux."],
-  ["poudre", "Maintenant, regarde bien cette petite poudre noire. Elle n'a rien d'européen, elle vient de Chine. Mais à force de se battre, les Européens perfectionnent leurs canons et leurs navires. Chaque guerre prépare la suivante. Pour l'historien Philip Hoffman, tout est là."],
-  ["ameriques", "Puis ils débarquent en Amérique, et là, ça devient terrible. Une maladie voyage avec eux, invisible : la variole. Elle ravage la capitale aztèque, l'une des plus grandes villes du monde. Et les conquérants ne sont pas seuls : des milliers d'ennemis des Aztèques combattent avec eux."],
-  ["traite", "Ensuite, il leur faut des bras, toujours plus de bras. Environ {12,5|douze millions et demi} d'Africains sont embarqués de force sur des navires. Leur travail, sans liberté, enrichit des empires."],
-  ["charbon", "Vers {1800|mille huit cents}, le jeu n'est pas fini. Alors arrivent le charbon, les immenses usines qui ne s'arrêtent jamais, les bateaux à vapeur qui remontent les fleuves, et les mitrailleuses qui tirent des centaines de balles par minute. Et les richesses des colonies nourrissent la machine."],
-  ["afrique", "Regarde l'Afrique. En {1870|mille huit cent soixante-dix}, les Européens en tiennent un dixième. En {1914|mille neuf cent quatorze}, presque neuf dixièmes, en quarante-quatre ans. Le temps d'une vie. Des frontières sont tracées loin de ceux qui vivent là."],
-  ["retournement", "Tu te dis peut-être qu'ils vont régner pour toujours ? Eh bien non. Cette même année, ces armes perfectionnées pendant des siècles, ils les retournent contre eux-mêmes. Deux guerres mondiales leur coûtent des millions de morts, et leurs empires finissent par s'effondrer."],
-  ["fin", "Les historiens débattent encore des raisons exactes de cette domination. Mais une chose dérange : rien de tout ça n'était écrit d'avance. Nous vivons dans le monde né de ces violences. Et toi… à ton avis, qui écrira la suite ?"]
+  ["hook", "Regarde cette boîte. Elle est fermée. À l'intérieur, il y a un chat. Et pendant que tu ne regardes pas, on te dit qu'il est mort et vivant en même temps. Tu n'y crois pas ? Lui non plus."],
+  ["annee", "Nous sommes en {1935|mille neuf cent trente-cinq}. Erwin Schrödinger est l'un des pères de la physique quantique. Et pourtant, quelque chose le dérange profondément dans sa propre science."],
+  ["petit", "Regarde très petit. Encore plus petit. Au niveau d'un atome, les règles changent : tant qu'on ne mesure pas, il peut être dans deux états à la fois. Les physiciens appellent ça la superposition."],
+  ["piege", "Alors Schrödinger imagine un piège. Aucun chat n'a jamais été enfermé, tout se passe dans sa tête. Dans la boîte, il place un atome radioactif, un détecteur, un marteau, et une fiole de poison."],
+  ["meca", "Si l'atome se désintègre, le détecteur le sent. Le marteau tombe, la fiole se brise, et le chat meurt. Si l'atome reste intact, il ne se passe rien. Le chat dort tranquillement."],
+  ["double", "Tu vois le problème ? Si l'atome est dans les deux états à la fois, alors le détecteur aussi. Le marteau aussi. Et le chat ? Mort et vivant, jusqu'à ce que quelqu'un ouvre la boîte."],
+  ["absurde", "Schrödinger ne trouve pas ça magique. Il trouve ça absurde. Son chat est une moquerie, une façon de dire à ses collègues : regardez où mène votre théorie, quelque chose nous échappe."],
+  ["mesure", "Mais alors, à quel moment le hasard se décide ? Quand on ouvre ? Quand l'atome touche le détecteur ? Ou bien le monde se divise en deux, avec un chat dans chacun ? Les physiciens en débattent encore."],
+  ["labo", "Et là, ça devient étrange. Des décennies plus tard, on a réussi à créer de minuscules états de ce genre en laboratoire. Pas avec un chat, avec quelques particules. En {2012|deux mille douze}, Serge Haroche et David Wineland reçoivent le prix Nobel."],
+  ["fin", "Le chat qui devait montrer l'absurde est devenu un outil. Et nous, nous vivons dans un monde fait de ces atomes. Et toi… tu es sûr que ce que tu ne regardes pas existe comme tu l'imagines ?"]
  ]
 }
