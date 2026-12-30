@@ -10,7 +10,7 @@ except FileNotFoundError:                       # minutage provisoire en attenda
     META = []; t = 0
     for pid, txt in SC['scenes']:
         ws = []; a = t
-        for w in txt.split(): ws.append(dict(w=w, t=t)); t += (.16+.038*len(w))*1.08+(.3 if w[-1] in '.?!' else 0)
+        for w in txt.split(): ws.append(dict(w=w, t=t)); t += (.16+.038*len(w))*1.08/SC.get('tempo', 1)+(.3 if w[-1] in '.?!' else 0)
         META.append(dict(id=pid, a=a, b=t+.45, words=ws)); t += .45
 END = META[-1]['b']
 norm = lambda s: re.sub('[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode())

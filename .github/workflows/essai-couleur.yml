@@ -1,0 +1,31 @@
+# Essai couleur : fabrique la vidéo sur une branche, ne publie rien.
+name: essai-couleur
+on:
+  push:
+    branches: [essai-couleur]
+permissions:
+  contents: write
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      VOICE: models/vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx
+      ASR: models/
+      SFX: node_modules/@fastmotion/sfx/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: sh setup.sh
+      - run: sh make.sh
+      - run: |
+          git checkout -q -b essai-couleur-resultat
+          git config user.name essai-couleur
+          git config user.email essai-couleur@users.noreply.github.com
+          mkdir -p res && cp out/video.mp4 meta.json res/
+          git add -f res
+          git commit -qm "Essai couleur"
+          git push -qf origin essai-couleur-resultat

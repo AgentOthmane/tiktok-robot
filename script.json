@@ -1,17 +1,22 @@
-{"slug":"piege-de-thucydide","publish_at":"2026-12-31 19:00","mood":"tension","cover_ms":110000,
-"caption":"Chine, États-Unis : le piège de Thucydide\nUne idée vieille de 2400 ans, que Xi Jinping a posée à Donald Trump.\n#geopolitique #histoire #chine #etatsunis",
-"scenes":[
-["p0","La Chine et les États-Unis peuvent-ils éviter la guerre ? En mai dernier, le président chinois a posé la question à Donald Trump. Et il a cité un piège vieux de {2400|deux mille quatre cents} ans."],
-["p1","Ce piège porte le nom de Thucydide. C'est un Grec, un ancien général, qui a raconté la grande guerre entre deux cités : Sparte et Athènes."],
-["p2","Sparte était la puissance installée, avec une armée redoutée. Et en face, Athènes montait très vite, avec sa flotte, son commerce et ses alliés."],
-["p3","Pour Thucydide, la vraie cause de la guerre est là : Athènes grandit, et ça fait peur à Sparte. À force de méfiance, la guerre finit par éclater."],
-["p4","Elle dure {27|vingt-sept} ans. Athènes la perd, mais Sparte en sort épuisée. Au fond, c'est toute la Grèce qui s'est affaiblie."],
-["p5","Bien plus tard, un professeur de Harvard, Graham Allison, se demande si ça se répète. Il étudie {500|cinq cents} ans d'histoire."],
-["p6","Il retient seize moments où une puissance qui monte menace de dépasser la première. Et douze fois sur seize, ça finit par une guerre."],
-["p7","Par exemple, au début du vingtième siècle, l'Allemagne grandit, construit des navires de guerre, et inquiète le Royaume-Uni. En {1914|mille neuf cent quatorze}, tout explose."],
-["p8","Mais quatre fois, la guerre a été évitée. Entre les États-Unis et l'Union soviétique, on est passé tout près, surtout à Cuba en {1962|mille neuf cent soixante-deux}. Pourtant, ils ne se sont jamais affrontés directement."],
-["p9","Aujourd'hui, c'est la Chine qui monte. Son économie est devenue la deuxième du monde, sa marine est la plus grande en nombre de navires, et Taïwan est au cœur des tensions."],
-["p10","Attention : beaucoup d'historiens critiquent cette idée. Ils disent que les exemples sont choisis, et qu'aucune guerre n'est écrite d'avance."],
-["p11","Allison lui-même le dit : ce n'est pas une fatalité. C'est un avertissement, pour que les dirigeants ne se laissent pas entraîner par la peur."],
-["p12","Et toi... tu crois qu'ils sauront éviter le piège ?"]
-]}
+{
+ "slug": "londres-1854-la-fontaine",
+ "mood": "abime",
+ "tempo": 0.87,
+ "cover_ms": 140000,
+ "caption": "La fontaine qui tuait Londres\nEn 1854, un médecin enquête maison par maison sur une épidémie que personne ne comprend.\n#histoire #science #londres #enquete",
+ "scenes": [
+  ["hook", "À Londres, des gens en pleine santé se réveillent un matin, deviennent bleus, et meurent avant la nuit. Et ce qui les tue, ils en boivent chaque jour, parce qu'ils trouvent ça délicieux."],
+  ["soho", "Nous sommes à la fin du mois d'août {1854|mille huit cent cinquante-quatre}, dans le quartier de Soho. Les familles vivent entassées, les égouts débordent, et personne ne voit la bombe qui se prépare sous leurs pieds."],
+  ["chiffres", "Le {31|trente et un} août, {56|cinquante-six} personnes tombent malades. Le lendemain, elles sont {143|cent quarante-trois}. En dix jours, plus de cinq cents habitants sont frappés à mort, et les autres s'enfuient."],
+  ["miasme", "Les savants sont sûrs d'eux : la maladie voyage dans l'air, portée par les mauvaises odeurs. Alors on ferme les fenêtres, on se bouche le nez, et on continue de remplir ses verres."],
+  ["snow", "Un médecin, John Snow, n'y croit pas. Depuis des années, il soupçonne l'eau. Mais quand il examine celle du quartier, elle lui paraît presque propre. Il lui faut donc une autre preuve : les morts eux-mêmes."],
+  ["carte", "Il relève leurs adresses et va frapper aux portes, une par une. Chaque mort devient un point sur un plan. Et peu à peu, une forme apparaît : les points se serrent autour d'une seule fontaine, celle de Broad Street."],
+  ["asile", "Pourtant, quelque chose ne colle pas. À deux pas de là, un hospice enferme plus de cinq cents pauvres, et cinq seulement sont morts. La raison : l'hospice a son propre puits."],
+  ["brasserie", "Même chose à la brasserie voisine : aucun ouvrier n'est mort. Eux boivent de la bière, et l'eau d'un puits privé."],
+  ["veuve", "Et puis il y a cette femme, qui habite à Hampstead, loin de l'épidémie. Elle meurt du même mal. Snow découvre qu'elle adorait le goût de la fontaine de Broad Street, et qu'elle s'en faisait livrer des bouteilles."],
+  ["poignee", "Le {7|sept} septembre, il présente tout cela aux responsables du quartier. Ils doutent, mais dès le lendemain, ils font retirer la poignée de la pompe. Plus personne ne peut y boire."],
+  ["courbe", "La légende dit que ce geste a tout arrêté. C'est faux : l'épidémie baissait déjà, parce que les habitants avaient fui. Au total, elle a tué plus de six cents personnes."],
+  ["source", "La vérité la plus dérangeante arrive ensuite. Un pasteur, qui voulait prouver que Snow avait tort, remonte jusqu'à un bébé malade. Sa mère avait lavé ses linges, puis jeté l'eau dans une fosse, juste à côté du puits. La fosse fuyait."],
+  ["fin", "Les autorités ont pourtant refusé d'y croire, et John Snow est mort quelques années plus tard sans avoir convaincu. Et toi, ton verre d'eau… est-ce que tu sais vraiment d'où il vient ?"]
+ ]
+}

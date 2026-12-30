@@ -1,367 +1,501 @@
-"""Le piège de Thucydide (géopolitique, histoire). python3 pixel_scene.py check | render muet.mp4"""
+"""Londres 1854 : la fontaine qui tuait (essai couleur du 30/12). python3 pixel_scene.py check | render muet.mp4"""
 import os, sys, math, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pixel'))
 from base import *
 from decors import *
 from fx import *
+
 lerp = lambda a, b, u: a+(b-a)*u
-def since(t, p, w, off=0):
-    """Secondes écoulées depuis le mot : ce qui s'affiche suit la voix."""
-    return t-A(p, w, off)
+def since(t, p, w=None, off=0): return t-A(p, w, off)
 def titles(o, t, *seq):
-    """(instant, ligne...) : le titre change avec la phrase, l'image reste."""
     cur = [s for s in seq if t >= s[0]] or [seq[0]]
     s = cur[-1]; title(o, max(0, t-s[0])+.01, *s[1:], size=72)
-def dark(img, t, floor=None, glow=.6, speed=40, top=(14,32,74)):
-    """Salle sombre : faisceau, traînées, sol."""
-    vgrad(img, [(0, top), (.55, (7,15,38)), (1, (3,7,18))]); spotlight(img, 108, 40, 108, strength=glow); streaks(img, t, speed=speed)
+
+SKIN = (236,190,150); SICK = (96,150,235); BRICK = (150,66,52); BRICK2 = (104,44,48); SLATE = (52,46,72)
+LAMP = (255,206,110); WOOD = (130,84,46); WOOD2 = (88,56,34); GREEN = (120,190,90); WATER = (80,190,210)
+RED = (232,62,62); CREAM = (240,222,180); GOLD = (232,180,60); IRON = (60,88,80); IRON2 = (96,132,118); DARK = (16,12,26)
+
+# ---------- éléments ----------
+def house(d, x, y, w, h, col, seed, lit=1.0, t=0, roof=SLATE):
+    """y = sol. lit : part des fenêtres allumées."""
+    r = random.Random(seed)
+    d.rectangle([x, y-h, x+w, y], fill=col, outline=DARK)
+    d.polygon([(x-2, y-h), (x+w/2, y-h-14), (x+w+2, y-h)], fill=roof, outline=DARK)
+    d.rectangle([x+w*.68, y-h-20, x+w*.68+6, y-h-6], fill=BRICK2, outline=DARK)
+    for j in range(int((h-22)//18)):
+        for i in range(int((w-6)//13)):
+            wx = x+5+i*13; wy = y-h+7+j*18; on = r.random() < lit
+            d.rectangle([wx, wy, wx+7, wy+10], fill=LAMP if on else (34,30,52), outline=DARK)
+            d.line([wx+3, wy, wx+3, wy+10], fill=DARK); d.line([wx, wy+4, wx+7, wy+4], fill=DARK)
+    d.rectangle([x+w/2-5, y-16, x+w/2+5, y], fill=WOOD2, outline=DARK)
+
+def folk(d, x, y, s=1.0, coat=(60,70,130), skin=SKIN, t=0, walk=False, hat=True, dress=False, sad=False):
+    """Personnage du XIXe siècle ; y = sol."""
+    st = math.sin(t*7+x*.3) if walk else 0; bob = abs(st)*1.2*s if walk else math.sin(t*2+x)*.5
+    P = lambda dx, dy: (x+dx*s, y+dy*s-bob)
+    for sd in (-1, 1):
+        d.line([P(sd*3, -14), (x+(sd*3+sd*st*5)*s, y)], fill=DARK, width=max(2, int(3*s)))
+    if dress: d.polygon([P(-5,-28), P(5,-28), P(11,-5), P(-11,-5)], fill=coat, outline=DARK)
+    else: d.polygon([P(-7,-28), P(7,-28), P(8,-11), P(-8,-11)], fill=coat, outline=DARK)
+    for sd in (-1, 1): d.line([P(sd*6, -26), P(sd*(10+st*2*sd), -16)], fill=coat, width=max(2, int(3*s)))
+    d.ellipse([*P(-6,-41), *P(6,-29)], fill=skin, outline=DARK)
+    d.point(P(-2,-36), fill=DARK); d.point(P(3,-36), fill=DARK)
+    if sad: d.line([*P(-2,-31), *P(3,-32)], fill=DARK)
+    if hat:
+        d.rectangle([*P(-8,-42), *P(8,-40)], fill=DARK)
+        d.rectangle([*P(-5,-50 if not dress else -46), *P(5,-41)], fill=DARK if not dress else coat, outline=DARK)
+
+def pump(d, x, y, s=1.0, t=0, handle=1.0, flow=True):
+    """Pompe à eau en fonte ; y = sol. handle < 1 : la poignée se détache et tombe."""
+    P = lambda dx, dy: (x+dx*s, y+dy*s)
+    d.rectangle([*P(-22,-6), *P(22,0)], fill=(90,84,104), outline=DARK)
+    d.rectangle([*P(-11,-72), *P(11,-6)], fill=IRON, outline=DARK)
+    d.rectangle([*P(-6,-70), *P(-2,-8)], fill=IRON2)
+    for yy in (-72,-54,-16): d.rectangle([*P(-14,yy), *P(14,yy+6)], fill=IRON2, outline=DARK)
+    d.ellipse([*P(-12,-86), *P(12,-68)], fill=IRON, outline=DARK); d.ellipse([*P(-4,-94), *P(4,-84)], fill=GOLD, outline=DARK)
+    d.polygon([P(-11,-48), P(-30,-46), P(-30,-38), P(-24,-38), P(-24,-42), P(-11,-42)], fill=IRON2, outline=DARK)
+    if handle >= 1: hx, hy, an = 11, -62, -.55+.18*math.sin(t*4)*flow
+    else:
+        u = 1-handle; hx, hy, an = 11+30*u, -62+56*u*u, -.55+2.4*u
+    ex, ey = hx+34*math.cos(an), hy+34*math.sin(an)
+    d.line([P(hx,hy), P(ex,ey)], fill=DARK, width=int(8*s)); d.line([P(hx,hy), P(ex,ey)], fill=GOLD, width=int(4*s))
+    d.ellipse([*P(ex-4,ey-4), *P(ex+4,ey+4)], fill=GOLD, outline=DARK)
+    if flow:
+        for k in range(12):
+            u = (t*1.8+k/12) % 1
+            d.rectangle([*P(-28-u*5,-37+u*u*34), *P(-26-u*5,-33+u*u*34)], fill=WATER if k % 3 else WHITE)
+
+def glass(d, x, y, s=1.0, t=0, level=.8, col=WATER):
+    P = lambda dx, dy: (x+dx*s, y+dy*s)
+    top = -40*level
+    d.polygon([P(-11,top), P(11,top), P(9,0), P(-9,0)], fill=col)
+    d.line([*P(-11,top+math.sin(t*3)), *P(11,top-math.sin(t*3))], fill=WHITE)
+    d.line([P(-14,-44), P(-10,2), P(10,2), P(14,-44)], fill=WHITE, width=2)
+    d.line([*P(-9,-36), *P(-7,-8)], fill=WHITE)
+
+def sky(img, top, mid, low, y1=300):
+    vgrad(img, [(0, top), (.6, mid), (1, low)], 0, y1)
+
+def ground(d, y, col=(58,48,64), line=(92,78,96)):
+    d.rectangle([0, y, W, H], fill=col); d.line([0, y, W, y], fill=line)
+    r = random.Random(4)
+    for i in range(260):
+        xx = r.randrange(W); yy = r.randrange(y+3, H); d.line([xx, yy, xx+3+(yy-y)//14, yy], fill=line)
+
+def street(img, t, lit=.7, night=True, gy=300):
+    if night: sky(img, (28,10,56), (112,40,92), (236,120,76), gy)
+    else: sky(img, (60,120,190), (150,180,200), (240,200,130), gy)
     d = ImageDraw.Draw(img)
-    if floor:
-        d.rectangle([0, floor, W, H], fill=(6,12,28)); d.line([0, floor, W, floor], fill=(40,74,140))
-        for k in range(-6, 7): d.line([108+k*14, floor, 108+k*44, H], fill=(16,32,66))
+    if night: stars(d, t, 110); moon(d, 176, 82, 15, (255,232,190))
+    for i, (x, w, h, c) in enumerate(((-12,58,132,BRICK2), (44,46,100,(86,66,104)), (128,44,112,(120,70,60)), (170,56,144,BRICK))):
+        house(d, x, gy-22, w, h, c, 30+i, lit, t)
+    ground(d, gy-22)
     return d
-def box(img, shape, ramp=RAMP_BLUE, b=6): shaded(img, shape, ramp, bevel=b)
-def rect(img, x0, y0, x1, y1, ramp=RAMP_BLUE, b=5, r=3):
-    shaded(img, lambda d: d.rounded_rectangle([x0, y0, x1, y1], r, fill=255), ramp, bevel=b)
-def poly(img, pts, ramp=RAMP_BLUE, b=6): shaded(img, lambda d: d.polygon(pts, fill=255), ramp, bevel=b)
-def tube(img, a, b, r, ramp=RAMP_BLUE): shaded(img, lambda d: capsule(d, a, b, r), ramp, bevel=max(1.5, r*.7))
-def cross(d, x, y, r, col=WHITE, w=3):
-    d.line([x-r, y-r, x+r, y+r], fill=col, width=w); d.line([x-r, y+r, x+r, y-r], fill=col, width=w)
-import numpy as np
-# ---------- décors du sujet ----------
-def helmet(img, x, y, s=1.0, ramp=RAMP_BLUE, crest=RAMP_ICE):
-    """Casque grec de face ; y = bas du casque."""
-    P = lambda dx, dy: (x+dx*s, y+dy*s)
-    poly(img, [P(-30,-62), P(-26,-86), P(-8,-100), P(16,-98), P(34,-80), P(40,-50), P(28,-52), P(20,-76), P(0,-84), P(-18,-74)], crest, 5*s)
-    poly(img, [P(-30,0), P(-36,-42), P(-30,-66), P(-14,-80), P(14,-80), P(30,-66), P(36,-42), P(30,0), P(12,6), P(6,-22), P(-6,-22), P(-12,6)], ramp, 12*s)
-    d = ImageDraw.Draw(img)
-    d.polygon([P(-24,-44), P(-6,-38), P(-6,-30), P(-20,-32)], fill=INK); d.polygon([P(24,-44), P(6,-38), P(6,-30), P(20,-32)], fill=INK)
-    d.line([*P(0,-70), *P(0,-28)], fill=(226,240,255), width=max(1, int(2*s)))
-def soldier(img, x, y, s=1.0, t=0, rise=1.0):
-    d = ImageDraw.Draw(img); person(d, x, y, s, rim=ICE)
-    d.line([x+9*s, y+2, x+9*s, y-46*s], fill=ICE, width=1); d.polygon([(x+6*s, y-46*s), (x+9*s, y-54*s), (x+12*s, y-46*s)], fill=WHITE)
-    sphere(img, x-4*s, y-16*s, 8*s, RAMP_BLUE)
-def trireme(img, x, y, s=1.0, t=0):
-    P = lambda dx, dy: (x+dx*s, y+dy*s+math.sin(t*1.8+x)*1.5)
-    poly(img, [P(-30,-8), P(26,-8), P(40,-14), P(30,4), P(-24,4), P(-36,-18)], RAMP_BLUE, 4)
-    d = ImageDraw.Draw(img); d.line([*P(-2,-8), *P(-2,-44)], fill=ICE, width=1)
-    poly(img, [P(-20,-42), P(16,-42), P(12,-18), P(-16,-18)], RAMP_ICE, 5)
-    d = ImageDraw.Draw(img)
-    for k in range(6): d.line([*P(-20+k*8, 2), *P(-26+k*8+math.sin(t*4)*3, 12)], fill=ICE)
-def warship(img, x, y, s=1.0, ramp=RAMP_BLUE):
-    P = lambda dx, dy: (x+dx*s, y+dy*s)
-    poly(img, [P(-44,-10), P(46,-10), P(36,6), P(-38,6)], ramp, 4)
-    rect(img, *P(-16,-22), *P(14,-10), RAMP_ICE, 3); rect(img, *P(-6,-34), *P(4,-22), RAMP_DARK, 2)
-    d = ImageDraw.Draw(img); d.line([*P(-36,-14), *P(-20,-14)], fill=WHITE); d.line([*P(20,-14), *P(38,-18)], fill=WHITE); d.line([*P(-1,-34), *P(-1,-48)], fill=ICE)
-def scales(img, tilt, left, right):
-    """Balance ; tilt > 0 : le plateau gauche monte."""
-    tube(img, (108, 214), (108, 338), 4, RAMP_ICE); poly(img, [(84,352),(108,330),(132,352)], RAMP_DARK, 5)
-    a = tilt*.3; l = (108-64*math.cos(a), 214-64*math.sin(a)); r = (108+64*math.cos(a), 214+64*math.sin(a))
-    tube(img, l, r, 3.5, RAMP_ICE); sphere(img, 108, 214, 8, RAMP_ICE)
-    for (x, y), fn in ((l, left), (r, right)):
-        d = ImageDraw.Draw(img); d.line([x, y, x-22, y+52], fill=ICE); d.line([x, y, x+22, y+52], fill=ICE)
-        rect(img, x-26, y+52, x+26, y+59, RAMP_BLUE, 3); fn(img, x, y+52)
-def column(img, x, y, h, broken=0.0):
-    rect(img, x-12, y-6, x+12, y, RAMP_DARK, 3); top = y-h*(1-.45*broken)
-    rect(img, x-8, top, x+8, y-6, RAMP_BLUE, 5)
-    d = ImageDraw.Draw(img)
-    for k in (-4, 0, 4): d.line([x+k, top+3, x+k, y-9], fill=(20,40,88))
-    if broken < .2: rect(img, x-13, top-8, x+13, top, RAMP_ICE, 3)
-    else: d.polygon([(x-8,top),(x-2,top-7),(x+2,top-1),(x+8,top-6),(x+8,top+2),(x-8,top+2)], fill=(62,108,188))
-def trap(img, x, y, r, open_=1.0):
-    """Piège à mâchoires vu de face."""
-    h = r*.75*clamp(open_)+4
-    for sy in (-1, 1):
-        pts = [(x+math.cos(a)*r, y+sy*math.sin(a)*h) for a in np.linspace(0, math.pi, 24)]
-        for p, q in zip(pts, pts[1:]): tube(img, p, q, 4, RAMP_ICE)
-        for k in range(1, 8):
-            px, py = pts[k*3]; poly(img, [(px-5, py), (px+5, py), (px, py-sy*14)], RAMP_ICE, 2)
-    for sx in (-1, 1): sphere(img, x+sx*r, y, 9, RAMP_BLUE)
-    rect(img, x-20, y-4, x+20, y+4, RAMP_DARK, 3)
-def flagdisc(img, x, y, r, stars_, t):
-    """Disque « pays » : pas de drapeau exact, juste des étoiles ou des bandes."""
-    sphere(img, x, y, r, RAMP_BLUE); d = ImageDraw.Draw(img)
-    def star(cx, cy, q):
-        d.polygon([(cx+math.sin(k*math.pi/5)*(q if k % 2 == 0 else q*.45), cy-math.cos(k*math.pi/5)*(q if k % 2 == 0 else q*.45)) for k in range(10)], fill=WHITE)
-    if stars_ == 'cn':
-        star(x-r*.3, y-r*.2, r*.3)
-        for dx, dy in ((.15,-.5),(.34,-.28),(.34,0),(.15,.22)): star(x+dx*r, y+dy*r, r*.1)
-    else:
-        for k in (-1, 1, 3):
-            yy = y+k*r*.18; w = math.sqrt(max(0, r*r-(yy-y)**2))*.9; d.line([x-w, yy, x+w, yy], fill=(226,240,255), width=2)
-        for i in range(3):
-            for j in range(2): star(x-r*.42+i*r*.26, y-r*.46+j*r*.24, r*.09)
 
-GRE = (22.6, 37.9); SPA = (22.43, 37.07); ATH = (23.73, 37.98)
-def greece(img, a, dur, fill=(30,62,124), zoom=(46, 54)):
-    cam = camlerp((23.2, 38.2, zoom[0]), (23.2, 37.9, zoom[1]), a/dur)
-    return draw_map(img, cam, fills={'Greece': fill}), cam
+def lamp(d, x, y, t):
+    d.line([x, y, x, y-70], fill=DARK, width=3)
+    r = 9+math.sin(t*5+x)
+    d.ellipse([x-r, y-78-r, x+r, y-78+r], outline=(255,190,90))
+    d.rectangle([x-4, y-84, x+4, y-72], fill=LAMP, outline=DARK)
 
-# ---------- scènes ----------
+# ---------- 1. accroche ----------
 @shot(0)
-def hook(img, t, a, dur):
-    q = since(t, 'p0', 'question', -.2); pg = since(t, 'p0', 'piege', -.3)
-    d = dark(img, t, floor=340, glow=.6, speed=80)
-    if pg < 0:
-        sh = math.sin(t*20)*1.2 if a < 4 else 0
-        flagdisc(img, 56+sh, 270, 40, 'cn', t); flagdisc(img, 160-sh, 270, 40, 'us', t)
-        d = ImageDraw.Draw(img); pts = [(108,224),(100,252),(115,268),(102,294),(112,320)]
-        d.line(pts, fill=WHITE if int(t*6) % 2 else ICE, width=3)
-    else:
-        trap(img, 108, 268, 74, 1)
+def hook(img, t, lt, dur):
+    k = since(t,'hook','bleus'); m = since(t,'hook','boivent'); d = street(img, t, .65)
+    lamp(d, 24, 318, t); lamp(d, 196, 318, t)
+    pump(d, 148, 322, 1.25, t)
+    u = ease(since(t,'hook','deviennent')/2.2)
+    drink = ease(m/.8)
+    folk(d, 74, 330, 2.1, (70,120,110), mix(SKIN, SICK, u), t, sad=u > .5)
+    gx = lerp(104, 88, drink); gyy = lerp(300, 262, drink)
+    glass(d, gx, gyy, .62, t, .8)
+    if k > 0:
+        for i in range(9):
+            q = (t*.35+i/9) % 1; x = 40+i*8+math.sin(t+i)*4
+            d.line([x, 250-q*90, x, 254-q*90], fill=(120,170,240))
     def ov(o):
-        if t < A('p0', 'en', -.2):
-            o.punch([('CHINE - USA', 140, False), ('LA GUERRE', 180, True), ('?', 210, False)], a+.5, y=150)
-            o.tag('CHINE', full((56, 310)), (260, 1640), a-.6); o.tag('ÉTATS-UNIS', full((160, 310)), (810, 1640), a-.6)
+        if k < 0: o.punch([('LONDRES', 120, False), ('1854', 180, True)], t+.3, y=150)
+        elif m < 0: o.punch([('DES GENS', 96, False), ('DEVIENNENT BLEUS', 100, True)], k+.05, y=180)
         else:
-            titles(o, t, (A('p0', 'en', -.2), "*Mai* 2026"), (q if q < 0 else A('p0', 'question', -.2), "La *question* à Trump"), (A('p0', 'et', -.2), "Un *piège* très ancien"))
-            if pg < 0:
-                o.card('PÉKIN', 'MAI 2026', 540, 480, since(t, 'p0', 'mai', -.2))
-                o.tag('CHINE', full((56, 310)), (260, 1640), 9); o.tag('ÉTATS-UNIS', full((160, 310)), (810, 1640), 9)
-            else: o.card('VIEUX DE', '2 400 ANS', 540, 480, since(t, 'p0', '2400', -.2))
+            o.punch([('ET ILS EN', 100, False), ('REDEMANDENT', 130, True)], m+.05, y=180)
+            if since(t,'hook','délicieux') > 0: o.card(None, 'ILS TROUVENT ÇA DÉLICIEUX', 540, 1590, since(t,'hook','délicieux'), fill=(150,40,80), size=50)
     return ov
 
-@shot(A('p1'))
-def thucy(img, t, a, dur):
-    gr = since(t, 'p1', 'qui', -.2)
-    if gr < 0:
-        d = dark(img, t, floor=344, glow=.7, speed=20)
-        helmet(img, 108, 324, 1.35)
+# ---------- 2. Soho ----------
+@shot(A('soho'))
+def soho(img, t, lt, dur):
+    b = since(t,'soho','bombe'); e = since(t,'soho','égouts')
+    d = street(img, t, .8, night=False)
+    for i, (x0, sp, c, dr) in enumerate(((10,16,(150,60,70),True), (70,-12,(50,80,120),False), (120,20,(90,110,70),False), (180,-18,(160,110,50),True), (40,-24,(70,60,100),False))):
+        folk(d, (x0+sp*lt) % 250-16, 318+(i % 3)*9, 1.0, c, SKIN, t, True, dress=dr)
+    # charrette
+    cx = 250-((lt*22) % 320); d.rectangle([cx-22, 328, cx+22, 342], fill=WOOD, outline=DARK)
+    for wx in (cx-14, cx+14):
+        d.ellipse([wx-9, 338, wx+9, 356], outline=DARK, width=3); a = lt*5; d.line([wx-8*math.cos(a), 347-8*math.sin(a), wx+8*math.cos(a), 347+8*math.sin(a)], fill=DARK)
+    if e > 0:
+        lv = ease(e/2)
+        d.ellipse([108-70*lv, 362-9*lv, 108+70*lv, 362+9*lv], fill=(96,120,50))
+        for i in range(10):
+            q = (t*.8+i/10) % 1; x = 50+i*13; d.ellipse([x-2, 362-q*22*lv-2, x+2, 362-q*22*lv+2], outline=GREEN)
+    if b > 0:
+        cyc = (t*1.4) % 1
+        for k in range(3):
+            r = ((cyc+k/3) % 1)*78; d.ellipse([108-r, 370-r*.25, 108+r, 370+r*.25], outline=RED)
+    def ov(o):
+        titles(o, t, (A('soho'), 'LONDRES, *1854*'), (A('soho','dans'), 'LE QUARTIER DE *SOHO*'), (A('soho','personne'), 'PERSONNE NE *SAIT*'))
+        if since(t,'soho','entassées') > 0 and b < 0:
+            o.card('FAMILLES', 'ENTASSÉES', 540, 520, since(t,'soho','entassées'), fill=(96,50,110))
+        if b > 0: o.card(None, 'UNE BOMBE SOUS LEURS PIEDS', 540, 520, b, fill=(190,40,50), size=52)
+    return ov
+
+# ---------- 3. les chiffres ----------
+DAYS = [(31,56), (1,143), (2,116)]
+@shot(A('chiffres'))
+def chiffres(img, t, lt, dur):
+    vgrad(img, [(0, (50,12,44)), (.6, (26,14,48)), (1, (10,8,24))], 0, H); d = ImageDraw.Draw(img)
+    for y in range(120, 300, 30): d.line([16, y, 204, y], fill=(78,40,76))
+    d.line([16, 300, 204, 300], fill=CREAM, width=2)
+    k1 = since(t,'chiffres','56'); k2 = since(t,'chiffres','143'); k3 = since(t,'chiffres','dix')
+    ks = [k1, k2, k2-1.1]; vals = []
+    for i, ((day, v), k) in enumerate(zip(DAYS, ks)):
+        x = 30+i*56; u = ease(k/1.2); h = v*1.12*u; vals.append((x, h, int(v*u), k))
+        if h > 8:
+            col = (GOLD, RED, (232,120,60))[i]
+            d.rectangle([x, 300-h, x+36, 299], fill=col, outline=DARK)
+            d.rectangle([x+3, 300-h+3, x+9, 297], fill=mix(col, WHITE, .35))
+    if k3 > 0:
+        for i in range(int(min(1, k3/3)*14)):
+            x = 14+i*14; folk(d, x+(k3-i*.2)*9 if i > 8 else x, 362, .62, (90,80,120), (200,180,190), t, i > 8, dress=i % 3 == 0)
+    def ov(o):
+        titles(o, t, (A('chiffres'), 'NOUVEAUX *MALADES*'), (A('chiffres','dix'), 'EN *DIX JOURS*'))
+        for i, (x, h, n, k) in enumerate(vals):
+            cx = (x+18)*K
+            if k > 0:
+                o.pix(str(n), cx, (300-h)*K-50, 9, WHITE, k)
+                o.pix(('31 AOÛT', '1 SEPT', '2 SEPT')[i].replace('Û', 'U'), cx, 1545, 5, CREAM, k)
+        if k3 > 0: o.card('FRAPPÉS À MORT', 'PLUS DE %d' % int(500*ease(k3/1.6)), 540, 470, k3, fill=(190,40,50), size=80)
+    return ov
+
+# ---------- 4. l'air ----------
+@shot(A('miasme'))
+def miasme(img, t, lt, dur):
+    od = since(t,'miasme','odeurs'); f = since(t,'miasme','ferme'); v = since(t,'miasme','verres')
+    d = street(img, t, max(.05, .9-.85*ease(f/2)) if f > 0 else .9, night=False)
+    for x, c in ((40,(30,30,46)), (90,(54,40,30))):
+        folk(d, x, 340, 1.7, c, SKIN, t)
+    if v < 0: pump(d, 168, 342, .9, t)
     else:
-        d = dark(img, t, floor=None, glow=.4, speed=15)
-        rect(img, 26, 190, 160, 356, RAMP_ICE, 5, 4)
-        for x in (20, 166): rect(img, x-6, 184, x+6, 362, RAMP_BLUE, 4, 6)
-        d = ImageDraw.Draw(img); n = int(min(gr*3.2, 13))
-        for k in range(n):
-            y = 204+k*11; w = 110 if k % 4 != 3 else 70; d.line([36, y, 36+w, y], fill=(36,70,140), width=2)
-        k = min(int(gr*3.2), 12); pen_hand(img, 40+((gr*3.2) % 1)*104, 204+k*11, .85)
+        pump(d, 168, 342, .9, t); folk(d, 140, 346, 1.5, (130,60,80), SKIN, t, dress=True); glass(d, 122, 318, .55, t, min(1, .15+v*.35))
+    # brume verte
+    a = np.array(img).astype(float); yy, xx = np.mgrid[0:H, 0:W]
+    amp = ease(since(t,'miasme','lair')/1.5) if since(t,'miasme','lair') > 0 else .15
+    fog = np.sin(xx*.045+t*.9+np.sin(yy*.03))+np.sin(yy*.06-t*.6+xx*.02)
+    band_ = np.clip(1-np.abs(yy-215)/90, 0, 1)
+    q = (np.floor(np.clip(fog*.35+.45, 0, 1)*band_*amp*4+BAYER[yy % 4, xx % 4])/4)[..., None]*.75
+    img.paste(Image.fromarray((a*(1-q)+np.array((150,196,80.))*q).clip(0,255).astype(np.uint8)))
     def ov(o):
-        titles(o, t, (A('p1'), "*Thucydide*"), (A('p1', 'cest', -.2), "Un *général* grec"), (A('p1', 'qui', -.2), "Il *raconte* la guerre"), (A('p1', 'deux', -.3), "Deux *cités*"))
-        o.card('', 'SPARTE', 280, 540, since(t, 'p1', 'sparte', -.2)); o.card('', 'ATHÈNES', 800, 540, since(t, 'p1', 'athenes', -.2))
+        titles(o, t, (A('miasme'), 'LES SAVANTS SONT *SÛRS*'.replace('Û','U')), (A('miasme','maladie'), 'ÇA VIENT DE *L\'AIR*'), (A('miasme','verres')-.8, 'ET ON CONTINUE DE *BOIRE*'))
+        if od > 0 and f < 0: o.card(None, 'MAUVAISES ODEURS', 540, 520, od, fill=(80,120,40))
+        if f > 0 and v < -.8: o.card(None, 'FENÊTRES FERMÉES', 540, 520, f, fill=(96,50,110))
     return ov
 
-@shot(A('p2'))
-def face(img, t, a, dur):
-    ath = since(t, 'p2', 'athenes', -.3)
-    if ath < 0:
-        d, cam = greece(img, a, dur); p = cam(*SPA); pin(d, p[0], p[1], t, WHITE)
-        arm = since(t, 'p2', 'armee', -.2)
-        rect(img, 20, 300, 196, 372, RAMP_DARK, 8, 8)
-        for i in range(6):
-            if arm > -.2 and arm-i*.18 > -.2: soldier(img, 40+i*27, 362, 1.25, t)
+# ---------- 5. John Snow ----------
+@shot(A('snow'))
+def snow(img, t, lt, dur):
+    m = since(t,'snow','examine'); p = since(t,'snow','preuve'); e = 0
+    vgrad(img, [(0, (46,26,40)), (1, (20,12,22))], 0, H); d = ImageDraw.Draw(img)
+    for x in range(0, W, 18): d.line([x, 0, x, 296], fill=(58,32,46))
+    d.rectangle([14, 92, 86, 178], fill=(30,40,90), outline=WOOD, width=3); d.line([50, 92, 50, 178], fill=WOOD, width=2); moon(d, 68, 114, 8)
+    spotlight(img, 150, 8, 70, (230,170,80), .5, 110, 300); d = ImageDraw.Draw(img)
+    folk(d, 60, 344, 3.0, (44,52,96), SKIN, t, hat=False)
+    d.pieslice([41, 221, 79, 246], 180, 360, fill=(90,56,36))
+    for ex in (52, 68): d.ellipse([ex-6, 230, ex+6, 241], outline=DARK)
+    d.line([58, 235, 62, 235], fill=DARK)
+    d.rectangle([0, 300, W, 316], fill=WOOD, outline=DARK); d.rectangle([0, 316, W, H], fill=WOOD2)
+    d.line([186, 300, 186, 252], fill=GOLD, width=3); d.polygon([(170,252), (202,252), (194,234), (178,234)], fill=(70,150,110), outline=DARK)
+    d.ellipse([180, 248, 192, 260], fill=LAMP)
+    for i in range(3):
+        d.rectangle([96+i*4, 292-i*7, 130+i*4, 298-i*7], fill=(CREAM, (150,60,60), (60,100,110))[i], outline=DARK)
+    if p < 0: glass(d, 150, 300, 1.0, t, .85, (130,200,220))
+    if m > 0 and p < 0:
+        lx = 150+math.sin(m*1.3)*14; ly = 262+math.cos(m*1.7)*9
+        d.ellipse([lx-30, ly-30, lx+30, ly+30], fill=(176,226,232), outline=GOLD, width=4)
+        r = random.Random(3)
+        for i in range(7):
+            x = lx+r.uniform(-18,18)+math.sin(t*1.5+i)*3; y = ly+r.uniform(-18,18)+math.cos(t*1.2+i)*3
+            d.ellipse([x-1, y-1, x+1, y+1], fill=(130,170,180))
+        d.line([lx+21, ly+21, lx+38, ly+40], fill=WOOD, width=6)
+    if p > 0:
+        for i in range(int(min(1, p/1.6)*8)):
+            x = 98+(i % 4)*29; y = 232+(i//4)*34
+            d.rectangle([x, y, x+22, y+28], fill=CREAM, outline=DARK)
+            for k in range(4): d.line([x+3, y+6+k*5, x+19, y+6+k*5], fill=(120,100,90))
+            d.ellipse([x+14, y+18, x+19, y+23], fill=RED)
+    def ov(o):
+        titles(o, t, (A('snow'), 'JOHN *SNOW*'), (A('snow','soupçonne')-.6, 'IL SOUPÇONNE *L\'EAU*'), (A('snow','elle'), 'PRESQUE *PROPRE*...'), (A('snow','preuve')-.4, 'SA PREUVE : *LES MORTS*'))
+        if since(t,'snow','médecin') > 0 and m < 0: o.card(None, 'MÉDECIN À LONDRES', 540, 400+80, since(t,'snow','médecin'), fill=(44,80,130))
+    return ov
+
+# ---------- 6. la carte ----------
+PX, PY = 108, 236
+rn = random.Random(12)
+DOTS = []
+for i in range(130):
+    q = abs(rn.gauss(0, 34)); an = rn.random()*6.283
+    DOTS.append((PX+math.cos(an)*q, PY+math.sin(an)*q*1.05))
+DOTS = [(x, y) for x, y in DOTS if 14 < x < 202 and 118 < y < 350]
+@shot(A('carte'))
+def carte(img, t, lt, dur):
+    a1 = since(t,'carte','frapper'); p = since(t,'carte','point'); f = since(t,'carte','forme'); bs = since(t,'carte','fontaine')
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(60,44,36))
+    d.rectangle([6, 108, 209, 360], fill=CREAM, outline=DARK, width=2)
+    for y0, y1 in ((120,146), (158,190), (202,222), (250,276), (288,316), (328,350)):
+        for i, (x0, x1) in enumerate(((14,52), (64,96), (122,160), (172,201))):
+            d.rectangle([x0, y0, x1, y1], fill=(214,186,140), outline=(150,116,84))
+    d.line([8, PY, 207, PY], fill=(186,150,108), width=9)
+    if a1 > 0 and p < 1.5:
+        path = [(10,PY), (57,PY), (57,196), (116,196), (116,282), (168,282), (168,PY), (PX+14,PY)]
+        u = (a1*.18) % 1; n = len(path)-1; i = min(n-1, int(u*n)); q = u*n-i
+        x = lerp(path[i][0], path[i+1][0], q); y = lerp(path[i][1], path[i+1][1], q)
+        dashed(d, path[:i+1]+[(x, y)], (60,80,150), 1, 4, 3, 2)
+        folk(d, x, y+4, .75, (44,52,96), SKIN, t, True)
+    n = int(len(DOTS)*clamp(p/(dur-(A('carte','point')-A('carte'))-3.5))) if p > 0 else 0
+    for i, (x, y) in enumerate(DOTS[:n]):
+        d.ellipse([x-2, y-2, x+2, y+2], fill=RED, outline=(120,20,30))
+    if f > 0:
+        r = lerp(96, 44, ease(f/1.6))
+        d.ellipse([PX-r, PY-r, PX+r, PY+r], outline=(60,80,150), width=2)
+    if bs > 0:
+        rr = 9+(t*22) % 14; d.ellipse([PX-rr, PY-rr, PX+rr, PY+rr], outline=(40,90,220), width=2)
+    d.rectangle([PX-7, PY-9, PX+7, PY+7], fill=(40,90,220), outline=WHITE, width=2); d.line([PX+4, PY-9, PX+11, PY-15], fill=DARK, width=2)
+    def ov(o):
+        titles(o, t, (A('carte'), 'PORTE APRÈS *PORTE*'), (A('carte','point')-.3, 'UN MORT = UN *POINT*'), (A('carte','forme')-.3, 'UNE FORME *APPARAÎT*'), (A('carte','fontaine'), 'LA FONTAINE DE *BROAD STREET*'))
+        if bs > 0: o.tag('LA FONTAINE', (PX*K, PY*K), (880, 500), bs, fill=(40,90,220), fg=WHITE)
+        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1845-190, 4, CREAM, lt)
+    return ov
+
+# ---------- 7. l'hospice ----------
+@shot(A('asile'))
+def asile(img, t, lt, dur):
+    five = since(t,'asile','cinq',0); n = since(t,'asile','hospice'); r = since(t,'asile','raison'); pu = since(t,'asile','puits')
+    cinq2 = since(t,'asile','seulement')
+    vgrad(img, [(0, (20,44,70)), (1, (12,22,40))], 0, H); d = ImageDraw.Draw(img)
+    d.rectangle([20, 112, 196, 316], fill=(116,88,82), outline=DARK)
+    d.polygon([(14,112), (108,88), (202,112)], fill=SLATE, outline=DARK)
+    d.rectangle([28, 122, 188, 260], fill=(36,26,40))
+    shown = int(530*clamp(n/2.6)) if n > 0 else 0; dead = {41, 133, 250, 377, 468}
+    for i in range(shown):
+        x = 31+(i % 27)*6; y = 124+(i//27)*6.8
+        red = i in dead and cinq2 > -.6
+        col = RED if red else (240,206,140)
+        d.rectangle([x, y, x+2, y+1], fill=col); d.rectangle([x, y+2, x+2, y+4], fill=col)
+        if red: d.ellipse([x-3, y-3, x+5, y+7], outline=RED)
+    d.rectangle([96, 272, 120, 316], fill=WOOD2, outline=DARK)
+    d.rectangle([0, 316, W, H], fill=(52,44,58))
+    if pu > -1.2:
+        folk(d, 160, 352, 1.3, (110,100,70), SKIN, t)
+        d.ellipse([44, 330, 100, 346], fill=(110,100,110), outline=DARK); d.ellipse([52, 332, 92, 342], fill=WATER)
+        d.line([50, 338, 50, 296], fill=WOOD, width=3); d.line([94, 338, 94, 296], fill=WOOD, width=3); d.line([46, 296, 98, 296], fill=WOOD, width=4)
+        by = 320+math.sin(t*2)*8; d.line([72, 298, 72, by], fill=CREAM); d.rectangle([66, by, 78, by+9], fill=WOOD2, outline=DARK)
+    def ov(o):
+        titles(o, t, (A('asile'), 'QUELQUE CHOSE *CLOCHE*'), (A('asile','hospice'), 'UN HOSPICE, À *DEUX PAS*'), (A('asile','raison'), 'SON PROPRE *PUITS*'))
+        if n > 0: o.card('PAUVRES ENFERMÉS', str(shown), 320, 1590, n, fill=(96,50,110), size=72) if r < 0 else None
+        if cinq2 > -.6 and r < 0: o.card('MORTS', '5', 790, 1590, cinq2+.6, fill=(190,40,50), size=72)
+    return ov
+
+# ---------- 8. la brasserie ----------
+def barrel(d, x, y, s=1.0):
+    d.ellipse([x-14*s, y-36*s, x+14*s, y], fill=WOOD, outline=DARK)
+    for yy in (-28, -9): d.line([x-13*s, y+yy*s, x+13*s, y+yy*s], fill=(96,96,104), width=3)
+    d.line([x, y-35*s, x, y-1], fill=WOOD2)
+@shot(A('brasserie'))
+def brasserie(img, t, lt, dur):
+    z = since(t,'brasserie','aucun'); bi = since(t,'brasserie','bière')
+    vgrad(img, [(0, (70,36,20)), (1, (34,18,12))], 0, H); d = ImageDraw.Draw(img)
+    for y in range(100, 296, 14):
+        for x in range(-10+(y//14 % 2)*14, W, 28): d.rectangle([x, y, x+26, y+12], fill=(120,60,40))
+    for x, y in ((28,196), (58,196), (43,162), (170,196), (192,196)): barrel(d, x, y)
+    ground(d, 300, (60,42,32), (96,70,48))
+    for i, (x, c) in enumerate(((50,(150,110,60)), (108,(90,120,90)), (166,(140,70,60)))):
+        folk(d, x, 350, 2.0, c, SKIN, t, hat=i != 1)
+        lift = max(0, math.sin(t*2.4+i*2))*26 if bi > 0 else 0
+        mx, my = x+22, 318-lift
+        d.rectangle([mx-7, my-16, mx+7, my], fill=GOLD, outline=DARK); d.rectangle([mx-8, my-20, mx+8, my-15], fill=WHITE); d.arc([mx+4, my-13, mx+14, my-3], 270, 90, fill=CREAM, width=2)
+    def ov(o):
+        titles(o, t, (A('brasserie'), 'LA *BRASSERIE* VOISINE'), (A('brasserie','boivent'), 'ILS BOIVENT DE LA *BIÈRE*'))
+        if z > 0: o.card('OUVRIERS MORTS', '0', 540, 480, z, fill=(40,120,80), size=96)
+    return ov
+
+# ---------- 9. Hampstead ----------
+def bottle(d, x, y):
+    d.rectangle([x-7, y-20, x+7, y], fill=(60,150,110), outline=DARK); d.rectangle([x-3, y-30, x+3, y-20], fill=(60,150,110), outline=DARK)
+    d.rectangle([x-5, y-14, x+5, y-6], fill=CREAM)
+@shot(A('veuve'))
+def veuve(img, t, lt, dur):
+    loin = since(t,'veuve','loin'); me = since(t,'veuve','meurt'); go = since(t,'veuve','adorait'); li = since(t,'veuve','livrer')
+    sky(img, (80,140,200), (150,200,210), (232,226,180), 210); d = ImageDraw.Draw(img)
+    d.ellipse([-70, 150, 150, 300], fill=(92,150,90)); d.ellipse([90, 170, 320, 310], fill=(70,128,80))
+    d.rectangle([0, 214, W, H], fill=(84,132,74))
+    house(d, 140, 196, 52, 58, (170,100,80), 7, 1.0 if me < 0 else 0, t, (110,50,60))
+    house(d, 8, 350, 44, 62, BRICK2, 9, .8, t); pump(d, 76, 352, .7, t)
+    road = [(92,350), (150,330), (130,292), (70,276), (92,240), (166,206)]
+    d.line(road, fill=(186,150,108), width=9, joint='curve')
+    folk(d, 122, 200, 1.0, (120,70,130), SKIN if me < 0 else SICK, t, dress=True, sad=me > 0)
+    if go > 0:
+        u = clamp(go/max(1, (A('veuve','bouteilles')-A('veuve','adorait'))+.8)); n = len(road)-1; i = min(n-1, int(u*n)); q = u*n-i
+        x = lerp(road[i][0], road[i+1][0], q); y = lerp(road[i][1], road[i+1][1], q)
+        dashed(d, road[:i+1]+[(x, y)], RED, 1, 4, 3, 2)
+        d.rectangle([x-15, y-10, x+15, y], fill=WOOD, outline=DARK)
+        for wx in (x-10, x+10): d.ellipse([wx-5, y-3, wx+5, y+7], outline=DARK, width=2)
+        bottle(d, x-6, y-10); bottle(d, x+8, y-10)
+    def ov(o):
+        titles(o, t, (A('veuve'), 'UNE FEMME À *HAMPSTEAD*'), (A('veuve','meurt'), 'ELLE MEURT *AUSSI*'), (A('veuve','adorait'), 'ELLE *ADORAIT* CETTE EAU'), (A('veuve','livrer')-.4, 'LIVRÉE EN *BOUTEILLES*'))
+        if loin > 0 and go < 0: o.tag('LOIN DE SOHO', (166*K, 166*K), (640, 620), loin, fill=(40,90,60), fg=WHITE)
+        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1655, 4, CREAM, lt)
+    return ov
+
+# ---------- 10. la poignée ----------
+@shot(A('poignee'))
+def poignee(img, t, lt, dur):
+    meet = since(t,'poignee','présente'); doubt = since(t,'poignee','doutent'); off = since(t,'poignee','retirer'); no = since(t,'poignee','boire')
+    if off < -1.2:
+        vgrad(img, [(0, (50,30,30)), (1, (24,14,18))], 0, H); d = ImageDraw.Draw(img)
+        spotlight(img, 108, 24, 100, (230,180,100), .45, 90, 320); d = ImageDraw.Draw(img)
+        for i, x in enumerate((28, 76, 140, 188)):
+            folk(d, x, 300, 2.0, ((70,40,50), (40,60,70), (60,60,40), (50,40,70))[i], SKIN, t, hat=False)
+        d.rectangle([4, 262, 212, 278], fill=WOOD, outline=DARK); d.rectangle([12, 278, 204, 312], fill=WOOD2, outline=DARK)
+        d.rectangle([80, 252, 136, 264], fill=CREAM, outline=DARK)
+        for i in range(14): d.ellipse([88+(i*17) % 40, 254+(i*7) % 7, 90+(i*17) % 40, 256+(i*7) % 7], fill=RED)
+        folk(d, 108, 368, 2.2, (44,52,96), SKIN, t, hat=True)
+        def ov(o):
+            titles(o, t, (A('poignee'), '*7 SEPTEMBRE*'), (A('poignee','doutent'), 'ILS *DOUTENT*...'))
+            if doubt > 0:
+                for i, x in enumerate((140, 940)): o.pix('?', x, 1010, 16, GOLD, doubt)
+        return ov
+    d = street(img, t, .5)
+    pump(d, 100, 338, 1.9, t, handle=1-ease(off/.9) if off > 0 else 1, flow=off < .2)
+    if off < .9:
+        folk(d, 178, 344, 1.9, (40,60,70), SKIN, t)
     else:
-        night(img, t, bottom=(40,84,160), ymax=190); ocean(img, t, 262)
-        poly(img, [(-10,268),(30,236),(78,268)], RAMP_DARK, 8)
-        for k in range(4): column(img, 14+k*13, 250, 30)
-        for i, (x, y, key) in enumerate(((170,296,0),(92,322,1),(166,358,2),(52,372,3))):
-            u = since(t, 'p2', ('athenes', 'flotte', 'commerce', 'allies')[key], -.3)
-            if u > 0: trireme(img, x+(1-ease(u/1.0))*130, y, .7+y/900, t)
+        folk(d, 186, 344, 1.9, (40,60,70), SKIN, t); d.line([170, 296, 178, 262], fill=GOLD, width=5)
+    if no > 0:
+        d.line([66, 232, 140, 308], fill=RED, width=7); d.line([140, 232, 66, 308], fill=RED, width=7)
     def ov(o):
-        titles(o, t, (A('p2'), "*Sparte*, la puissance"), (A('p2', 'athenes', -.3), "*Athènes* monte"))
-        if ath < 0: o.card('PUISSANCE INSTALLÉE', 'SPARTE', 540, 470, a-.4)
-        else:
-            o.pix('FLOTTE', 540, 430, 9, WHITE, since(t, 'p2', 'flotte', -.2)); o.pix('COMMERCE', 540, 540, 9, ICE, since(t, 'p2', 'commerce', -.2)); o.pix('ALLIÉS', 540, 650, 9, WHITE, since(t, 'p2', 'allies', -.2))
+        titles(o, t, (A('poignee','retirer')-1.2, '*DÈS LE LENDEMAIN*'), (A('poignee','poignée'), 'PLUS DE *POIGNÉE*'))
+        if no > 0: o.card(None, 'PERSONNE NE PEUT BOIRE', 540, 1590, no, fill=(190,40,50), size=50)
     return ov
 
-@shot(A('p3'))
-def balance(img, t, a, dur):
-    up = since(t, 'p3', 'grandit', -.3); fear = since(t, 'p3', 'peur', -.3); war = since(t, 'p3', 'eclater', -.2)
-    d = dark(img, t, floor=352, glow=.55, speed=30)
-    tilt = -1+2*ease(up/1.6) if up > 0 else -1
-    sh = math.sin(t*26)*2 if fear > 0 else 0
-    scales(img, tilt, lambda im, x, y: helmet(im, x, y, .42, RAMP_ICE, RAMP_BLUE), lambda im, x, y: helmet(im, x+sh, y, .5, RAMP_BLUE, RAMP_DARK))
-    d = ImageDraw.Draw(img)
-    if war > 0:
-        for k in range(16):
-            an = k/16*6.283; r0 = 14+((war*50+k*7) % 22); d.line([108+math.cos(an)*r0, 214+math.sin(an)*r0, 108+math.cos(an)*(r0+14), 214+math.sin(an)*(r0+14)], fill=WHITE, width=2)
+# ---------- 11. la courbe ----------
+CURVE = [1,1,8,56,143,116,54,46,36,20,28,12,11,5,5,1]     # nouveaux cas du 28 août au 12 septembre (tableau de Snow)
+@shot(A('courbe'))
+def courbe(img, t, lt, dur):
+    fx_ = since(t,'courbe','faux'); ba = since(t,'courbe','baissait'); fu = since(t,'courbe','fui'); tot = since(t,'courbe','total')
+    vgrad(img, [(0, (12,40,56)), (1, (8,16,30))], 0, H); d = ImageDraw.Draw(img)
+    for y in range(130, 300, 30): d.line([14, y, 204, y], fill=(30,70,86))
+    d.line([14, 300, 204, 300], fill=CREAM, width=2)
+    pts = [(18+i*12, 300-v*1.12) for i, v in enumerate(CURVE)]
+    u = clamp(lt/3.5)*(len(pts)-1)
+    for i in range(len(pts)):
+        if i <= u:
+            x, y = pts[i]; col = (80,200,160) if i > 11 else RED if 3 <= i <= 5 else GOLD
+            d.rectangle([x-4, y, x+4, 299], fill=col, outline=DARK)
+    hx = pts[11][0]
+    if since(t,'courbe','geste') > 0:
+        dashed(d, [(hx, 108), (hx, 298)], WHITE, ease(since(t,'courbe','geste')/.8), 5, 4, 2)
+    if ba > 0:
+        q = ease(ba/1.4); x0, y0 = 74, 136; x1, y1 = lerp(74, hx-4, q), lerp(136, 268, q)
+        d.line([x0, y0, x1, y1], fill=WHITE, width=4)
+        if q > .9: d.polygon([(x1+2, y1+6), (x1-10, y1-1), (x1+2, y1-10)], fill=WHITE)
+    if fu > 0:
+        for i in range(8):
+            x = 150-((fu*26+i*30) % 190); folk(d, x, 362, .75, (110,90,130), SKIN, t, True, dress=i % 3 == 0)
     def ov(o):
-        titles(o, t, (A('p3'), "La *vraie cause*"), (A('p3', 'athenes', -.2), "Athènes *grandit*"), (A('p3', 'et', -.2), "Sparte a *peur*"), (A('p3', 'a', -.2), "La *méfiance*"))
-        o.pix('ATHÈNES', 220, 1600-0, 6, ICE, a-.4); o.pix('SPARTE', 860, 1600, 6, WHITE, a-.4)
-        o.punch([('GUERRE', 220, True)], war, y=520)
+        titles(o, t, (A('courbe'), 'LA *LÉGENDE*'), (A('courbe','faux'), 'C\'EST *FAUX*'), (A('courbe','habitants')-.4, 'LES GENS AVAIENT *FUI*'), (A('courbe','total'), 'LE *BILAN*'))
+        if since(t,'courbe','geste') > 0 and tot < 0: o.pix('POIGNÉE RETIRÉE', 760, 500, 5, WHITE, since(t,'courbe','geste'))
+        o.pix('31 AOUT', 270, 1545, 5, CREAM, lt); o.pix('8 SEPT', hx*K, 1545, 5, CREAM, since(t,'courbe','geste'))
+        if tot > 0: o.card('MORTS', 'PLUS DE %d' % int(600*ease(tot/1.5)), 660, 640, tot, fill=(190,40,50), size=72)
     return ov
 
-@shot(A('p4'))
-def ruines(img, t, a, dur):
-    lose = since(t, 'p4', 'perd', -.3); ep = since(t, 'p4', 'epuisee', -.3); all_ = since(t, 'p4', 'toute', -.3)
-    night(img, t, bottom=(26,52,108), ymax=230)
-    poly(img, [(-10,330),(60,304),(150,318),(230,300),(230,390),(-10,390)], RAMP_DARK, 14)
-    br = (ease(lose/.8) if lose > 0 else 0, ease(ep/.8) if ep > 0 else 0, ease(all_/.8) if all_ > 0 else 0)
-    for i, x in enumerate((28, 60, 92, 124, 156, 188)):
-        column(img, x, 326+(i % 2)*8, 92, br[0] if i in (0, 3) else br[1] if i in (1, 4) else br[2])
-    for x in (44, 140):
-        if lose > 0: smoke(ImageDraw.Draw(img), x, 318, t+x, n=10, col=(80,104,160), rise=110, spread=24, size=10)
+# ---------- 12. la fosse ----------
+@shot(A('source'))
+def source(img, t, lt, dur):
+    pa = since(t,'source','pasteur'); be = since(t,'source','bébé'); li = since(t,'source','linges'); je = since(t,'source','jeté'); fu = since(t,'source','fuyait'); pu = since(t,'source','puits')
+    sky(img, (40,24,70), (150,70,90), (230,140,90), 190); d = ImageDraw.Draw(img)
+    house(d, 8, 190, 70, 88, BRICK, 40, .5 if be < 0 else .1, t)
+    pump(d, 166, 190, .9, t)
+    d.rectangle([0, 190, W, H], fill=(82,56,40)); d.line([0, 190, W, 190], fill=(120,150,70), width=3)
+    r = random.Random(8)
+    for i in range(240):
+        x = r.randrange(W); y = r.randrange(198, H); d.rectangle([x, y, x+2, y+1], fill=(104,74,52))
+    d.rectangle([150, 190, 182, 334], fill=(24,30,52), outline=(150,130,120), width=3)
+    d.rectangle([153, 270, 179, 331], fill=WATER)
+    d.rectangle([34, 240, 100, 300], fill=(44,34,30), outline=(150,110,90), width=3)
+    lv = .25+.6*ease(je/1.6) if je > 0 else .25
+    d.rectangle([37, 297-54*lv, 97, 297], fill=(120,140,60))
+    d.line([43, 190, 43, 240], fill=(130,120,120), width=5)
+    if je > 0 and je < 2.5:
+        for k in range(8):
+            q = (t*2+k/8) % 1; d.rectangle([42, 190+q*56, 45, 195+q*56], fill=GREEN)
+    if fu > -.2:
+        q = ease((fu+.2)/1.8); d.line([100, 270, 104, 276, 100, 282, 105, 290], fill=DARK, width=2)
+        for i in range(26):
+            v = (i/26+t*.25) % 1
+            if v <= q: x = 102+v*52; y = 280+math.sin(v*9+i)*6; d.ellipse([x-2, y-2, x+2, y+2], fill=GREEN)
+        if q >= 1:
+            a = np.array(img); sl = a[270:332, 153:180]; m = (np.indices(sl.shape[:2]).sum(0)+int(t*8)) % 5 < 2; sl[m] = (130,160,60); img.paste(Image.fromarray(a)); d = ImageDraw.Draw(img)
+    if pa > 0 and be < 0: folk(d, 112, 190, 1.4, (24,20,30), SKIN, t)
+    if li > 0 and je < .4:
+        folk(d, 100, 190, 1.3, (90,110,150), SKIN, t, dress=True, hat=False)
+        d.ellipse([112, 170, 134, 186], fill=WOOD, outline=DARK); d.rectangle([116, 166+math.sin(t*5)*2, 130, 174], fill=WHITE)
     def ov(o):
-        titles(o, t, (A('p4'), "La guerre *dure*"), (A('p4', 'athenes', -.2), "Athènes *perd*"), (A('p4', 'mais', -.2), "Sparte *épuisée*"), (A('p4', 'au', -.2), "La Grèce *affaiblie*"))
-        n = max(1, int(27*clamp(a/max(1.0, A('p4', 'ans', .2)-A('p4')))))
-        o.pix(f'ANNÉE {n}', 540, 450, 11, WHITE, 1)
-        o.pix('431 - 404 AVANT J.-C.', 540, 560, 5, ICE, a-1.5)
+        titles(o, t, (A('source'), 'LE PLUS *DÉRANGEANT*'), (A('source','pasteur'), 'UN PASTEUR *ENQUÊTE*'), (A('source','mère')-.3, 'L\'EAU DU *LINGE*'), (A('source','fosse')+0, 'JETÉE DANS UNE *FOSSE*'), (A('source','fuyait')-.5, 'LA FOSSE *FUYAIT*'))
+        if be > 0 and li < 0: o.tag('UN BÉBÉ MALADE', (43*K, 150*K), (600, 560), be, fill=(96,50,110), fg=WHITE)
+        if je > 0: o.tag('FOSSE', (60*K, 298*K), (300, 1610), je, fill=(80,110,40), fg=WHITE)
+        if pu > 0: o.tag('PUITS', (166*K, 326*K), (830, 1610), pu, fill=(30,110,140), fg=WHITE)
+        o.pix('SCHÉMA SIMPLIFIÉ', 870, 1740-100, 3, CREAM, lt) if pu < 0 else None
     return ov
 
-@shot(A('p5'))
-def harvard(img, t, a, dur):
-    d = dark(img, t, floor=350, glow=.6, speed=25)
-    hist = since(t, 'p5', 'etudie', -.3)
-    rect(img, 24, 326, 192, 340, RAMP_DARK, 3)
-    for k in range(6):
-        u = clamp((a-k*.45)/.5)
-        if u > 0: rect(img, 34+(k % 2)*7, 312-k*13-(1-u)*60, 92+(k % 3)*6, 323-k*13-(1-u)*60, (RAMP_BLUE, RAMP_ICE, RAMP_DARK)[k % 3], 3, 2)
-    person(d, 150, 326, 3.4, rim=WHITE)
-    if hist > 0:
-        u = clamp(hist/2.4); d.line([14, 196, 14+188*u, 196], fill=ICE, width=3)
-        for k in range(6):
-            if u*5 >= k: sphere(img, 14+k*37.6, 196, 6, RAMP_ICE)
+# ---------- 13. fin ----------
+@shot(A('fin'))
+def fin(img, t, lt, dur):
+    mo = since(t,'fin','mort'); toi = since(t,'fin','toi'); sa = since(t,'fin','sais')
+    if toi < 0:
+        d = street(img, t, .25)
+        pump(d, 150, 334, 1.3, t, handle=0, flow=False)
+        folk(d, 66, 340, 2.1, (44,52,96), SKIN if mo < 0 else (170,170,190), t, sad=True)
+        for i in range(70):
+            x = (i*37+t*14) % W; y = (i*53+t*160) % 340; d.line([x, y, x-1, y+5], fill=(150,160,220))
+        def ov(o):
+            titles(o, t, (A('fin'), 'ILS ONT *REFUSÉ*'), (A('fin','mort')-.4, 'SNOW MEURT SANS *CONVAINCRE*'))
+        return ov
+    vgrad(img, [(0, (14,20,56)), (.6, (30,60,110)), (1, (8,10,26))], 0, H)
+    spotlight(img, 108, 20, 96, (120,190,255), .6, 80, 350); d = ImageDraw.Draw(img)
+    for i in range(40):
+        q = (t*.12+i/40) % 1; x = 20+(i*47) % 180; d.ellipse([x-1, 350-q*240-1, x+1, 350-q*240+1], fill=(150,210,240))
+    d.ellipse([52, 318, 164, 340], fill=(12,18,40))
+    glass(d, 108, 326, 3.2, t, .72*ease(toi/1.6)+.05)
+    if toi < 1.6: d.rectangle([106, 120, 110, 326-40*3.2*.72*ease(toi/1.6)], fill=WATER)
+    if sa > 0:
+        a = np.array(img); reg = a[245:322, 80:136]; m = (reg[..., 2] > 180) & (reg[..., 1] > 150) & (reg[..., 0] < 120)
+        k = ease(sa/3)*.75; reg[m] = (reg[m]*(1-k)+np.array((130,160,60))*k).astype(np.uint8); img.paste(Image.fromarray(a))
     def ov(o):
-        titles(o, t, (A('p5'), "Bien *plus tard*"), (A('p5', 'graham', -.3), "*Graham Allison*"), (A('p5', 'se', -.2), "Ça se *répète* ?"), (A('p5', 'etudie', -.3), "500 ans d'*histoire*"))
-        o.card('PROFESSEUR À', 'HARVARD', 540, 470, since(t, 'p5', 'harvard', -.3) if hist < 0 else 0)
-        o.pix('1500', 110, 1060, 5, WHITE, hist); o.pix('2000', 970, 1060, 5, WHITE, hist-2.2)
+        titles(o, t, (A('fin','toi'), 'ET *TOI* ?'), (A('fin','sais')-.3, 'D\'OÙ VIENT *TON EAU* ?'))
     return ov
 
-def grid16(img, t, shown, war, peace=0.0):
-    for i in range(16):
-        if shown*16 <= i: continue
-        x = 42+(i % 4)*44; y = 190+(i//4)*44; w = i < 12 and war*12 > i
-        rect(img, x-19, y-19, x+19, y+19, RAMP_ICE if w else RAMP_BLUE if peace > 0 and i >= 12 else RAMP_DARK, 5, 5)
-        d = ImageDraw.Draw(img)
-        if w:
-            for sx in (-1, 1): d.line([x-10*sx, y+10, x+10*sx, y-10], fill=INK, width=3); d.line([x-10*sx, y+3, x-3*sx, y+10], fill=INK, width=2)
-        if peace > 0 and i >= 12 and peace*4 > i-12: d.line([x-9, y, x-2, y+8, x+10, y-8], fill=WHITE, width=4)
-@shot(A('p6'))
-def seize(img, t, a, dur):
-    d = dark(img, t, glow=.45, speed=20)
-    seiz = since(t, 'p6', 'seize', -.3); douze = since(t, 'p6', 'douze', -.3)
-    grid16(img, t, clamp(seiz/2.2) if seiz > 0 else 0, clamp(douze/1.8) if douze > 0 else 0)
-    def ov(o):
-        titles(o, t, (A('p6'), "Une puissance qui *monte*"), (A('p6', 'seize', -.3), "*Seize* cas"), (A('p6', 'et', -.2), "Le *résultat*"))
-        o.punch([('12 SUR 16', 170, True)], douze, y=430)
-        o.card('', 'LA GUERRE', 540, 690, since(t, 'p6', 'guerre', -.3))
-    return ov
-
-@shot(A('p7'))
-def marine(img, t, a, dur):
-    boom = since(t, 'p7', 'tout', -.3); shp = since(t, 'p7', 'construit', -.3); inq = since(t, 'p7', 'inquiete', -.3)
-    if shp < 0:
-        cam = camlerp((4, 53, 7), (5, 53, 9), a/4.0); d = draw_map(img, cam, atlas=C50, fills={'Germany': (58,122,222), 'United Kingdom': (120,190,255)})
-    else:
-        night(img, t, bottom=(40,84,160), ymax=180); ocean(img, t, 240)
-        for i, (x, y, s) in enumerate(((158,262,.7),(60,292,.85),(150,330,1.0),(62,372,1.1))):
-            u = clamp((shp-i*.5)/1.0)
-            if u > 0: warship(img, x+(1-ease(u))*170, y, s)
-        if boom > 0:
-            d = ImageDraw.Draw(img)
-            for x in (50, 108, 170): smoke(d, x, 250, t+x, n=10, col=(110,140,200), rise=90, spread=20, size=13)
-    def ov(o):
-        titles(o, t, (A('p7'), "Au *20e siècle*"), (A('p7', 'construit', -.3), "Des *navires* de guerre"), (A('p7', 'et', -.2), "Londres *s'inquiète*"), (A('p7', 'en', -.2), "*Tout explose*"))
-        if shp < 0:
-            cam = camlerp((4, 53, 7), (5, 53, 9), a/4.0)
-            o.tag('ALLEMAGNE', full(cam(10, 51)), (820, 1400), since(t, 'p7', 'lallemagne', -.3)); o.tag('ROYAUME-UNI', full(cam(-2, 53)), (270, 640), a-.3)
-        o.punch([('1914', 260, True)], since(t, 'p7', '1914', -.3), y=420)
-    return ov
-
-@shot(A('p8'))
-def froide(img, t, a, dur):
-    near = since(t, 'p8', 'entre', -.2); cuba = since(t, 'p8', 'surtout', -.3); nev = since(t, 'p8', 'pourtant', -.3)
-    if near < 0:
-        d = dark(img, t, glow=.45); grid16(img, t, 1, 1, clamp(since(t, 'p8', 'quatre', -.2)/1.6))
-    elif cuba < 0:
-        d = dark(img, t, floor=344, glow=.55)
-        flagdisc(img, 56, 270, 40, 'us', t); sphere(img, 160, 270, 40, RAMP_DARK); d = ImageDraw.Draw(img)
-        d.polygon([(160+math.sin(k*math.pi/5)*(20 if k % 2 == 0 else 9), 270-math.cos(k*math.pi/5)*(20 if k % 2 == 0 else 9)) for k in range(10)], fill=WHITE)
-    else:
-        cam = camlerp((-80, 26, 6), (-81, 23, 11), cuba/2.0); d = draw_map(img, cam, atlas=C50, fills={'Cuba': (226,240,255), 'United States of America': (58,122,222)})
-        p = cam(-79, 22); pin(d, p[0], p[1], t, WHITE)
-        y = p[1]; stop = clamp(cuba/1.8)
-        dashed(d, [(206, y+74), (p[0]+22, y+22)], WHITE, stop, on=5, off=3, width=3, phase=-t*20)
-        dashed(d, [(p[0]-8, y-86), (p[0], y-30)], ICE, stop, on=5, off=3, width=3, phase=-t*20)
-        if stop >= 1: cross(d, p[0]+17, y+17, 6, ICE, 3)
-    def ov(o):
-        titles(o, t, (A('p8'), "Mais *4 fois*, non"), (A('p8', 'entre', -.2), "USA et *URSS*"), (A('p8', 'surtout', -.3), "Cuba, *tout près*"), (A('p8', 'pourtant', -.3), "Jamais *face à face*"))
-        if near < 0: o.card('GUERRE ÉVITÉE', '4 FOIS', 540, 1600, since(t, 'p8', 'evitee', -.3))
-        elif cuba < 0: o.pix('ÉTATS-UNIS', 280, 1600, 5, WHITE, near); o.pix('URSS', 800, 1600, 6, WHITE, near)
-        else: o.card('CRISE DE CUBA', '1962', 540, 470, cuba)
-        o.card('', 'PAS DE GUERRE DIRECTE', 540, 1600, nev, size=52)
-    return ov
-
-@shot(A('p9'))
-def chine(img, t, a, dur):
-    eco = since(t, 'p9', 'economie', -.3); mar = since(t, 'p9', 'marine', -.3); tw = since(t, 'p9', 'taiwan', -.3)
-    if eco >= 0 and mar < 0:
-        d = dark(img, t, floor=344, glow=.5)
-        for i in range(5):
-            u = ease((eco-i*.3)/.8); h = (34+i*27)*u
-            if h > 4: rect(img, 34+i*31, 344-h, 58+i*31, 344, RAMP_ICE if i == 4 else RAMP_BLUE, 5, 2)
-        d = ImageDraw.Draw(img)
-        if eco > 1.0: d.line([30,300, 90,276, 130,250, 180,190], fill=WHITE, width=3); d.polygon([(186,182),(170,188),(182,202)], fill=WHITE)
-    elif mar >= 0 and tw < 0:
-        night(img, t, bottom=(40,84,160), ymax=180); ocean(img, t, 230)
-        for i in range(12):
-            u = clamp((mar-i*.14)/.6)
-            if u > 0: warship(img, 38+(i % 3)*70+(1-ease(u))*180, 254+(i//3)*40, .48+(i//3)*.07)
-    else:
-        tz = since(t, 'p9', 'taiwan', -.3)
-        cam = camlerp((110, 33, 4.6), (119, 24, 12), tz/1.6 if tz > 0 else 0)
-        d = draw_map(img, cam, atlas=C50, fills={'China': (58,122,222), 'Taiwan': (226,240,255)})
-        if tz > .8:
-            p = cam(121, 23.7); pin(d, p[0], p[1], t, WHITE)
-            for k in range(3):
-                u = (t*.6+k/3) % 1; r = 8+u*34; d.ellipse([p[0]-r, p[1]-r, p[0]+r, p[1]+r], outline=mix(WHITE, (30,62,124), u))
-    def ov(o):
-        titles(o, t, (A('p9'), "Aujourd'hui, la *Chine*"), (A('p9', 'son', -.2), "*2e* économie"), (A('p9', 'sa', -.2), "La marine *la plus grande*"), (A('p9', 'et', -.2), "*Taïwan*"))
-        o.pix('SCHÉMA SIMPLIFIÉ', 540, 1650, 4, GREY, eco if mar < 0 else 0)
-        o.card('EN NOMBRE DE', 'NAVIRES', 540, 470, since(t, 'p9', 'navires', -.3) if tw < 0 else 0)
-        o.card('AU CENTRE DES', 'TENSIONS', 540, 470, since(t, 'p9', 'tensions', -.3))
-    return ov
-
-@shot(A('p10'))
-def debat(img, t, a, dur):
-    d = dark(img, t, floor=None, glow=.5, speed=20)
-    ex = since(t, 'p10', 'exemples', -.3); ec = since(t, 'p10', 'quaucune', -.3)
-    grid16(img, t, 1, 1)
-    d = ImageDraw.Draw(img)
-    if ex > 0:
-        for k, i in enumerate((1, 6, 8, 11, 14)):
-            if ex-k*.3 > 0:
-                x = 42+(i % 4)*44; y = 190+(i//4)*44; sphere(img, x+9, y-9, 10, RAMP_BLUE); d = ImageDraw.Draw(img)
-                d.line([x+9, y-14, x+9, y-8], fill=WHITE, width=2); d.point((x+9, y-4), fill=WHITE)
-    for i, x in enumerate((36, 72, 144, 180)):
-        if a-i*.3 > .3: person(d, x, 378, 1.1, rim=ICE)
-    def ov(o):
-        titles(o, t, (A('p10'), "Des historiens *critiquent*"), (A('p10', 'ils', -.2), "Des exemples *choisis* ?"), (A('p10', 'quaucune', -.3), "Rien n'est *écrit*"))
-        o.card('UNE IDÉE', 'DÉBATTUE', 540, 480, since(t, 'p10', 'critiquent', -.3) if ec < 0 else 0)
-        o.card('AUCUNE GUERRE', "N'EST ÉCRITE", 540, 480, ec)
-    return ov
-
-@shot(A('p11'))
-def avert(img, t, a, dur):
-    warn = since(t, 'p11', 'avertissement', -.3); fear = since(t, 'p11', 'peur', -.3)
-    d = dark(img, t, floor=344, glow=.65, speed=30)
-    s = 1 if warn < 0 else 1+.12*(1-ease(warn/.4))
-    poly(img, [(108, 262-92*s), (108+78*s, 262+48*s), (108-78*s, 262+48*s)], RAMP_ICE, 10)
-    poly(img, [(108, 262-66*s), (108+56*s, 262+33*s), (108-56*s, 262+33*s)], RAMP_DARK, 7)
-    rect(img, 101, 232, 115, 270, RAMP_ICE, 4, 4); sphere(img, 108, 284, 8, RAMP_ICE)
-    d = ImageDraw.Draw(img); person(d, 30, 360, 1.6, rim=ICE); person(d, 186, 360, 1.6, rim=ICE)
-    def ov(o):
-        titles(o, t, (A('p11'), "Pas une *fatalité*"), (A('p11', 'cest', -.2), "Un *avertissement*"), (A('p11', 'pour', -.2), "Ne pas céder à la *peur*"))
-        o.card('SELON ALLISON', 'ÉVITABLE', 540, 480, since(t, 'p11', 'fatalite', -.3))
-        o.pix('DIRIGEANTS : GARDER SON CALME', 540, 660, 4, WHITE, fear)
-    return ov
-
-@shot(A('p12'))
-def fin(img, t, a, dur):
-    d = dark(img, t, floor=344, glow=.75, speed=50)
-    trap(img, 108, 262, 70, 1-.35*ease(a/dur))
-    flagdisc(img, 40, 312, 20, 'cn', t); flagdisc(img, 176, 312, 20, 'us', t)
-    def ov(o):
-        titles(o, t, (A('p12'), "Et *toi*..."))
-        o.card('LE PIÈGE', 'ÉVITÉ ?', 540, 470, since(t, 'p12', 'eviter', -.3))
-    return ov
-
+# ---------- miniature ----------
 @cover
-def couverture(img):
-    d = dark(img, 1, floor=346, glow=.8)
-    trap(img, 108, 284, 82, 1); flagdisc(img, 72, 284, 22, 'cn', 1); flagdisc(img, 144, 284, 22, 'us', 1)
-    return lambda o: title(o, 9, "Le piège de", "*Thucydide*", size=130, y=520)
+def miniature(img):
+    d = street(img, 2.0, .7)
+    pump(d, 112, 344, 2.1, 1.3); glass(d, 50, 330, 1.2, .5, .85, (110,200,120))
+    def ov(o):
+        o.punch([('LA FONTAINE', 130, False), ('QUI TUAIT', 140, True)], 9, y=330)
+        o.card(None, 'LONDRES 1854', 540, 1590, 9, fill=(150,40,80), size=84)
+    return ov
 
-SFX += [('hook', .1, 'Cinematic drum hit, big', .45), ('thucy', 4.0, 'Pen writing', .7), ('face', .2, 'Swish, medium', .5), ('balance', 5.0, 'Cinematic metal hit, big', .5),
-        ('ruines', 2.0, 'Rumble, short', .7), ('seize', 1.5, 'Typing, quick, medium', .5), ('marine', 1.0, 'Riser, 4 s, soft', .4), ('froide', 4.0, 'Alert, soft', .35),
-        ('chine', 1.0, 'Fill', .45), ('avert', 1.0, 'Attention, soft', .45)]
+SFX += [('hook', .1, 'Cinematic drum hit, massive', .5), ('soho', max(0, A('soho','bombe')-A('soho')), 'Sub drop, long', .7),
+        ('chiffres', max(0, A('chiffres','56')-A('chiffres')), 'Bar growing', .7), ('chiffres', max(0, A('chiffres','dix')-A('chiffres')), 'Count-up, medium', .6),
+        ('carte', max(0, A('carte','point')-A('carte')), 'Pencil drawing', .7), ('veuve', max(0, A('veuve','adorait')-A('veuve')), 'Glass slide', .8),
+        ('poignee', max(0, A('poignee','retirer')-A('poignee')), 'Latch, heavy', .9), ('courbe', max(0, A('courbe','faux')-A('courbe')), 'Cinematic slam, big', .5),
+        ('source', max(0, A('source','jeté')-A('source')), 'Splash', .5), ('fin', max(0, A('fin','toi')-A('fin')), 'Drips', .7)]
+import numpy as np
 if __name__ == '__main__': main()
