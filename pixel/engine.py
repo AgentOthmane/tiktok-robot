@@ -3,7 +3,7 @@ import json, math, os, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-W, H, K = 216, 384, 5                     # image pixel, agrandie x5 -> 1080x1920
+W, H, K = 270, 480, 4                     # image pixel fine, agrandie x4 -> 1080x1920
 NIGHT=(5,8,18); DEEP=(9,17,40); SEA=(8,20,48); LAND=(22,46,96); LAND2=(30,62,124); EDGE=(62,120,214)
 BLUE=(36,110,240); ICE=(120,200,255); WHITE=(236,242,255); GREY=(128,144,176); INK=(10,14,30)
 
@@ -213,6 +213,7 @@ def stars(d, t, ymax=230):
 
 # ---------- calque pleine résolution : titres, texte pixel, cartouches ----------
 class Over:
+    acc = (255, 96, 62)
     def __init__(self, im): self.im = im; self.d = ImageDraw.Draw(im, 'RGBA'); self.boxes = []
     def log(self, name, box): self.boxes.append((name, box))
     def title(self, parts, age, y=190, size=64):
@@ -224,7 +225,7 @@ class Over:
             f = font(s); x = 540 - sum(f.getlength(t) for t, _ in line)/2; yy = y + j*(size+14) + dy; x0 = x
             for t, acc in line:
                 self.d.text((x+4, yy+5), t, font=f, fill=(0,0,0,int(a*.7)), anchor='lm')
-                self.d.text((x, yy), t, font=f, fill=(ICE if acc else WHITE)+(a,), anchor='lm'); x += f.getlength(t)
+                self.d.text((x, yy), t, font=f, fill=(self.acc if acc else WHITE)+(a,), anchor='lm'); x += f.getlength(t)
             self.log('titre:'+''.join(t for t, _ in line), (x0, yy-size*.55, x, yy+size*.55))
     def punch(self, lines, age, y=190):
         """Titre choc : lignes (texte, taille, accent), très grandes, contour noir épais, arrivée en claquant."""
@@ -236,7 +237,7 @@ class Over:
             while font(s).getlength(text) > 1000: s -= 4
             f = font(int(s*(1+.25*(1-ease(u))))); cy = y+size*.5
             self.d.text((546, cy+10), text, font=f, fill=(0,0,0,int(180*u)), anchor='mm')
-            self.d.text((540, cy), text, font=f, fill=(ICE if acc else WHITE)+(int(255*u),), anchor='mm', stroke_width=7, stroke_fill=INK+(int(255*u),))
+            self.d.text((540, cy), text, font=f, fill=(self.acc if acc else WHITE)+(int(255*u),), anchor='mm', stroke_width=7, stroke_fill=INK+(int(255*u),))
             w = font(s).getlength(text); self.log('titre:'+text, (540-w/2, cy-s*.42, 540+w/2, cy+s*.42)); y += size*1.08
     def pix(self, text, cx, cy, scale=7, color=ICE, age=9, shadow=True, gap=1):
         if age <= 0: return
@@ -280,7 +281,7 @@ class Over:
 def _finish_mask():
     yy, xx = np.mgrid[0:H*K, 0:W*K].astype(np.float32)
     m = np.ones_like(yy)
-    m[(yy.astype(int) % 5) == 4] *= .86
+    m[(yy.astype(int) % 4) == 3] *= .84
     r = ((xx-540)/760)**2 + ((yy-960)/1300)**2
     m *= np.clip(1.08 - .38*r, .55, 1)
     m *= np.clip(.30 + .70*(yy-60)/360, .30, 1)
