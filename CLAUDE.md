@@ -23,6 +23,9 @@ Demandes du 30/12 au soir (priment sur les règles plus bas) :
 - Durée : 1 min 40 à 3 min.
 - Accroche « à la Ego » : elle dérange, crée de la curiosité et donne envie de rester ; jamais une accroche simplette. Faits vérifiés, aucune image choquante.
 - Musique d'ambiance immersive qui fait plonger le spectateur (sous la voix, jamais forte).
+- Aucune transition entre les plans (ni flash, ni fondu, ni glissement) : coupes franches seulement.
+- Beaucoup de plans variés (gros plans, vues larges, coupes, cartes, graphiques), dynamiques ; pixels fins,
+  silhouettes adultes, rien d'enfantin, textes sobres. Voir pixel_scene.py et pixel/cine.py sur la branche essai-couleur.
 
 Chaque jour : choisir des sujets de géopolitique, d'histoire, de géographie, de science ou du monde qui font rester,
 vérifier chaque fait avec des sources, réécrire script.json et pixel_scene.py, contrôler les images (pixel_scene.py check), pousser sur main.
