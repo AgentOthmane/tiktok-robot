@@ -11,6 +11,17 @@ piège de Thucydide 19:00). La discussion principale les fabrique et les lance.
 La tâche lancée le 30/12 NE POUSSE AUCUN script.json : écris seulement ton résumé et termine.
 (Section à supprimer après le 31/12. Dès la tâche du 31/12, la production reprend normalement pour le 01/01.)
 
+## ARRÊT (30/12, 20h08 heure du propriétaire) : nouveau style en essai
+Le propriétaire supprime toutes les vidéos programmées dans Buffer et demande un essai d'un nouveau style.
+AUCUNE tâche programmée ne pousse de script.json sur main tant qu'il n'a pas validé l'essai : écris seulement ton résumé et termine.
+(Section à supprimer seulement après sa validation, écrite dans la discussion principale.)
+
+Demandes du 30/12 au soir (priment sur les règles plus bas) :
+- Toutes les couleurs sont permises (plus seulement le bleu foncé et noir) ; le style reste le pixel 2D, et chaque vidéo raconte une histoire.
+- Animations plus abouties partout : personnages, décors, graphiques et statistiques animés.
+- Voix plus lente (champ "tempo" de script.json, en dessous de 1).
+- Durée : 1 min 40 à 3 min.
+
 Chaque jour : choisir des sujets de géopolitique, d'histoire, de géographie, de science ou du monde qui font rester,
 vérifier chaque fait avec des sources, réécrire script.json et pixel_scene.py, contrôler les images (pixel_scene.py check), pousser sur main.
 
