@@ -20,7 +20,7 @@ Demandes du 30/12 au soir (priment sur les règles plus bas) :
 - Toutes les couleurs sont permises (plus seulement le bleu foncé et noir) ; le style reste le pixel 2D, et chaque vidéo raconte une histoire.
 - Animations plus abouties partout : personnages, décors, graphiques et statistiques animés.
 - Voix plus lente (champ "tempo" de script.json, en dessous de 1).
-- Durée : 1 min 40 à 3 min.
+- Durée : 1 min 40 à 2 min 30 (maximum fixé le 30/12).
 - Accroche « à la Ego » : elle dérange, crée de la curiosité et donne envie de rester ; jamais une accroche simplette. Faits vérifiés, aucune image choquante.
 - Musique d'ambiance immersive qui fait plonger le spectateur (sous la voix, jamais forte).
 - Durée maximale : 2 min 30, jamais plus (demandé le 30/12 ; prévoir 350 à 390 mots avec tempo 0.87).
@@ -32,7 +32,7 @@ Demandes du 30/12 au soir (priment sur les règles plus bas) :
   grave qui nous inclut (« nous »), puis la question personnelle au spectateur. Jamais de ton scolaire ni d'accroche simplette.
 - Aucune transition entre les plans (ni flash, ni fondu, ni glissement) : coupes franches seulement. Chaque plan dure au moins 3 s environ.
 - Beaucoup de plans variés (gros plans, vues larges, coupes, cartes, graphiques), dynamiques ; pixels fins,
-  silhouettes adultes, rien d'enfantin, textes sobres. Voir pixel_scene.py et pixel/cine.py sur la branche essai-couleur.
+  silhouettes adultes, rien d'enfantin, textes sobres. Voir pixel_scene.py et pixel/cine.py (sur main depuis le 30/12 ; aucun texte ne doit apparaître trop tard : `check` sans ligne TARD, garde-fou ajuste() à garder dans pixel_scene.py).
 
 Chaque jour : choisir des sujets de géopolitique, d'histoire, de géographie, de science ou du monde qui font rester,
 vérifier chaque fait avec des sources, réécrire script.json et pixel_scene.py, contrôler les images (pixel_scene.py check), pousser sur main.
