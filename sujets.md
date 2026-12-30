@@ -29,3 +29,4 @@
 - 30/12 : ruses incroyables (faux Paris, armée fantôme, opération Mincemeat, faux film de Téhéran)
 - 30/12 : petites erreurs, désastres (Mars Climate Orbiter, Ariane 5, planeur de Gimli, Knight Capital)
 - Comment l'Europe a pris le contrôle du monde (histoire/géopolitique, 30/12/2026 16h15, demandé par le propriétaire)
+- La machine d'Anticythère (histoire/science, 31/12/2026 12h30)

@@ -1,20 +1,20 @@
 {
- "slug": "le-chat-de-schrodinger",
+ "slug": "la-machine-d-anticythere",
  "mood": "mystere",
  "tempo": 0.97,
  "cover_ms": 120000,
- "publish_at": "2026-12-31 09:30",
- "caption": "Le chat mort et vivant à la fois\nLe piège qu'un physicien a inventé pour montrer que la science de l'infiniment petit avait un problème.\n#science #physique #quantique #schrodinger",
+ "publish_at": "2026-12-31 12:30",
+ "caption": "La machine qui n'aurait pas dû exister\nTrouvée dans une épave, elle calculait le ciel avec des engrenages, il y a environ deux mille ans.\n#histoire #grece #archeologie #mystere",
  "scenes": [
-  ["hook", "Regarde cette boîte. Elle est fermée. À l'intérieur, il y a un chat. Et pendant que tu ne regardes pas, on te dit qu'il est mort et vivant en même temps. Tu n'y crois pas ? Lui non plus."],
-  ["annee", "Nous sommes en {1935|mille neuf cent trente-cinq}. Erwin Schrödinger est l'un des pères de la physique quantique. Et pourtant, quelque chose le dérange profondément dans sa propre science."],
-  ["petit", "Regarde très petit. Encore plus petit. Au niveau d'un atome, les règles changent : tant qu'on ne mesure pas, il peut être dans deux états à la fois. Les physiciens appellent ça la superposition."],
-  ["piege", "Alors Schrödinger imagine un piège. Aucun chat n'a jamais été enfermé, tout se passe dans sa tête. Dans la boîte, il place un atome radioactif, un détecteur, un marteau, et une fiole de poison."],
-  ["meca", "Si l'atome se désintègre, le détecteur le sent. Le marteau tombe, la fiole se brise, et le chat meurt. Si l'atome reste intact, il ne se passe rien. Le chat dort tranquillement."],
-  ["double", "Tu vois le problème ? Si l'atome est dans les deux états à la fois, alors le détecteur aussi. Le marteau aussi. Et le chat ? Mort et vivant, jusqu'à ce que quelqu'un ouvre la boîte."],
-  ["absurde", "Schrödinger ne trouve pas ça magique. Il trouve ça absurde. Son chat est une moquerie, une façon de dire à ses collègues : regardez où mène votre théorie, quelque chose nous échappe."],
-  ["mesure", "Mais alors, à quel moment le hasard se décide ? Quand on ouvre ? Quand l'atome touche le détecteur ? Ou bien le monde se divise en deux, avec un chat dans chacun ? Les physiciens en débattent encore."],
-  ["labo", "Et là, ça devient étrange. Des décennies plus tard, on a réussi à créer de minuscules états de ce genre en laboratoire. Pas avec un chat, avec quelques particules. En {2012|deux mille douze}, Serge Haroche et David Wineland reçoivent le prix Nobel."],
-  ["fin", "Le chat qui devait montrer l'absurde est devenu un outil. Et nous, nous vivons dans un monde fait de ces atomes. Et toi… tu es sûr que ce que tu ne regardes pas existe comme tu l'imagines ?"]
+  ["hook", "Regarde ce bloc de métal vert, rongé par la mer. On dirait un caillou. Pendant des mois, presque personne n'y fait attention. Et pourtant, à l'intérieur, se cache un objet qui n'aurait jamais dû exister."],
+  ["tempete", "Tout commence en {1900|mille neuf cents}. Des pêcheurs d'éponges grecs fuient une tempête et s'abritent près d'une petite île : Anticythère. Quand la mer se calme, l'un d'eux enfile son équipement et plonge, sans savoir ce qu'il va réveiller."],
+  ["epave", "Au fond, il découvre une épave antique. Des statues de marbre, du bronze, des objets précieux. Les fouilles durent des mois, à une profondeur où chaque plongée est dangereuse."],
+  ["bloc", "Parmi les trésors, ce bloc informe. En séchant, il se fend. Et à l'intérieur, on aperçoit quelque chose d'impossible : des roues dentées. Des engrenages, comme dans une horloge."],
+  ["impossible", "Arrête-toi un instant. Cette machine a environ deux mille ans. À cette époque, on connaît la roue, le moulin, mais personne n'imaginait une mécanique aussi fine, avec des dents d'à peine un millimètre."],
+  ["rayons", "Pour comprendre, il faudra un siècle. Les chercheurs la passent aux rayons X, puis, en {2005|deux mille cinq}, au scanner. Sous la croûte apparaissent des dizaines d'engrenages et des milliers de petites lettres gravées."],
+  ["ciel", "Tu tournes une manivelle, et le ciel se met à bouger. La machine suit le Soleil et la Lune. Elle reproduit même les petites irrégularités de la Lune, qui accélère puis ralentit."],
+  ["eclipse", "Et ce n'est pas tout. Elle annonce les éclipses, des années à l'avance. Et sur un petit cadran, elle indique même l'année des Jeux olympiques."],
+  ["qui", "Alors qui l'a fabriquée ? On ne le sait pas. Une telle précision ne s'invente pas d'un coup. Il y avait donc d'autres machines, d'autres artisans. Presque tout a disparu, sans doute fondu pour récupérer le métal."],
+  ["fin", "Il faudra attendre plus de mille ans pour revoir en Europe des engrenages aussi complexes. Nous croyons avancer toujours. Mais parfois, on oublie. Et toi… qu'est-ce que notre époque pourrait perdre à son tour ?"]
  ]
 }
