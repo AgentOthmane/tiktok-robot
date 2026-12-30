@@ -111,7 +111,7 @@ def h1(t, lt, dur):
         o.punch([('LONDRES', 130, False), ('1854', 230, True)], lt+.3, y=200)
     return im, ov
 
-@plan('hook', 'deviennent')
+@plan('hook', 'deviennent', -0.70)
 def h2(t, lt, dur):
     u = ease(lt/1.6)
     G = vg((0,6), (240,36), (480,6)); glow(G, 214, 250, 190, 150)
@@ -123,7 +123,6 @@ def h2(t, lt, dur):
         titre(o, lt, 'Ils deviennent', '*bleus.*', size=96); o.acc
     return im, ov
 
-@plan('hook', 'meurent')
 def h3(t, lt, dur):
     u = clamp(lt/1.8)
     G = vg((0, int(lerp(150, 6, u))), (300, int(lerp(225, 36, u))), (480, 8))
@@ -160,7 +159,6 @@ def h4(t, lt, dur):
         if since(t,'hook','chaque') > 0: cap(o, 'CHAQUE JOUR', since(t,'hook','chaque'), 1770-200, RED)
     return im, ov
 
-@plan('hook', 'parce')
 def h5(t, lt, dur):
     G = vg((0,6), (260,60), (480,8)); glow(G, 40, 220, 220, 120)
     rim(G, lambda d: profile(d, 90, 268, 100), 16, 235, (-4, -2))
@@ -225,7 +223,6 @@ def s2(t, lt, dur):
         titre(o, lt, 'Des familles', '*entassées*')
     return im, ov
 
-@plan('soho', 'égouts')
 def s3(t, lt, dur):
     G = vg((0,26), (200,48), (480,10)); d = ImageDraw.Draw(G)
     d.rectangle([0, 0, W, 176], fill=70); paves(G, 176, 80, 130); d = ImageDraw.Draw(G)
@@ -325,7 +322,6 @@ def c3(t, lt, dur):
         if k > 0: cap(o, 'PLUS DE %d' % int(500*ease(k/1.8)), k, 1575, RED, size=100, label='FRAPPÉS À MORT')
     return im, ov
 
-@plan('chiffres', 'autres')
 def c4(t, lt, dur):
     G = vg((0,30), (240,150), (340,226), (370,90), (480,14)); glow(G, 225, 330, 70, 110)
     skyline(G, 352, 21, 46, 0, 90); paves(G, 368, 16, 50)
@@ -378,7 +374,7 @@ def m1(t, lt, dur):
         titre(o, lt, 'Les savants', '*sont sûrs*')
     return im, ov
 
-@plan('miasme', 'maladie')
+@plan('miasme', 'maladie', 0.50)
 def m2(t, lt, dur):
     G = vg((0,14), (300,50), (480,14)); skyline(G, 380, 17, 26, .08, 150); paves(G, 380, 20, 60)
     for k, x in enumerate((30, 100, 178, 244)):
@@ -393,7 +389,7 @@ def m2(t, lt, dur):
         if since(t,'miasme','lair') > 0: nombre(o, "L'AIR", since(t,'miasme','lair'), 640, 320, (226,255,150))
     return im, ov
 
-@plan('miasme', 'alors')
+@plan('miasme', 'alors', -0.60)
 def m3(t, lt, dur):
     G = new(); facade(G, t, since(t,'miasme','ferme')); smoke(G, t, 100, 480, 90, 1.4)
     im = camera(tone(G, TOXIC), 1.0+.08*ease(lt/dur))
@@ -402,7 +398,7 @@ def m3(t, lt, dur):
         if since(t,'miasme','nez') > 0: cap(o, 'ON SE BOUCHE LE NEZ', since(t,'miasme','nez'), 1590)
     return im, ov
 
-@plan('miasme', 'et')
+@plan('miasme', 'et', -0.60)
 def m4(t, lt, dur):
     G = vg((0,6), (330,40), (480,6)); glow(G, 135, 300, 140, 70)
     solid(G, lambda d: limb(d, [(300,470), (206,396), (170,372)], [62, 40]), 10, 170, 9)
@@ -445,7 +441,7 @@ def sn1(t, lt, dur):
         if since(t,'snow','john') > 0: cap(o, 'JOHN SNOW', since(t,'snow','john'), 1590, size=84, label='MÉDECIN À LONDRES')
     return im, ov
 
-@plan('snow', 'depuis')
+@plan('snow', 'depuis', -0.70)
 def sn2(t, lt, dur):
     G = vg((0,4), (480,4)); glow(G, 135, 300, 150, 62)
     yd = 290+math.sin(t*1.6)*4
@@ -479,7 +475,7 @@ def sn3(t, lt, dur):
         if since(t,'snow','propre') > 0: cap(o, 'PRESQUE PROPRE', since(t,'snow','propre'), 1610, (30,96,104))
     return im, ov
 
-@plan('snow', 'lui', -.2)
+@plan('snow', 'lui', 0.80)
 def sn4(t, lt, dur):
     G = vg((0,30), (480,14)); glow(G, 130, 270, 230, 80)
     solid(G, lambda d: d.polygon([(16,150), (132,158), (132,448), (10,438)], fill=255), 120, 224, 8)
@@ -554,7 +550,7 @@ def k2(t, lt, dur):
         o.pix('SCHÉMA SIMPLIFIÉ', 540, 1655, 4, CREAM, lt)
     return im, ov
 
-@plan('carte', 'peu', -.2)
+@plan('carte', 'peu', 0.40)
 def k3(t, lt, dur):
     n = int(len(DOTS)*(.6+.4*ease(lt/(dur*.8))))
     im = tone(BASE_PLAN, COLD); points(im, n, t); d = ImageDraw.Draw(im)
@@ -568,7 +564,7 @@ def k3(t, lt, dur):
         o.pix('SCHÉMA SIMPLIFIÉ', 540, 1655, 4, CREAM, lt)
     return im, ov
 
-@plan('carte', 'celle')
+@plan('carte', 'celle', -1.20)
 def k4(t, lt, dur):
     G = vg((0,6), (330,60), (480,12)); glow(G, 135, 320, 170, 110); skyline(G, 410, 44, 26, .08, 120); paves(G, 408, 16, 60)
     beam(G, 135, 60, 436, 12, 90, 90); pompe(G, 135, 432, 1.7, t=t)
@@ -617,7 +613,7 @@ def a2(t, lt, dur):
         if c > 0: cap(o, '5 MORTS SEULEMENT', c, 1620, RED, size=62)
     return im, ov
 
-@plan('asile', 'raison')
+@plan('asile', 'raison', -0.80)
 def a3(t, lt, dur):
     G = vg((0,40), (200,90), (480,10)); d = ImageDraw.Draw(G)
     d.rectangle([0, 210, W, 480], fill=44); r = random.Random(8)
@@ -710,7 +706,7 @@ def v1(t, lt, dur):
         if u > 0: o.pix('SOHO', 450, 1662, 5, (255,255,255), lo); o.pix('LOIN DE L\'ÉPIDÉMIE', 640, 720, 5, (255,255,255), lo)
     return im, ov
 
-@plan('veuve', 'elle')
+@plan('veuve', 'elle', -1.50)
 def v2(t, lt, dur):
     out = lt > dur*.55
     G = vg((0,26), (480,16)); d = ImageDraw.Draw(G)
@@ -753,7 +749,7 @@ def v3(t, lt, dur):
         if since(t,'veuve','broad') > 0: cap(o, 'DE BROAD STREET', since(t,'veuve','broad'), 1620)
     return im, ov
 
-@plan('veuve', 'faisait', -.3)
+@plan('veuve', 'faisait', -1.20)
 def v4(t, lt, dur):
     G = vg((0,10), (300,54), (480,8)); glow(G, 135, 260, 160, 80)
     for i in range(5):
@@ -785,7 +781,6 @@ def p1(t, lt, dur):
         titre(o, lt, 'Le *7 septembre*', size=84)
     return im, ov
 
-@plan('poignee', 'aux', fx=False)
 def p2(t, lt, dur):
     G = vg((0,10), (300,44), (480,8)); beam(G, 135, 0, 440, 30, 150, 80)
     for i, (x, f) in enumerate(((46,1), (222,-1), (135,1))):
@@ -815,7 +810,6 @@ def p3(t, lt, dur):
         if off > 0: cap(o, 'POIGNÉE RETIRÉE', off, 1620, RED, size=66)
     return im, ov
 
-@plan('poignee', 'plus')
 def p4(t, lt, dur):
     G = vg((0,4), (330,42), (480,6)); skyline(G, 396, 61, 18, .03, 130); paves(G, 396, 10, 38)
     lampadaire(G, 40, 440, 190, 90); beam(G, 135, 100, 446, 10, 96, 80); pompe(G, 135, 440, 1.45, 0, t)
@@ -867,7 +861,6 @@ def q1(t, lt, dur):
             o.im.paste(lay, (int(540-lay.width/2), int(1150-lay.height/2)), lay)
     return im, ov
 
-@plan('courbe', 'lépidémie')
 def q2(t, lt, dur):
     im, pts = courbe_img(ease(lt/dur*1.05)*.55)
     def ov(o):
@@ -875,9 +868,9 @@ def q2(t, lt, dur):
         o.pix('31 AOUT', 270, 1650, 5, CREAM, lt); o.pix('NOUVEAUX CAS', 790, 640, 4, CREAM, lt)
     return im, ov
 
-@plan('courbe', 'parce', fx=False)
+@plan('courbe', 'parce', -0.80, fx=False)
 def q3(t, lt, dur):
-    im, pts = courbe_img(.55+.45*ease(lt/(dur*.8))); d = ImageDraw.Draw(im)
+    im, pts = courbe_img(ease(lt/(dur*.8))); d = ImageDraw.Draw(im)
     x = pts[11][0]; dashed(d, [(x, 200), (x, 398)], (255,255,255), ease(lt/.8), 6, 4, 2)
     for i in range(7):
         xx = 270-((lt*40+i*34) % 290); d2 = d
@@ -921,7 +914,7 @@ def r1(t, lt, dur):
         if since(t,'source','pasteur') > 0: cap(o, 'UN PASTEUR', since(t,'source','pasteur'), 1595, (110,60,30), size=64, label='IL VEUT PROUVER L\'ERREUR')
     return im, ov
 
-@plan('source', 'remonte')
+@plan('source', 'remonte', -1.20)
 def r2(t, lt, dur):
     G = vg((0,14), (480,10)); d = ImageDraw.Draw(G)
     for y in range(0, 480, 13):
@@ -937,7 +930,7 @@ def r2(t, lt, dur):
         o.pix('40 BROAD STREET', 540, 1650, 6, CREAM, lt)
     return im, ov
 
-@plan('source', 'sa')
+@plan('source', 'sa', -0.25)
 def r3(t, lt, dur):
     G = vg((0,14), (480,20)); glow(G, 135, 280, 200, 90); je = since(t,'source','jeté')
     solid(G, lambda d: d.polygon([(46,312), (224,312), (200,410), (70,410)], fill=255), 20, 150, 12)
@@ -977,18 +970,18 @@ def coupe(t, lv, leak):
         a = np.array(im); sl = a[356:433, 192:219]; m = (np.indices(sl.shape[:2]).sum(0)+int(t*8)) % 5 < 2; sl[m] = (132,160,54); im = Image.fromarray(a)
     return im
 
-@plan('source', 'puis')
+@plan('source', 'puis', 0.85)
 def r4(t, lt, dur):
-    im = coupe(t, .25+.65*ease(lt/(dur*.8)), 0); d = ImageDraw.Draw(im)
+    fu = since(t,'source','fuyait'); im = coupe(t, .25+.65*ease(lt/(dur*.5)), ease((fu+.6)/1.8)); d = ImageDraw.Draw(im)
     for k in range(10):
         q = (t*2.2+k/10) % 1; d.rectangle([38, 200+q*(62), 42, 207+q*62], fill=(168,214,84))
     im = camera(im, 1.0+.08*ease(lt/dur), 135, 300)
     def ov(o):
         titre(o, lt, 'L\'eau finit dans', 'une *fosse*')
+        if fu > 0: cap(o, 'LA FOSSE FUYAIT', fu, 1545, (92,120,30), size=70)
         o.pix('SCHÉMA SIMPLIFIÉ', 540, 1655, 4, CREAM, lt)
     return im, ov
 
-@plan('source', 'fuyait', -.8, fx=False)
 def r5(t, lt, dur):
     fu = since(t,'source','fuyait')
     im = coupe(t, .9, ease((fu+.6)/1.8))
@@ -1027,7 +1020,7 @@ def f2(t, lt, dur):
         titre(o, lt, 'Snow meurt', 'sans *convaincre*')
     return im, ov
 
-@plan('fin', 'toi')
+@plan('fin', 'toi', -1.20)
 def f3(t, lt, dur):
     G = vg((0,6), (330,44), (480,6)); beam(G, 135, 0, 440, 16, 120, 80)
     solid(G, lambda d: d.rectangle([-10, 196, 110, 222], fill=255), 40, 250, 8)
