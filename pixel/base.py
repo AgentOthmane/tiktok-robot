@@ -58,6 +58,8 @@ def overlaps(o):
     return bad
 
 FPS = 30
+COURT = 2.6       # durée minimale d'un plan
+VU = 1.4          # temps minimal de lecture d'un texte fini
 def main():
     SHOTS.sort(key=lambda s: s[0])
     mode = sys.argv[1]
@@ -74,6 +76,17 @@ def main():
             sheet = Image.new('RGB', (1800, 1280))
             for j, th in enumerate(thumbs[p:p+10]): sheet.paste(th, ((j % 5)*360, (j//5)*640))
             sheet.save(f'chk/s{p//10}.jpg', quality=88)
+        # rien ne doit apparaître trop tard : chaque texte reste au moins VU s à l'écran sous sa forme finale
+        for i, (a0, name, fn) in enumerate(SHOTS):
+            a1 = SHOTS[i+1][0] if i+1 < len(SHOTS) else END
+            if a1-a0 < COURT: print('COURT', name, round(a1-a0, 2))
+            first = {}; t = a0
+            while t < a1-1e-3:
+                for n, _ in frame(min(t, END-COVER-.01))[1].boxes: first.setdefault(n, t)
+                t += .1
+            for n, _ in frame(min(a1, END-COVER)-.05)[1].boxes:
+                reste = a1-first.get(n, a1)
+                if reste < VU: print('TARD', name, n, round(reste, 2))
         seen = set(); t = 0
         while t < END:
             _, o = frame(t)

@@ -3,6 +3,7 @@ import os, sys, math, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pixel'))
 from base import *
 from cine import *
+import cine
 
 lerp = lambda a, b, u: a+(b-a)*u
 RED = (255, 84, 56); CREAM = (244, 228, 198); BLACK = (12, 6, 8); GOLD = (250, 190, 80); CYAN = (130, 214, 226); SICKB = (86, 150, 232); GRN = (168, 214, 84)
@@ -32,7 +33,7 @@ def plan(p, word=None, off=0, fx=True):
     """Déclare un plan qui commence sur un mot."""
     def deco(fn):
         def run(img, t, lt, dur):
-            im, ov = fn(t, lt, dur); img.paste(im); return ov
+            cine.CLOCK[0] = t; im, ov = fn(t, lt, dur); img.paste(im); return ov
         run.__name__ = fn.__name__
         SHOTS.append((0 if p == 'hook' and word is None else A(p, word, off), fn.__name__, run))
         return fn
@@ -192,9 +193,10 @@ def rue(G, t, lt):
 @plan('soho')
 def s1(t, lt, dur):
     G = vg((0,190), (262,150), (480,20)); rue(G, t, lt)
-    for i, (x, s, sp, hat) in enumerate(((122,.3,2,'top'), (158,.38,-3,'bonnet'), (96,.52,4,'cap'), (182,.66,-6,'top'), (44,.92,8,'top'))):
-        xx = x+sp*lt; yy = 262+175*s
-        rim(G, lambda d: person(d, xx, yy, 190*s, t*4+i*1.7, hat, hat == 'bonnet', 1 if sp > 0 else -1), 8, 150, (-1, -1))
+    for i, (x, sc, sp, kind) in enumerate(((122,.34,2,'monsieur'), (162,.4,-3,'femme'), (98,.5,4,'ouvrier'), (182,.66,-6,'bourgeois'), (72,.6,5,'enfant'), (42,.92,8,'dame'), (224,.96,-5,'vieux'))):
+        xx = x+sp*lt; yy = 262+175*sc
+        figure(G, xx, yy, 190*sc, kind, t*(6 if kind == 'enfant' else 4.4)+i*1.7, 1 if sp > 0 else -1, light=165, seed=i, bag=kind in ('femme','ouvrier'))
+    dog(G, 20+lt*30, 440, t); birds(G, t, 96, 6, 40)
     smoke(G, t, 200, 480, 40); motes(G, t, 40, 220)
     im = camera(tone(G, SEPIA), 1.0+.14*ease(lt/dur), 135, 290)
     def ov(o):
@@ -216,7 +218,7 @@ def s2(t, lt, dur):
         r = random.Random(i)
         for k in range(r.randrange(3, 5)):
             px = x+10+k*17+r.randrange(-3, 3); h = r.choice((34, 48, 52))
-            rim(G, lambda dd: person(dd, px, y+75, h+22, t*.6 if k == 0 else None, None, k % 2 == 1), 16, 150, (-1, -1)); d = ImageDraw.Draw(G)
+            figure(G, px, y+75, h+22, ('ouvrier','femme','enfant','femme','vieux','enfant')[(i+k*2+k//2) % 6], None, 1 if k % 2 == 0 else -1, light=190, seed=i*5+k, off=(-1,-1)); d = ImageDraw.Draw(G)
     im = tone(G, EMBER)
     im = camera(im, 1.22-.22*ease(lt/dur), 135, 260)
     def ov(o):
@@ -264,7 +266,7 @@ def s4(t, lt, dur):
     im = camera(tone(G, EMBER), 1.35-.3*ease(lt/dur), 135, 244, 0, t)
     def ov(o):
         titre(o, lt, 'Personne ne voit', '*la bombe*')
-        if since(t,'soho','pieds') > 0: cap(o, 'SOUS LEURS PIEDS', since(t,'soho','pieds'))
+        if b > .1: cap(o, 'SOUS LEURS PIEDS', b-.1)
     return im, ov
 
 # =============== LES CHIFFRES ===============
@@ -272,11 +274,13 @@ def croix(G, n, t, y0, cols=26, step=9, hi=235, base=34):
     d = ImageDraw.Draw(G)
     for i in range(560):
         x = 19+(i % cols)*step; y = y0+(i//cols)*11; v = hi if i < n else base
+        if n-40 < i < n < 560: y -= int(4*math.sin((n-i)/40*math.pi)); v = 255          # vague d'arrivée
+        elif i < n and math.sin(t*2.6-(i % cols)*.45-(i//cols)*.3) > .93: y -= 1; v = min(255, v+40)
         d.rectangle([x+1, y, x+3, y+2], fill=v); d.rectangle([x, y+3, x+4, y+7], fill=v)
 
 @plan('chiffres')
 def c1(t, lt, dur):
-    k = since(t,'chiffres','56')
+    k = since(t,'chiffres','56')+1.1
     G = vg((0,6), (260,30), (480,6)); glow(G, 135, 260, 190, 60)
     order = sorted(range(560), key=lambda i: random.Random(i).random())[:int(56*ease(k/1.0)) if k > 0 else 0]
     d = ImageDraw.Draw(G); S = set(order)
@@ -288,12 +292,12 @@ def c1(t, lt, dur):
         titre(o, lt, 'Le *31 août*', size=90)
         if k > 0:
             nombre(o, str(int(56*ease(k/1.0))), k, 620, 340)
-            cap(o, 'TOMBENT MALADES', since(t,'chiffres','tombent'), 920)
+            cap(o, 'TOMBENT MALADES', k-.3, 920)
     return im, ov
 
 @plan('chiffres', 'lendemain')
 def c2(t, lt, dur):
-    k = since(t,'chiffres','143'); G = vg((0,8), (480,16)); d = ImageDraw.Draw(G)
+    k = since(t,'chiffres','143')+1.3; G = vg((0,8), (480,16)); d = ImageDraw.Draw(G)
     for y in range(160, 401, 30): d.line([16, y, 254, y], fill=44)
     d.line([16, 400, 254, 400], fill=220, width=2)
     u = ease(k/1.0) if k > 0 else 0
@@ -302,6 +306,10 @@ def c2(t, lt, dur):
             d.polygon([(x+70, 400-h), (x+82, 400-h-10), (x+82, 390), (x+70, 400)], fill=int(v*.45))
             d.polygon([(x, 400-h), (x+12, 400-h-10), (x+82, 400-h-10), (x+70, 400-h)], fill=int(v*.8))
             d.rectangle([x, 400-h, x+70, 399], fill=v)
+            for yy in range(396, int(400-h), -12): d.line([x, yy, x+70, yy], fill=int(v*.6))          # blocs empilés
+            sh = int((t*90) % 260); d.line([x+6, max(400-h, 400-sh), x+6, max(400-h, 418-sh)], fill=255, width=3)
+            for k_ in range(9):
+                q = (t*.8+k_/9) % 1; xx = x+8+(k_*29) % 58; d.rectangle([xx, 400-h-14-q*46, xx+2, 400-h-12-q*46], fill=int(255*(1-q)))
     motes(G, t, 40, 150)
     im = tone(G, EMBER)
     def ov(o):
@@ -325,9 +333,10 @@ def c3(t, lt, dur):
 def c4(t, lt, dur):
     G = vg((0,30), (240,150), (340,226), (370,90), (480,14)); glow(G, 225, 330, 70, 110)
     skyline(G, 352, 21, 46, 0, 90); paves(G, 368, 16, 50)
-    for i, (x, h, hat) in enumerate(((10,130,'top'), (62,100,'bonnet'), (96,70,None), (140,122,'cap'), (196,112,'bonnet'), (246,132,'top'), (290,90,'cap'))):
-        xx = (x+lt*34) % 340-30
-        rim(G, lambda d: person(d, xx, 426+(i % 2)*10, h, t*6+i, hat, hat == 'bonnet', 1, bag=i % 2 == 0), 6, 120, (1, -1))
+    for i, (x, h, kind) in enumerate(((10,130,'monsieur'), (62,118,'femme'), (100,120,'enfant'), (140,122,'ouvrier'), (196,116,'dame'), (246,132,'vieux'), (300,120,'enfant'))):
+        xx = (x+lt*(22 if kind == 'vieux' else 36)) % 340-30
+        figure(G, xx, 426+(i % 2)*10, h, kind, t*(8 if kind == 'enfant' else 6)+i, 1, bag=i % 2 == 0, light=140, seed=i+3, off=(1,-1))
+    birds(G, t, 150, 9, 30); dog(G, (lt*46+40) % 320-20, 452, t)
     cx = (lt*26+120) % 380-70
     d = ImageDraw.Draw(G); d.polygon([(cx-30,392), (cx+28,392), (cx+22,414), (cx-24,414)], fill=8)
     solid(G, lambda d: [d.ellipse([cx-26+i*14, 372+(i % 2)*6, cx-6+i*14, 394], fill=255) for i in range(3)], 8, 60, 3)
@@ -367,7 +376,7 @@ def m1(t, lt, dur):
         x = 99+i*12; y = 150+int(math.sin(i/6*math.pi)*22); glow(G, x, y, 14, 130); d = ImageDraw.Draw(G); d.rectangle([x-1, y-6, x+1, y], fill=250)
     for i, (x, h) in enumerate(((58,210), (212,205), (135,236))):
         arm = [(x-30, 300), (x+44, 234+math.sin(t*2.6)*6)] if i == 2 else None
-        rim(G, lambda dd: person(dd, x, 436, h, None, 'top' if i < 2 else None, False, 1 if i != 1 else -1, arm), 10, 200, (-1 if i != 1 else 1, -2))
+        figure(G, x, 436, h, ('monsieur','bourgeois','docteur')[i], None, 1 if i != 1 else -1, [None, arm[1]] if arm else None, light=200, seed=i*3+1, off=(-1 if i != 1 else 1, -2))
     d = ImageDraw.Draw(G); d.rectangle([0, 386, W, 480], fill=20); d.rectangle([0, 386, W, 392], fill=130); motes(G, t, 40, 180)
     im = camera(tone(G, SEPIA), 1.0+.12*ease(lt/dur), 135, 290)
     def ov(o):
@@ -595,7 +604,7 @@ def a1(t, lt, dur):
     im = camera(tone(G, COLD), 1.0+.14*ease(lt/dur), 135, 300)
     def ov(o):
         titre(o, lt, 'Quelque chose', '*ne colle pas*')
-        if since(t,'asile','hospice') > 0: cap(o, 'UN HOSPICE', since(t,'asile','hospice'), 1760-190, (36,66,108), size=64, label='À DEUX PAS DE LÀ')
+        if lt > 1.3: cap(o, 'UN HOSPICE', lt-1.3, 1760-190, (36,66,108), size=64, label='À DEUX PAS DE LÀ')
     return im, ov
 
 @plan('asile', 'enferme')
@@ -643,13 +652,13 @@ def b1(t, lt, dur):
         for y in (222, 300, 392): d.line([cx-60*s, y, cx+60*s, y], fill=26, width=6)
         for x in range(int(cx-44), int(cx+50), 15): d.line([x, 202, x+(x-cx)*.18, 418], fill=40)
     beam(G, 135, 60, 440, 8, 66, 90); d = ImageDraw.Draw(G); d.rectangle([0, 420, W, 480], fill=24)
-    rim(G, lambda dd: person(dd, 135, 440, 150, None, 'cap'), 8, 220, (-2, -1))
+    figure(G, 135, 440, 158, 'ouvrier', None, 1, light=220, seed=2, off=(-2,-1))
     for i in range(30):
         q = (t*.18+i/30) % 1; d = ImageDraw.Draw(G); d.point((52+math.sin(i*3+t)*40*q, 196-q*140), fill=150)
     im = camera(tone(G, SEPIA), 1.0+.1*ease(lt/dur), 135, 300)
     def ov(o):
         titre(o, lt, 'La brasserie', '*voisine*')
-        if since(t,'brasserie','aucun') > 0: cap(o, '0 OUVRIER MORT', since(t,'brasserie','aucun'), 1620, RED, size=68)
+        if since(t,'brasserie','aucun') > -.4: cap(o, '0 OUVRIER MORT', since(t,'brasserie','aucun')+.4, 1620, RED, size=68)
     return im, ov
 
 @plan('brasserie', 'eux')
@@ -670,7 +679,7 @@ def b2(t, lt, dur):
     im = camera(im, 1.18-.18*ease(lt/dur), 140, 300)
     def ov(o):
         titre(o, lt, 'Eux boivent', 'de la *bière*')
-        if since(t,'brasserie','privé') > 0: cap(o, 'ET UN PUITS PRIVÉ', since(t,'brasserie','privé'), 1630, (36,66,108))
+        if since(t,'brasserie','privé') > -1.0: cap(o, 'ET UN PUITS PRIVÉ', since(t,'brasserie','privé')+1.0, 1630, (36,66,108))
     return im, ov
 
 # =============== HAMPSTEAD ===============
@@ -736,7 +745,7 @@ def v3(t, lt, dur):
     rim(G, horse, 8, 190, (-1, -2))
     d = ImageDraw.Draw(G); d.line([x+92, 364, x+40, 368], fill=8, width=3); d.rectangle([x-28, 362, x+42, 378], fill=8)
     for i in range(5): d.rectangle([x-22+i*13, 344, x-14+i*13, 362], fill=236, outline=8); d.rectangle([x-20+i*13, 336, x-16+i*13, 344], fill=236, outline=8)
-    rim(G, lambda dd: person(dd, x+50, 368, 70, None, 'cap'), 8, 170)
+    figure(G, x+54, 396, 92, 'ouvrier', t*6, 1, light=190, seed=8)
     d = ImageDraw.Draw(G)
     for wx in (x-10, x+24):
         d.ellipse([wx-17, 368, wx+17, 402], outline=6, width=4)
@@ -746,7 +755,7 @@ def v3(t, lt, dur):
     im = camera(im, 1.3, x+80, 340)
     def ov(o):
         titre(o, lt, 'Elle adorait', '*le goût*')
-        if since(t,'veuve','broad') > 0: cap(o, 'DE BROAD STREET', since(t,'veuve','broad'), 1620)
+        if lt > .9: cap(o, 'DE BROAD STREET', lt-.9, 1620)
     return im, ov
 
 @plan('veuve', 'faisait', -1.20)
@@ -836,6 +845,9 @@ def courbe_img(u, ramp=EMBER):
         d.polygon(line+[(line[-1][0], 399), (line[0][0], 399)], fill=74)
         d.line(line, fill=248, width=3)
         x, y = line[-1]; d.ellipse([x-4, y-4, x+4, y+4], fill=255)
+        q = (CLOCK[0]*1.4) % 1; d.ellipse([x-4-q*16, y-4-q*16, x+4+q*16, y+4+q*16], outline=int(255*(1-q)))
+        for k_ in range(10):
+            q = (CLOCK[0]*.6+k_/10) % 1; xx = 20+(k_*47) % 230; d.point((xx, 398-q*60), fill=int(200*(1-q)))
     return tone(G, ramp), pts
 
 @plan('courbe')
@@ -872,11 +884,12 @@ def q2(t, lt, dur):
 def q3(t, lt, dur):
     im, pts = courbe_img(ease(lt/(dur*.8))); d = ImageDraw.Draw(im)
     x = pts[11][0]; dashed(d, [(x, 200), (x, 398)], (255,255,255), ease(lt/.8), 6, 4, 2)
+    lay = new()
     for i in range(7):
-        xx = 270-((lt*40+i*34) % 290); d2 = d
-        G = new(); 
-        m = new(); person(ImageDraw.Draw(m), xx, 462, 44, t*7+i, 'top' if i % 2 else 'bonnet', i % 3 == 0, -1)
-        a = np.array(im); a[np.array(m) > 127] = (196, 96, 66); im = Image.fromarray(a); d = ImageDraw.Draw(im)
+        xx = 270-((lt*40+i*34) % 290)
+        figure(lay, xx, 464, 52, ('monsieur','femme','enfant','ouvrier','dame','vieux','enfant')[i], t*7+i, -1, seed=i, light=235)
+    m = np.array(lay) > 4
+    a = np.array(im); a[m] = np.asarray(tone(lay.point(lambda v: min(255, v+90)), EMBER))[m]; im = Image.fromarray(a); d = ImageDraw.Draw(im)
     def ov(o):
         titre(o, lt, 'Les habitants', 'avaient *fui*')
         o.pix('POIGNÉE RETIRÉE', 760, 640, 5, (255,255,255), lt); o.pix('8 SEPT', int(x*4), 1650, 5, CREAM, lt)
@@ -893,9 +906,9 @@ def q4(t, lt, dur):
     im = tone(G, EMBER)
     def ov(o):
         titre(o, lt, 'Au total', size=90)
-        if k > -.3:
-            nombre(o, '+ DE %d' % int(600*ease((k+.3)/1.2)), k+.3, 660, 220)
-            cap(o, 'MORTS', since(t,'courbe','personnes'), 920, size=80)
+        if lt > .3:
+            nombre(o, '+ DE %d' % int(600*ease((lt-.3)/.9)), lt-.3, 660, 220)
+            cap(o, 'MORTS', lt-.6, 920, size=80)
     return im, ov
 
 # =============== LA FOSSE ===============
@@ -905,7 +918,7 @@ def r1(t, lt, dur):
     for x in range(-10, W, 34):
         h = r.randrange(150, 260); d.rectangle([x, 410-h, x+30, 410], fill=22)
     glow(G, 176, 330, 120, 150); paves(G, 408, 16, 56)
-    rim(G, lambda dd: person(dd, 112+lt*5, 432, 190, t*3, 'top', False, 1, [(96+lt*5, 340), (170+lt*5, 326)]), 6, 170, (2, -1))
+    figure(G, 112+lt*7, 434, 196, 'pasteur', t*3.4, 1, [None, (170+lt*7, 326)], light=180, seed=4, off=(2,-1))
     d = ImageDraw.Draw(G); lx = 170+lt*5; d.line([lx, 326, lx, 336], fill=10, width=2); d.rectangle([lx-7, 336, lx+7, 356], fill=250, outline=10, width=2)
     smoke(G, t, 260, 480, 55)
     im = camera(tone(G, SEPIA), 1.0+.18*ease(lt/dur), 150, 320)
@@ -972,7 +985,7 @@ def coupe(t, lv, leak):
 
 @plan('source', 'puis', 0.85)
 def r4(t, lt, dur):
-    fu = since(t,'source','fuyait'); im = coupe(t, .25+.65*ease(lt/(dur*.5)), ease((fu+.6)/1.8)); d = ImageDraw.Draw(im)
+    fu = since(t,'source','fuyait')+.9; im = coupe(t, .25+.65*ease(lt/(dur*.5)), ease((fu+.6)/1.8)); d = ImageDraw.Draw(im)
     for k in range(10):
         q = (t*2.2+k/10) % 1; d.rectangle([38, 200+q*(62), 42, 207+q*62], fill=(168,214,84))
     im = camera(im, 1.0+.08*ease(lt/dur), 135, 300)
@@ -997,7 +1010,7 @@ def f1(t, lt, dur):
     G = vg((0,16), (300,40), (480,8)); beam(G, 135, 0, 470, 20, 150, 74); d = ImageDraw.Draw(G)
     for x in (28, 242): d.rectangle([x-12, 130, x+12, 400], fill=58, outline=96)
     for i, x in enumerate((66, 135, 204)):
-        rim(G, lambda dd: person(dd, x, 374, 170, None, 'top', False, -1 if i == 2 else 1), 8, 180, (-1, -2))
+        figure(G, x, 376, 178, ('bourgeois','monsieur','vieux')[i], None, -1 if i == 2 else 1, light=185, seed=i*7+2, off=(-1,-2))
     d = ImageDraw.Draw(G); d.rectangle([10, 334, 260, 480], fill=22); d.rectangle([10, 334, 260, 344], fill=150)
     for i in range(3): d.rectangle([28+i*82, 362, 90+i*82, 448], outline=70, width=3)
     im = camera(tone(G, SEPIA), 1.15-.15*ease(lt/dur), 135, 300)
