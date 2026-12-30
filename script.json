@@ -1,19 +1,19 @@
 {
- "slug": "le-trou-de-kola",
- "mood": "tension",
+ "slug": "le-signal-wow",
+ "mood": "mystere",
  "tempo": 0.97,
  "cover_ms": 120000,
- "publish_at": "2027-01-01 12:30",
- "caption": "Le trou le plus profond jamais creusé\nDes années à percer la Terre, et au fond, des choses que personne n'attendait.\n#science #terre #decouverte #urss",
+ "publish_at": "2027-01-01 19:00",
+ "caption": "Le signal venu de l'espace qu'on n'a jamais réentendu\nSoixante-douze secondes, un mot écrit en rouge, et une question encore ouverte.\n#espace #science #mystere #astronomie",
  "scenes": [
-  ["hook", "Regarde ce petit couvercle de métal, rouillé, vissé dans le sol. Tu pourrais marcher dessus sans le voir. En dessous, il y a un trou de plus de douze kilomètres. Le plus profond que l'homme ait jamais creusé vers le centre de la Terre. Et personne n'était prêt pour ce qu'il contenait."],
-  ["guerre", "Tout commence pendant la guerre froide. Les Américains et les Soviétiques se battent pour l'espace. Mais il existe une autre course, silencieuse, vers le bas. En {1970|mille neuf cent soixante-dix}, dans le Grand Nord russe, sur la presqu'île de Kola, les foreuses démarrent."],
-  ["descente", "L'objectif : quinze kilomètres. Mètre après mètre, la roche remonte à la surface, et les géologues découvrent que leurs livres se trompaient. La couche qu'ils attendaient n'est pas là. Sous leurs foreuses, ce n'est pas la Terre qu'on leur avait enseignée."],
-  ["eau", "Et il y a plus étrange. À des kilomètres sous tes pieds, ils trouvent de l'eau. Elle n'est pas descendue de la surface. Elle semble venir des minéraux eux-mêmes, prisonnière sous une couche de roche."],
-  ["fossiles", "Puis, à plus de six kilomètres, sous le microscope, apparaissent de minuscules fossiles. Du plancton. Intacts, ou presque. Les restes d'êtres vivants, d'un océan disparu depuis des milliards d'années."],
-  ["chaleur", "Et plus on descend, plus ça chauffe. Ils attendaient environ cent degrés. Ils en trouvent près de cent quatre-vingts. La roche ne se comporte plus comme de la roche : elle devient presque molle."],
-  ["arret", "En {1989|mille neuf cent quatre-vingt-neuf}, le trou atteint {12 262|douze mille deux cent soixante-deux} mètres. Aller plus loin devient impossible, les outils ne supportent plus la chaleur. L'argent manque, l'Union soviétique disparaît, et le chantier est abandonné."],
-  ["echelle", "Et maintenant, le plus vertigineux. Douze kilomètres, c'est à peine deux millièmes du chemin jusqu'au centre. Si la Terre était une pomme, nous n'aurions même pas traversé la peau."],
-  ["fin", "Nous avons marché sur la Lune, envoyé des sondes au bout du système solaire. Et sous nos pieds, presque tout reste inconnu. Et toi… qu'est-ce que tu crois qu'il y a, tout en bas ?"]
+  ["hook", "Regarde cette feuille de chiffres. Au milieu, un homme a entouré six caractères au stylo rouge, et il a écrit un seul mot : Wow. Il vient peut-être de lire la chose la plus étrange jamais reçue du ciel. Et depuis, personne n'a réussi à la retrouver."],
+  ["ohio", "Nous sommes en août {1977|mille neuf cent soixante-dix-sept}, dans l'Ohio. Un grand radiotélescope, qu'on appelle Big Ear, la grande oreille, écoute l'espace. Jour et nuit, sans personne devant, il balaie le ciel à la recherche d'un signe de vie."],
+  ["papier", "Une machine imprime ce qu'il entend. Des colonnes de petits chiffres. Du bruit, encore du bruit. Quelques jours plus tard, l'astronome Jerry Ehman feuillette les pages à la main, une par une, sans s'attendre à rien."],
+  ["code", "Et soudain : {6EQUJ5|six, E, Q, U, J, cinq}. Ce n'est pas un message. C'est la force du signal, qui monte, atteint un sommet, puis redescend. Exactement ce qu'on attend d'une source lointaine qui traverse le champ du télescope."],
+  ["duree", "Le tout dure {72|soixante-douze} secondes. Et il arrive tout près d'une fréquence très particulière, celle de l'hydrogène. L'élément le plus courant de l'Univers."],
+  ["pourquoi", "Imagine que tu veuilles te faire entendre d'une autre civilisation. Quel canal choisirais-tu ? Des scientifiques avaient proposé celui-là, justement. Et le signal tombe presque exactement dessus. Voilà pourquoi les mains tremblent."],
+  ["retour", "Alors on écoute à nouveau. Le même coin du ciel, vers la constellation du Sagittaire. Encore et encore, avec des instruments bien meilleurs. Pendant des années, on attend qu'il revienne. Rien. Le silence."],
+  ["pistes", "Alors quoi ? Un avion, un satellite ? Rien ne colle vraiment. En {2024|deux mille vingt-quatre}, des chercheurs proposent une explication : un nuage d'hydrogène qui se serait brusquement mis à briller. Une piste sérieuse, mais pas une preuve."],
+  ["fin", "Près de cinquante ans plus tard, il reste une feuille, un cercle rouge, et une question. Nous écoutons le ciel depuis si peu de temps. Et toi… si le signal revenait ce soir, est-ce qu'il faudrait répondre ?"]
  ]
 }

@@ -33,3 +33,4 @@
 - Le détroit de Malacca, point faible de la Chine (géopolitique, 31/12/2026 19h00)
 - Les dix jours effacés de 1582 (histoire, 01/01/2027 09h30)
 - Le forage de Kola (science/Terre, 01/01/2027 12h30)
+- Le signal Wow! de 1977 (espace, 01/01/2027 19h00)

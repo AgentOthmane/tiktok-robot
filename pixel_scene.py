@@ -1,173 +1,181 @@
-"""Le forage de Kola."""
+"""Le signal Wow!"""
 import os, sys, math, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pixel'))
 from scene import *
 
-def couches(G, dec=0.0, x0=0, x1=270, haut=200, seed=5):
-    d = ImageDraw.Draw(G); r = random.Random(seed)
-    for i in range(-1, 14):
-        y = haut+i*30-(dec % 30); n = i+int(dec//30)
-        if y+30 < haut: continue
-        c = 34+(n*47) % 90
-        d.polygon([(x0, max(haut,y)), (x1, max(haut,y+6*math.sin(n))), (x1, y+32), (x0, y+32)], fill=c)
-        rr = random.Random(n*13+seed)
-        for k in range(14): px, py = rr.randrange(x0, x1), y+rr.randrange(4,28); d.rectangle([px, py, px+2, py+1], fill=c+50) if py > haut else None
-def trou(G, t, prof, x=135, haut=200):
-    d = ImageDraw.Draw(G); d.rectangle([x-7, haut, x+7, prof], fill=4); d.line([x, haut-60, x, prof-8], fill=210, width=3)
-    for i in range(int((prof-haut)/14)):
-        y = haut+i*14+(t*40) % 14
-        if y < prof-10: d.line([x-3, y, x+3, y+4], fill=120)
-    d.polygon([(x-8, prof-14), (x+8, prof-14), (x, prof+2)], fill=255); glow(G, x, prof, 22, 170)
-def derrick(G, x, base, h, lum=12, edge=215):
+def feuille(G, t, cercle=0.0, mot=False, code='6EQUJ5', y0=196, lum=222, defile=0.0):
+    d = ImageDraw.Draw(G); d.rectangle([22,y0,248,y0+246], fill=lum, outline=30, width=2)
+    r = random.Random(3)
+    for j in range(16):
+        y = y0+14+j*15-(defile % 15)
+        for i in range(12):
+            v = r.choice('1 1 2 11 3  2 1')
+            if not (i == 6 and 4 <= j <= 9): d.text((36+i*18, y), v, font=font(11), fill=60, anchor='mm')
+    for k, ch in enumerate(code): d.text((144, y0+74+k*15), ch, font=font(15), fill=10, anchor='mm')
+    for y in range(y0+8, y0+240, 20): d.ellipse([25,y,29,y+4], fill=40); d.ellipse([241,y,245,y+4], fill=40)
+def rouge(o_im, cercle, mot, y0=196):
+    """cercle rouge et mot, dessinés en couleur par-dessus."""
+    d = ImageDraw.Draw(o_im)
+    if cercle > 0: d.arc([128, y0+62, 160, y0+162], -90, -90+360*ease(clamp(cercle)), fill=(230,30,30), width=4)
+    if mot: d.text((202, y0+100), 'Wow!', font=font(24), fill=(230,30,30), anchor='mm')
+    return o_im
+def radio(G, t, x=135, base=410, s=1.0, an=0.0):
     d = ImageDraw.Draw(G)
-    d.line([x-h*.26, base, x-h*.05, base-h], fill=edge, width=3); d.line([x+h*.26, base, x+h*.05, base-h], fill=edge, width=3)
-    for i in range(1, 6):
-        a, b = i/6, (i-1)/6; wa, wb = h*(.26-.21*a), h*(.26-.21*b)
-        d.line([x-wa, base-h*a, x+wa, base-h*a], fill=edge); d.line([x-wb, base-h*b, x+wa, base-h*a], fill=edge)
-    d.rectangle([x-h*.07, base-h-6, x+h*.07, base-h], fill=edge)
-def toundra(t, a=110, sol=330):
-    G = fond(8, 70, 20, 190, 220, 130, a); ciel(G, t, 40, 180); d = ImageDraw.Draw(G)
-    d.polygon([(0,sol),(60,sol-14),(130,sol-2),(210,sol-18),(270,sol-4),(270,480),(0,480)], fill=22); return G
-def neige(G, t, n=80):
-    d = ImageDraw.Draw(G); r = random.Random(7)
+    d.rectangle([x-110*s, base-8, x+110*s, base], fill=30, outline=150)
+    d.polygon([(x-100*s,base-8), (x-86*s,base-96*s), (x-70*s,base-8)], outline=220, width=2)
+    for i in range(7): d.line([x-100*s+i*4*s, base-8, x-86*s, base-96*s], fill=150)
+    pts = [(x+96*s-math.sin(i/12*math.pi)*18*s, base-8-i*9*s) for i in range(13)]
+    d.line(pts, fill=235, width=max(3,int(5*s)))
+    for p in pts[::3]: d.line([p, (x+108*s, base-8)], fill=120)
+    d.rectangle([x-8*s, base-24*s, x+6*s, base-8], fill=200)
+def onde(G, x0, y0, x1, y1, t, n=6, col=240):
+    d = ImageDraw.Draw(G); an = math.atan2(y1-y0, x1-x0); L = math.hypot(x1-x0, y1-y0)
     for i in range(n):
-        x = (r.randrange(W)+t*14+math.sin(t+i)*6) % W; y = (r.randrange(H)+t*r.uniform(18,40)) % H; d.point((x, y), fill=r.randrange(150,255))
-def couvercle(G, x, y, r, t=0):
-    d = ImageDraw.Draw(G); d.ellipse([x-r, y-r*.45+10, x+r, y+r*.45+10], fill=20)
-    solid(G, lambda d: d.ellipse([x-r, y-r*.45, x+r, y+r*.45], fill=255), 50, 180, 5); d = ImageDraw.Draw(G)
-    for i in range(10):
-        a = i*math.pi/5; d.ellipse([x+r*.78*math.cos(a)-4, y+r*.35*math.sin(a)-3, x+r*.78*math.cos(a)+4, y+r*.35*math.sin(a)+3], fill=230, outline=30)
-    d.ellipse([x-r*.3, y-r*.14, x+r*.3, y+r*.14], outline=40, width=2)
+        u = (i/n+t*.45) % 1; x, y = x0+(x1-x0)*u, y0+(y1-y0)*u; r = 10+10*u
+        a = math.degrees(an); d.arc([x-r,y-r,x+r,y+r], a-60, a+60, fill=int(col*(.35+.65*u)), width=3)
+def nuit(t, a=90, sol=10, soly=410): 
+    G = fond(4, 30, 8, 135, 250, 160, a); ciel(G, t, 120, 380); ImageDraw.Draw(G).rectangle([0,soly,W,H], fill=sol); return G
+INT = [6, 14, 26, 30, 19, 5]
 
-@S('hook', t1='Regarde ce', t2='*couvercle rouillé.*', ramp=EMBER, z=.2, cy=330)
+@S('hook', t1='Regarde cette', t2='*feuille.*', ramp=PAPER, z=.16, cy=300)
 def h1(t, lt, dur):
-    G = fond(10, 50, 12, 135, 300, 160, 100); couvercle(G, 135, 330, 90, t); neige(G, t, 50); return G
-@S('hook', 'marcher', -.7, t1='Tu pourrais', t2='*marcher dessus.*', ramp=COLD)
+    G = fond(16, 50, 12, 135, 300, 170, 90); feuille(G, t, defile=max(0, 1-lt)*60); return G
+@S('hook', 'entouré', -.7, t1='Un seul mot :', t2='*Wow !*', ramp=PAPER, z=0)
 def h2(t, lt, dur):
-    G = toundra(t, 100, 380); couvercle(G, 150, 412, 26); figure(G, 20+lt*46, 420, 130, 'ouvrier', phase=t*6, face=1, seed=3, light=235); neige(G, t); return G
-@S('hook', 'dessous', -.5, t1='En dessous :', t2='*plus de 12 km.*', ramp=EMBER, punch='12 KM', punchw='douze', py=1440, z=.04)
+    G = fond(16, 50, 12, 135, 300, 170, 90); feuille(G, t)
+    return rouge(tone(G, PAPER), since(t,'hook','entouré')/.9, since(t,'hook','écrit') > 0)
+@S('hook', 'peut', -.8, t1='Reçu du ciel', t2="*ce soir d'été.*", ramp=COLD, punch='WOW !', punchw='peut', py=1440)
 def h3(t, lt, dur):
-    G = vg((0,60), (200,40), (480,10)); couches(G, 0, haut=200); couvercle(G, 135, 198, 30); trou(G, t, 200+250*ease(lt/2.6)); return G
-@S('guerre', t1='La guerre froide,', t2="*la course à l'espace.*", size=64, ramp=DUSK)
-def g1(t, lt, dur):
-    G = fond(6, 36, 8, 135, 420, 170, 100, sol=14, soly=440); ciel(G, t, 90, 400)
-    for i, x in enumerate((80, 190)):
-        y = 400-190*ease(lt/(dur+.4))-i*20
-        rim(G, lambda d: [d.polygon([(x,y-46),(x-10,y-28),(x-10,y+18),(x+10,y+18),(x+10,y-28)], fill=255), d.polygon([(x-10,y),(x-20,y+22),(x-10,y+18)], fill=255), d.polygon([(x+10,y),(x+20,y+22),(x+10,y+18)], fill=255)], 160, 250)
-        glow(G, x, y+34, 20, 230); smoke(G, t, int(x), int(y+40), 30)
+    G = nuit(t, 110); radio(G, t, 135, 418, .8); onde(G, 40, 170, 190, 350, t); return G
+@S('ohio', t1='Août 1977,', t2='*dans l\'Ohio.*', ramp=DUSK, ban='ÉTATS-UNIS', banw='Ohio')
+def o1(t, lt, dur):
+    G = nuit(t, 100); radio(G, t, 135, 418, 1.0); return G
+@S('ohio', 'grande', -.8, t1='Big Ear,', t2='*la grande oreille.*', ramp=COLD)
+def o2(t, lt, dur):
+    G = nuit(t, 120); radio(G, t, 135, 420, 1.15); onde(G, 135, 150, 230, 330, t, 5); return G
+@S('ohio', 'Jour', -.4, t1='Jour et nuit,', t2='*il écoute.*', ramp=DUSK)
+def o3(t, lt, dur):
+    u = (lt*.45) % 1; G = fond(int(10+80*max(0,math.sin(u*6.28))), int(36+90*max(0,math.sin(u*6.28))), 8, 135, 250, 130, 80); d = ImageDraw.Draw(G)
+    a = math.pi+u*2*math.pi; x, y = 135+105*math.cos(a), 320+110*math.sin(a); d.ellipse([x-13,y-13,x+13,y+13], fill=250)
+    d.rectangle([0,412,W,H], fill=10); radio(G, t, 135, 420, .9); return G
+@S('papier', t1='Une machine', t2='*imprime.*', ramp=PAPER)
+def p1(t, lt, dur):
+    G = fond(10, 46, 10, sol=16, soly=430); d = ImageDraw.Draw(G); h = int(clamp(lt/2.4)*190)
+    d.rectangle([70,238,200,238+h], fill=225)
+    r = random.Random(int(5))
+    for j in range(h//12):
+        for i in range(8): d.text((80+i*16, 248+j*12), r.choice(' 1 2 1 1'), font=font(10), fill=50, anchor='mm')
+    solid(G, lambda d: d.rectangle([48,196,222,240], fill=255), 40, 170, 6); d = ImageDraw.Draw(G)
+    for x in (66,86,106): d.ellipse([x-4,210,x+4,218], fill=250 if math.sin(t*8+x) > 0 else 60)
     return G
-@S('guerre', 'autre', -.5, t1='Une autre course :', t2='*vers le bas.*', ramp=TEAL)
-def g2(t, lt, dur):
-    G = vg((0,60), (200,40), (480,8)); couches(G, t*14, haut=230); trou(G, t, 300+150*ease(lt/dur), haut=230); derrick(G, 135, 232, 70); return G
-@S('guerre', '1970', -.3, t1='Presqu\'île', t2='*de Kola.*', ramp=COLD, ban='1970 • GRAND NORD RUSSE', banw='Nord', col=(40,90,150))
-def g3(t, lt, dur):
-    k = ease(clamp(lt/2.8)); cam = camlerp((40, 62, 2.6), (32, 68, 9), k, cy=300); im = carte(cam, {'Russia': (120,100,150)}); d = ImageDraw.Draw(im)
-    x, y = cam(30.6, 69.4); u = t % 1; d.ellipse([x-6-22*u,y-6-22*u,x+6+22*u,y+6+22*u], outline=(255,140,100)); d.ellipse([x-5,y-5,x+5,y+5], fill=(255,110,80)); return im
-@S('guerre', 'foreuses', -.6, t1='Les foreuses', t2='*démarrent.*', ramp=COLD, shake=lambda lt: 1)
-def g4(t, lt, dur):
-    G = toundra(t, 110, 380); derrick(G, 135, 390, 210); d = ImageDraw.Draw(G); y = 200+(t*90) % 170; d.rectangle([129,y,141,y+22], fill=250); neige(G, t, 120); return G
-@S('descente', t1='*L\'objectif.*', ramp=EMBER, num=lambda t, lt: f'{int(15*ease(lt/1.6))} KM')
-def d1(t, lt, dur):
-    G = vg((0,50), (240,30), (480,8)); d = ImageDraw.Draw(G); d.line([135,240,135,450], fill=200, width=2)
-    for k in range(16):
-        y = 240+k*14; on = lt > k*.09; d.line([135-(16 if k % 5 == 0 else 8), y, 135, y], fill=255 if on else 70, width=2)
-        if k % 5 == 0: d.text((112, y), str(k), font=font(12), fill=230, anchor='rm')
-    d.ellipse([152,436,176,460], outline=255, width=2); return G
-@S('descente', 'géologues', -1.0, t1='Les livres', t2='*se trompaient.*', ramp=SEPIA, note='SCHÉMA SIMPLIFIÉ')
-def d2(t, lt, dur):
-    G = vg((0,50), (240,30), (480,8)); couches(G, t*20, 30, 240, 210); trou(G, t, 420, haut=210); return G
-@S('descente', 'couche', -.8, t1="La couche attendue", t2="*n'est pas là.*", size=68, ramp=SEPIA, note='SCHÉMA SIMPLIFIÉ')
-def d3(t, lt, dur):
-    G = fond(10, 40, 10); d = ImageDraw.Draw(G)
-    for x, titre_ in ((76,'PRÉVU'), (196,'TROUVÉ')):
-        d.text((x, 214), titre_, font=font(15), fill=255, anchor='mm'); d.rectangle([x-46,232,x+46,328], fill=120); d.rectangle([x-46,328,x+46,430], fill=60 if x < 135 else 120)
-    d.text((76, 378), 'BASALTE', font=font(14), fill=230, anchor='mm'); d.text((196, 280), 'GRANITE', font=font(14), fill=20, anchor='mm'); d.text((76, 280), 'GRANITE', font=font(14), fill=20, anchor='mm')
-    if since(t,'descente','pas') > 0: d.text((196, 378), 'GRANITE', font=font(14), fill=20, anchor='mm')
-    else: d.text((196, 378), '?', font=font(30), fill=250, anchor='mm')
+@S('papier', 'bruit', -.7, t1='Du bruit,', t2='*encore du bruit.*', ramp=TOXIC)
+def p2(t, lt, dur):
+    G = fond(6, 24, 6); d = ImageDraw.Draw(G); r = random.Random(int(t*14))
+    for k, y in enumerate((250, 320, 390)):
+        d.line([(x, y+r.uniform(-16,16)) for x in range(10, 262, 5)], fill=220-k*40, width=2)
     return G
-@S('eau', t1='Sous tes pieds,', t2="*de l'eau.*", ramp=TEAL, punch="DE L'EAU", punchw="l'eau", py=1440)
-def e1(t, lt, dur):
-    G = vg((0,40), (240,28), (480,8)); couches(G, t*10, haut=190); d = ImageDraw.Draw(G); r = random.Random(3)
-    for i in range(int(40*clamp(lt/1.8))):
-        x, y = r.randrange(20,250), r.randrange(220,450); u = math.sin(t*3+i)*1.5; d.ellipse([x-4,y-6+u,x+4,y+4+u], fill=250); d.polygon([(x-3,y-4+u),(x,y-11+u),(x+3,y-4+u)], fill=250)
-    return G
-@S('eau', 'surface', -.8, t1='Elle vient', t2='*de la roche.*', ramp=TEAL, note='HYPOTHÈSE DES CHERCHEURS')
-def e2(t, lt, dur):
-    G = fond(6, 30, 8); d = ImageDraw.Draw(G)
-    d.rectangle([0,230,270,262], fill=30, outline=200)
-    d.rectangle([0,262,270,470], fill=60); r = random.Random(9)
-    for i in range(36):
-        x, y = r.randrange(16,254), r.randrange(290,450); d.polygon([(x-10,y),(x,y-9),(x+11,y+1),(x+1,y+9)], fill=100)
-        u = (t*.5+i*.13) % 1; yy = y-u*(y-268); d.ellipse([x-3,yy-3,x+3,yy+3], fill=255)
-    return G
-@S('fossiles', t1='Sous le microscope,', t2='*des fossiles.*', size=68, ramp=SEPIA, num='+ 6 km', numw='six', z=.16)
-def f1(t, lt, dur):
-    G = fond(8, 26, 8); d = ImageDraw.Draw(G); d.ellipse([40,210,230,400], fill=150, outline=240, width=6)
-    r = random.Random(12)
-    for i in range(int(14*clamp(lt/2.4))):
-        x, y = 135+r.uniform(-66,66), 305+r.uniform(-66,66); s = r.uniform(7,15); an = t*.2+i
-        d.ellipse([x-s,y-s,x+s,y+s], outline=30, width=2)
-        for k in range(8): d.line([x, y, x+s*math.cos(an+k*math.pi/4), y+s*math.sin(an+k*math.pi/4)], fill=40)
-    d.line([200,388,240,440], fill=220, width=10); return G
-@S('fossiles', 'restes', -.6, t1="Un océan", t2='*disparu.*', ramp=COLD, ban='DES MILLIARDS D\'ANNÉES', banw='milliards')
-def f2(t, lt, dur):
-    G = fond(20, 90, 14, 135, 220, 150, 110); mer(G, t, 250, 40, 160); motes(G, t, 90, 200); d = ImageDraw.Draw(G); r = random.Random(2)
-    for i in range(22):
-        x = (r.randrange(W)+t*9) % W; y = r.randrange(300,460)+math.sin(t+i)*5; s = r.uniform(3,9); d.ellipse([x-s,y-s,x+s,y+s], outline=230); d.ellipse([x-2,y-2,x+2,y+2], fill=240)
-    return G
-def thermo(G, x, v, label):
-    d = ImageDraw.Draw(G); d.rounded_rectangle([x-12,220,x+12,420], 12, outline=230, width=3); d.ellipse([x-22,400,x+22,444], fill=255)
-    h = 180*v/200; d.rectangle([x-6,410-h,x+6,412], fill=255); d.text((x, 460), label, font=font(13), fill=235, anchor='mm')
-    d.text((x, 205), f'{int(v)}°', font=font(24), fill=255, anchor='mm')
-@S('chaleur', t1='Plus on descend,', t2='*plus ça chauffe.*', size=72, ramp=EMBER, z=.05)
+@S('papier', 'Quelques', -.3, t1='Puis Jerry Ehman', t2='*lit les pages.*', size=72, ramp=SEPIA, ban='ASTRONOME', banw='astronome')
+def p3(t, lt, dur):
+    G = fond(8, 50, 8, 180, 260, 130, 130, sol=20, soly=420); d = ImageDraw.Draw(G); d.rectangle([60,330,250,342], fill=110)
+    figure(G, 66, 440, 160, 'docteur', face=1, seed=21, arms=[None,(128,322)]); d = ImageDraw.Draw(G)
+    u = (t*1.4) % 1; d.polygon([(130,330),(200,330),(200-60*u,276+20*u),(132,286)], fill=225, outline=40); d.rectangle([128,322,210,332], fill=200); return G
+@S('code', t1='Et soudain :', t2='*6EQUJ5.*', ramp=PAPER, z=0, shake=lambda lt: 2 if lt < .35 else 0)
 def c1(t, lt, dur):
-    G = vg((0,10), (250,50), (480,170)); couches_ = None; d = ImageDraw.Draw(G)
-    trou(G, t, 220+220*ease(lt/dur), haut=200); glow(G, 135, 470, 130, 230); motes(G, t, 80, 250); return G
-@S('chaleur', 'attendaient', -.6, t1='Prévu : 100°.', t2='*Trouvé : 180°.*', ramp=EMBER)
+    G = fond(16, 50, 12, 135, 300, 170, 90); feuille(G, t); return rouge(tone(G, PAPER), lt/1.0, False)
+@S('code', 'force', -.9, t1='La force', t2='*du signal.*', ramp=COLD, note='INTENSITÉ REPRÉSENTÉE PAR LES CARACTÈRES')
 def c2(t, lt, dur):
-    G = fond(8, 50, 14, 195, 340, 110, 140); thermo(G, 76, 100*ease(lt/1.0), 'PRÉVU'); thermo(G, 194, 180*ease(since(t,'chaleur','trouvent',-.2)/1.4), 'RÉEL'); return G
-@S('chaleur', 'roche', -.3, t1='La roche', t2='*devient presque molle.*', size=68, ramp=EMBER)
+    G = fond(6, 30, 6); d = ImageDraw.Draw(G); d.line([30,420,250,420], fill=200, width=2)
+    pts = []
+    for i, (ch, v) in enumerate(zip('6EQUJ5', INT)):
+        x = 48+i*36; u = ease(clamp((lt-.2-i*.4)/.35)); h = v*6*u
+        if u > 0:
+            d.rectangle([x-12, 420-h, x+12, 420], fill=150 if i != 3 else 245); pts.append((x, 420-h))
+        d.text((x, 438), ch, font=font(18), fill=255, anchor='mm')
+    if len(pts) > 1: d.line(pts, fill=255, width=2)
+    return G
+@S('code', 'Exactement', -.4, t1='Une source lointaine', t2='*qui passe.*', size=68, ramp=DUSK, note='SCHÉMA SIMPLIFIÉ')
 def c3(t, lt, dur):
-    G = fond(8, 60, 10, 135, 320, 150, 150); d = ImageDraw.Draw(G)
-    for i in range(6):
-        y = 230+i*40; pts = [(x, y+math.sin(x*.05+t*3+i)*(3+i*2)) for x in range(0, 271, 6)]
-        d.line(pts, fill=250-i*14, width=9)
+    G = nuit(t, 80); beam(G, 135, 410, 180, 70, 10, 110); radio(G, t, 135, 420, .55); d = ImageDraw.Draw(G)
+    x = 20+230*clamp(lt/dur); glow(G, x, 230, 26, 240); d = ImageDraw.Draw(G); d.ellipse([x-6,224,x+6,236], fill=255)
+    k = math.exp(-((x-135)/45)**2); d.rectangle([60,300-60*k,72,300], fill=240); return G
+@S('duree', t1='Il dure', t2='*72 secondes.*', ramp=EMBER, num=lambda t, lt: f'{int(72*ease(lt/1.0))} s')
+def d1(t, lt, dur):
+    G = fond(6, 40, 8); d = ImageDraw.Draw(G); d.ellipse([65,250,205,390], outline=110, width=6)
+    u = ease(lt/2.6); d.arc([65,250,205,390], -90, -90+360*u, fill=255, width=8); a = -math.pi/2+2*math.pi*u; d.line([135,320,135+54*math.cos(a),320+54*math.sin(a)], fill=255, width=3); return G
+@S('duree', 'fréquence', -.8, t1="La fréquence", t2="*de l'hydrogène.*", ramp=TEAL, num='1420', numw='fréquence', note='FRÉQUENCE EN MHZ')
+def d2(t, lt, dur):
+    G = fond(6, 30, 8); d = ImageDraw.Draw(G); d.line([16,420,254,420], fill=200, width=2); r = random.Random(int(t*10))
+    for x in range(18, 254, 5):
+        h = r.uniform(4,18) if abs(x-150) > 5 else 130*ease(lt/1.2); d.line([x,420,x,420-h], fill=255 if abs(x-150) <= 5 else 110, width=3)
     return G
-@S('arret', t1='*Le record.*', ramp=COLD, num=lambda t, lt: f"{int(12262*ease(lt/2.6)):,}".replace(',', ' '), numw='1989')
-def a1(t, lt, dur):
-    G = vg((0,40), (240,30), (480,8)); couches(G, t*60*(1-ease(lt/dur)), haut=270); trou(G, t, 300+150*ease(lt/2.6), haut=270); return G
-@S('arret', 'impossible', -1.0, t1="L'URSS disparaît.", t2='*Chantier abandonné.*', size=68, ramp=DUSK)
-def a2(t, lt, dur):
-    G = toundra(t, 80, 380); derrick(G, 135, 390, 200, edge=int(215-140*ease(lt/dur)))
-    d = ImageDraw.Draw(G); d.line([150,300,190,318], fill=120, width=3); neige(G, t, 150); return G
-@S('echelle', t1='2 millièmes', t2='*du chemin.*', ramp=DUSK, note='ÉCHELLE DE LA LIGNE RESPECTÉE')
-def x1(t, lt, dur):
-    G = fond(4, 20, 4); ciel(G, t, 80, 460); d = ImageDraw.Draw(G); R = 110; cx, cy = 135, 320
-    for r, c in ((R,90),(int(R*.55),150),(int(R*.19),245)): d.ellipse([cx-r,cy-r,cx+r,cy+r], fill=c)
-    d.pieslice([cx-R,cy-R,cx+R,cy+R], -95, -85, fill=30)
-    d.line([cx, cy-R, cx, cy-R+1], fill=255, width=3); u = (t % 1.2)/1.2
-    d.ellipse([cx-3-14*u,cy-R-3-14*u,cx+3+14*u,cy-R+3+14*u], outline=255); return G
-@S('echelle', 'pomme', -.6, t1='Même pas', t2="*la peau d'une pomme.*", size=72, ramp=TOXIC, z=.2, cy=290)
-def x2(t, lt, dur):
-    G = fond(6, 34, 8); solid(G, lambda d: [d.ellipse([52,226,152,390], fill=255), d.ellipse([118,226,218,390], fill=255)], 90, 210, 16)
-    d = ImageDraw.Draw(G); d.line([135,240,142,196], fill=60, width=6); d.ellipse([144,190,182,212], fill=150)
-    d.line([135,232,135,232+10*ease(lt/1.5)], fill=10, width=3); return G
-@S('fin', t1='Nous avons marché', t2='*sur la Lune.*', size=68, ramp=COLD)
-def z1(t, lt, dur):
-    G = fond(4, 20, 4); ciel(G, t, 120, 470); glow(G, 160, 250, 80, 140); d = ImageDraw.Draw(G); d.ellipse([112,202,208,298], fill=220)
-    for x, y, r in ((140,234,11),(178,262,8),(160,224,5)): d.ellipse([x-r,y-r,x+r,y+r], fill=170)
-    d.pieslice([-90,380,360,800], 180, 360, fill=60); figure(G, 66, 396, 80, 'ouvrier', face=1, seed=6, light=230); d = ImageDraw.Draw(G); d.ellipse([57,312,77,332], outline=255, width=3); return G
-@S('fin', 'sous', -.6, t1='Sous nos pieds,', t2="*presque tout est inconnu.*", size=60, ramp=EMBER)
-def z2(t, lt, dur):
-    G = vg((0,40), (200,30), (480,6)); couches(G, t*12, haut=200); d = ImageDraw.Draw(G); d.rectangle([0,int(330+20*math.sin(t)),270,480], fill=6)
-    figure(G, 135, 200, 70, 'femme', face=1, seed=4, light=240); d = ImageDraw.Draw(G)
-    for i, (x, y) in enumerate(((70,390),(190,420),(135,365))):
-        if lt > .3+i*.5: d.text((x, y), '?', font=font(34), fill=180, anchor='mm')
+@S('duree', 'élément', -.5, t1="Le plus courant", t2="*de l'Univers.*", ramp=DUSK)
+def d3(t, lt, dur):
+    G = fond(4, 24, 4); ciel(G, t, 160, 470); atome_ = None; d = ImageDraw.Draw(G); glow(G, 135, 310, 80, 190); d = ImageDraw.Draw(G)
+    d.ellipse([123,298,147,322], fill=250); d.ellipse([55,270,215,350], outline=140); a = t*2.2; x, y = 135+80*math.cos(a), 310+40*math.sin(a); d.ellipse([x-6,y-6,x+6,y+6], fill=255)
+    d.text((135,310), 'H', font=font(18), fill=10, anchor='mm'); return G
+@S('pourquoi', t1='Quel canal', t2='*choisirais-tu ?*', ramp=COLD)
+def q1(t, lt, dur):
+    G = nuit(t, 80); d = ImageDraw.Draw(G)
+    for x, y, r in ((52,240,26),(220,370,34)):
+        d.ellipse([x-r,y-r,x+r,y+r], fill=120, outline=230); d.ellipse([x-r*1.6,y-r*.4,x+r*1.6,y+r*.4], outline=150)
+    onde(G, 80, 256, 196, 352, t, 6); return G
+@S('pourquoi', 'scientifiques', -.4, t1='Des scientifiques', t2="*l'avaient proposé.*", size=68, ramp=SEPIA, ban='PROPOSÉ DÈS 1959', banw='proposé')
+def q2(t, lt, dur):
+    G = fond(8, 46, 8, sol=14, soly=430); d = ImageDraw.Draw(G); d.rectangle([24,200,246,332], fill=28, outline=160, width=4)
+    d.line([40,312,230,312], fill=170); 
+    for x in range(42, 230, 6): h = 80 if 132 <= x <= 138 else 8+(x*7) % 11; d.line([x,312,x,312-h], fill=255 if h > 40 else 140, width=2)
+    d.text((136, 218), 'H', font=font(18), fill=255, anchor='mm')
+    figure(G, 66, 448, 110, 'monsieur', face=1, seed=2); figure(G, 208, 448, 110, 'femme', face=-1, seed=7); return G
+@S('pourquoi', 'Voilà', -.3, t1='Les mains', t2='*tremblent.*', ramp=EMBER, shake=lambda lt: 1, z=.2, cy=300)
+def q3(t, lt, dur):
+    G = fond(16, 60, 12, 135, 300, 170, 110); feuille(G, t); d = ImageDraw.Draw(G); d.line([60+math.sin(t*30)*3,460,126+math.sin(t*26)*3,330], fill=30, width=12); d.line([126,330,133,318], fill=250, width=6); return G
+@S('retour', t1='On écoute', t2='*à nouveau.*', ramp=DUSK, ban='CONSTELLATION DU SAGITTAIRE', banw='Sagittaire', bs=52, col=(100,50,130))
+def r1(t, lt, dur):
+    G = nuit(t, 90); d = ImageDraw.Draw(G)
+    pts = [(70,240),(104,222),(130,252),(166,228),(196,256),(170,292),(128,286),(130,252)]
+    n = int(clamp((lt-.6)/2.0)*len(pts))
+    if n > 1: d.line(pts[:n], fill=190)
+    for x, y in pts: d.ellipse([x-3,y-3,x+3,y+3], fill=255)
+    radio(G, t, 135, 420, .7); return G
+@S('retour', 'Encore', -.4, t1='Encore', t2='*et encore.*', ramp=COLD)
+def r2(t, lt, dur):
+    G = nuit(t, 90)
+    for i, (x, s) in enumerate(((56,.42),(135,.5),(214,.42))):
+        solid(G, lambda d: d.pieslice([x-60*s*1.6, 330-60*s, x+60*s*1.6, 330+60*s], 0, 180, fill=255), 40, 190, 6); d = ImageDraw.Draw(G)
+        d.line([x,330+60*s,x,410], fill=200, width=5); d.line([x,300,x,348], fill=170, width=2)
+        d.arc([x-30,268-20+math.sin(t*3+i)*6,x+30,268+40+math.sin(t*3+i)*6], 220, 320, fill=200, width=2)
     return G
-@S('fin', 'toi', -.8, t1='Et toi…', ramp=EMBER, ban="QU'Y A-T-IL TOUT EN BAS ?", banw='bas', banoff=-1.4, z=.14)
-def z3(t, lt, dur):
-    G = fond(8, 40, 8, 135, 440, 160, 140); couches(G, 0, haut=300); couvercle(G, 190, 298, 30); figure(G, 76, 300, 150, 'ouvrier', face=1, seed=11, light=235); trou(G, t, 440, x=190, haut=306); return G
+@S('retour', 'Rien', -.5, t1='Rien.', t2='*Le silence.*', ramp=COLD, punch='SILENCE', punchw='silence', py=1440)
+def r3(t, lt, dur):
+    G = fond(4, 18, 4); ciel(G, t, 50, 470); d = ImageDraw.Draw(G); u = ease(lt/1.0)
+    d.line([(x, 320+math.sin(x*.2+t*8)*30*(1-u)) for x in range(10, 262, 3)], fill=230, width=2); return G
+@S('pistes', t1='Un avion ?', t2='*Un satellite ?*', ramp=TEAL)
+def s1(t, lt, dur):
+    G = nuit(t, 80); d = ImageDraw.Draw(G); x = 30+lt*40
+    d.polygon([(x,250),(x+50,244),(x+66,250),(x+50,256)], fill=220); d.polygon([(x+22,248),(x+34,222),(x+40,248)], fill=220); d.polygon([(x+22,252),(x+34,278),(x+40,252)], fill=220)
+    if since(t,'pistes','satellite') > 0:
+        y = 340; d.rectangle([180,y,204,y+20], fill=230); d.rectangle([140,y+4,176,y+16], fill=150, outline=240); d.rectangle([208,y+4,244,y+16], fill=150, outline=240)
+    return G
+@S('pistes', '2024', -.6, t1="Un nuage", t2="*d'hydrogène ?*", ramp=DUSK, num='2024', numw='2024', note="HYPOTHÈSE, PAS UNE PREUVE")
+def s2(t, lt, dur):
+    G = fond(4, 24, 4); ciel(G, t, 100, 470); pulse = ease(clamp(since(t,'pistes','briller',-.6)/.8))
+    r = random.Random(6)
+    for i in range(16): glow(G, 135+r.uniform(-60,60), 340+r.uniform(-34,34), r.uniform(26,46), 60+int(90*pulse))
+    if pulse > .3: onde(G, 135, 340, 250, 430, t, 4)
+    return G
+@S('fin', t1='Une feuille,', t2='*un cercle rouge.*', ramp=PAPER, z=0)
+def f1(t, lt, dur):
+    G = fond(16, 50, 12, 135, 300, 170, 90); feuille(G, t); return rouge(tone(G, PAPER), lt/1.4, lt > 1.2)
+@S('fin', 'Nous', -.6, t1='Nous écoutons', t2='*depuis si peu.*', ramp=COLD)
+def f2(t, lt, dur):
+    im = globe_plan(t, R=92, lon=-90, lat=30, v=11); d = ImageDraw.Draw(im)
+    for i in range(3):
+        u = (t*.3+i/3) % 1; r = 96+60*u; c = int(255*(1-u)); d.ellipse([135-r,285-r,135+r,285+r], outline=(c,c,int(c*.7)))
+    return im
+@S('fin', 'toi', -.8, t1='Et toi…', ramp=DUSK, ban="FAUDRAIT-IL RÉPONDRE ?", banw='répondre', banoff=-1.4, z=.14)
+def f3(t, lt, dur):
+    G = nuit(t, 110, 10, 420); beam(G, 190, 90, 420, 4, 56, 80); figure(G, 76, 428, 150, 'ouvrier', face=1, seed=13, light=235); radio(G, t, 196, 420, .4); return G
 
-cover_std(lambda: (lambda G: (couches(G, 0, haut=250), trou(G, .5, 420, haut=250), derrick(G, 135, 252, 80), G)[-1])(fond(10, 80, 12, 135, 280, 170, 130)), '12 KM', 'SOUS TERRE', 'FORAGE DE KOLA', EMBER)
-go([('h1', .1, 'Cinematic metal hit, big', .4), ('h3', .2, 'Faller, 4 s, strong', .4), ('g1', .1, 'Rumble, long', .4), ('g4', .1, 'Ratchet, heavy', .6), ('e1', .3, 'Drips', .8),
-    ('c2', .2, 'Riser, 4 s, soft', .3), ('a1', 2.6, 'Impact, deep, on a hard surface', .6), ('x1', .1, 'Sub drop, long', .5), ('z3', .1, 'Riser, 2 s, soft', .25)])
+cover_std(lambda: (lambda G: (radio(G, .3, 135, 430, 1.0), onde(G, 40, 200, 180, 360, .3), G)[-1])(nuit(.3, 130, 12, 428)), 'SIGNAL', 'WOW !', "VENU DE L'ESPACE", DUSK)
+go([('h2', .2, 'Pen drawing', .8), ('h3', .2, 'Radio tuning', .5), ('p1', .1, 'Typing, steady, medium', .5), ('c1', .05, 'Cinematic drum hit, massive', .5), ('d1', .1, 'Stopwatch', .5),
+    ('q3', .1, 'Sub drop, long', .5), ('r1', .1, 'Scan, subtle', .5), ('r3', .9, 'Signal drop', .6), ('f3', .2, 'Riser, 2 s, soft', .25)])
