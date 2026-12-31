@@ -1,0 +1,51 @@
+{
+ "caption": "Les frontières les plus absurdes\nUne maison coupée en deux, une île qui change de pays.\n#géographie #frontières #insolite #monde",
+ "title": "TOP 4",
+ "subtitle": [
+  "LES FRONTIÈRES",
+  "ABSURDES"
+ ],
+ "cover_prompt": "an old brass compass and a red thread stretched across a weathered map",
+ "subjects": [
+  {
+   "label": "Baarle\nBelgique / Pays-Bas",
+   "label_prompt": "a quaint dutch belgian street with a white dashed line crossing the pavement",
+   "text_prompt": "a brick house front door with a painted white line running through the doorstep",
+   "texts": [
+    "Ici, la frontière traverse des rues, des cafés et des maisons.",
+    "Des morceaux de Belgique sont enclavés aux Pays-Bas.",
+    "D’une pièce à l’autre, on peut changer de pays."
+   ]
+  },
+  {
+   "label": "Les îles\nDiomède",
+   "label_prompt": "two rocky islands facing each other in a frozen strait at sunrise",
+   "text_prompt": "a small fishing village on a steep snowy island looking across icy sea",
+   "texts": [
+    "L’une est russe, l’autre américaine, à environ 4 km.",
+    "La ligne de changement de date passe entre elles.",
+    "D’un côté, on voit presque le lendemain."
+   ]
+  },
+  {
+   "label": "L’île\ndes Faisans",
+   "label_prompt": "a tiny tree covered river island with a stone monument, between two green banks",
+   "text_prompt": "two old ceremonial flagstaffs and a small boat on a calm river at dawn",
+   "texts": [
+    "Cette petite île se trouve entre la France et l’Espagne.",
+    "Elle change de pays tous les six mois.",
+    "Un accord qui remonte à un traité de 1659."
+   ]
+  },
+  {
+   "label": "Bir Tawil\nÉgypte / Soudan",
+   "label_prompt": "an empty rocky desert with a single wooden marker post under a blazing sun",
+   "text_prompt": "a lone off road vehicle crossing a vast barren desert at twilight",
+   "texts": [
+    "Un morceau de désert entre l’Égypte et le Soudan.",
+    "Aucun des deux pays ne le réclame.",
+    "Le prendre reviendrait à abandonner un autre territoire plus convoité."
+   ]
+  }
+ ]
+}

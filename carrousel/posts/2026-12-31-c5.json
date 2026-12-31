@@ -1,0 +1,51 @@
+{
+ "caption": "Les planètes cauchemar\nPluie de fer, verre à l’horizontale, chaleur à faire fondre le plomb.\n#espace #science #planète #astronomie",
+ "title": "TOP 4",
+ "subtitle": [
+  "LES PLANÈTES",
+  "CAUCHEMAR"
+ ],
+ "cover_prompt": "a lone astronaut silhouette facing a gigantic burning red planet",
+ "subjects": [
+  {
+   "label": "WASP-76 b",
+   "label_prompt": "a giant exoplanet half blazing orange and half dark near a huge star",
+   "text_prompt": "glowing molten metal droplets falling through dark storm clouds",
+   "texts": [
+    "Une face regarde toujours son étoile : plus de 2 000 degrés.",
+    "Le fer s’y transforme en vapeur.",
+    "Côté nuit, il retomberait sans doute en pluie."
+   ]
+  },
+  {
+   "label": "HD 189733 b",
+   "label_prompt": "a deep cobalt blue gas giant planet in space",
+   "text_prompt": "shards of glass blown sideways by a violent blue storm",
+   "texts": [
+    "De loin, elle est d’un beau bleu.",
+    "Ses vents dépassent plusieurs milliers de kilomètres par heure.",
+    "Il y pleuvrait du verre, à l’horizontale."
+   ]
+  },
+  {
+   "label": "Vénus",
+   "label_prompt": "the planet Venus wrapped in thick yellow clouds in black space",
+   "text_prompt": "a hellish cracked volcanic plain under a heavy orange sky",
+   "texts": [
+    "Sa surface atteint environ 460 degrés, assez pour fondre le plomb.",
+    "L’air y écrase environ 90 fois plus que sur Terre.",
+    "Ses nuages contiennent de l’acide sulfurique."
+   ]
+  },
+  {
+   "label": "Autour\nd’un pulsar",
+   "label_prompt": "a tiny brilliant neutron star emitting two beams of light",
+   "text_prompt": "a dead frozen rocky planet lit by an eerie violet beam",
+   "texts": [
+    "En 1992, on découvre des planètes autour d’une étoile morte.",
+    "Ce pulsar tourne sur lui-même des centaines de fois par seconde.",
+    "Elles baignent dans un rayonnement redoutable."
+   ]
+  }
+ ]
+}

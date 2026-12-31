@@ -1,0 +1,51 @@
+{
+ "caption": "Les arnaques les plus folles\nIls ont vendu ce qui ne leur appartenait pas, ou ce qui n’existait pas.\n#histoire #arnaque #insolite #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "LES ARNAQUES",
+  "LES PLUS FOLLES"
+ ],
+ "cover_prompt": "gloved hands sliding a sealed contract and a stack of banknotes across a dark hotel table",
+ "subjects": [
+  {
+   "label": "La tour Eiffel\nvendue, 1925",
+   "label_prompt": "the Eiffel Tower seen from below at dusk in 1920s Paris, cloudy sky",
+   "text_prompt": "a 1920s scrap metal yard with heaps of rusty iron beams under a grey sky",
+   "texts": [
+    "Victor Lustig se fait passer pour un fonctionnaire.",
+    "Il annonce que la tour Eiffel va être démolie et vendue en ferraille.",
+    "Un marchand paie. Puis Lustig tente de la vendre une seconde fois."
+   ]
+  },
+  {
+   "label": "Le pont\nde Brooklyn",
+   "label_prompt": "the Brooklyn Bridge in morning mist around 1900, horse carriages",
+   "text_prompt": "a small wooden toll booth abandoned in the middle of a large suspension bridge",
+   "texts": [
+    "George Parker « vend » le pont de Brooklyn à des nouveaux venus.",
+    "Certains installent des péages, jusqu’à l’arrivée de la police.",
+    "Condamné à la perpétuité, il meurt en prison."
+   ]
+  },
+  {
+   "label": "Le pays\ninventé, 1822",
+   "label_prompt": "an 1820s sailing ship approaching a wild empty jungle coast",
+   "text_prompt": "abandoned tents and wooden crates in a flooded tropical jungle at dusk",
+   "texts": [
+    "Gregor MacGregor invente un pays d’Amérique centrale : le Poyais.",
+    "Il vend des terres, et des colons partent s’y installer.",
+    "Ils ne trouvent que la jungle. Beaucoup n’en reviendront pas."
+   ]
+  },
+  {
+   "label": "Ponzi\n1920",
+   "label_prompt": "a long queue of people in 1920s hats outside a small Boston office",
+   "text_prompt": "a collapsing tower of gold coins and paper banknotes on a wooden counter",
+   "texts": [
+    "Charles Ponzi promet de doubler l’argent en quelques mois.",
+    "Il paie les premiers clients avec l’argent des suivants.",
+    "Tout s’écroule en 1920. Son nom est resté au piège."
+   ]
+  }
+ ]
+}

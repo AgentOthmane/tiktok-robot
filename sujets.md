@@ -34,3 +34,8 @@
 - Les dix jours effacés de 1582 (histoire, 01/01/2027 09h30)
 - Le forage de Kola (science/Terre, 01/01/2027 12h30)
 - Le signal Wow! de 1977 (espace, 01/01/2027 19h00)
+- 31/12 (carrousels) : arnaques folles (tour Eiffel, pont de Brooklyn, Poyais, Ponzi)
+- 31/12 : découvertes par hasard (armée de terre cuite, pierre de Rosette, manuscrits de la mer Morte, Ötzi)
+- 31/12 : frontières absurdes (Baarle, Diomède, île des Faisans, Bir Tawil)
+- 31/12 : animaux quasi immortels (tardigrade, méduse, axolotl, rat-taupe nu)
+- 31/12 : planètes cauchemar (WASP-76 b, HD 189733 b, Vénus, pulsar)

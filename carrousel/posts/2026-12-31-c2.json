@@ -1,0 +1,51 @@
+{
+ "caption": "Découverts par hasard\nUn puits, une chèvre, un mur, une randonnée.\n#archéologie #histoire #découverte #mystère",
+ "title": "TOP 4",
+ "subtitle": [
+  "TROUVÉS",
+  "PAR HASARD"
+ ],
+ "cover_prompt": "a lantern held up inside a dark ancient underground chamber revealing carved stone",
+ "subjects": [
+  {
+   "label": "L’armée de terre cuite\n1974",
+   "label_prompt": "chinese farmers digging a well in dry yellow soil, a clay head emerging",
+   "text_prompt": "rows of ancient clay warrior statues standing in a long excavation pit",
+   "texts": [
+    "En Chine, des paysans creusent un puits.",
+    "Leur pelle heurte une tête en terre cuite.",
+    "Autour : des milliers de soldats, près du tombeau du premier empereur."
+   ]
+  },
+  {
+   "label": "La pierre\nde Rosette, 1799",
+   "label_prompt": "napoleonic soldiers pulling down an old fort wall in the Egyptian sun",
+   "text_prompt": "a large dark stone slab carved with ancient symbols lit by candles",
+   "texts": [
+    "Des soldats français abattent un vieux mur en Égypte.",
+    "Une dalle porte le même texte en trois écritures.",
+    "Elle permettra à Champollion de lire les hiéroglyphes."
+   ]
+  },
+  {
+   "label": "Les manuscrits\nde la mer Morte, 1947",
+   "label_prompt": "a young bedouin shepherd with goats on a rocky cliff near a cave",
+   "text_prompt": "tall clay jars with rolled ancient parchments in a dim cave",
+   "texts": [
+    "Un jeune berger explore une grotte près de la mer Morte.",
+    "Des jarres cachent des rouleaux de parchemin.",
+    "Ils comptent parmi les plus anciens textes bibliques connus."
+   ]
+  },
+  {
+   "label": "Ötzi\n1991",
+   "label_prompt": "two hikers with backpacks on an alpine glacier under a deep blue sky",
+   "text_prompt": "a stone age copper axe and a leather quiver lying on snow and rock",
+   "texts": [
+    "Deux randonneurs voient un corps sortir de la glace des Alpes.",
+    "On pense d’abord à un accident récent.",
+    "Il a environ 5 300 ans."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "caption": "Les animaux impossibles à tuer\nL’espace, le manque d’air, la vieillesse : ils résistent.\n#science #animaux #nature #insolite",
+ "title": "TOP 4",
+ "subtitle": [
+  "ILS DÉFIENT",
+  "LA MORT"
+ ],
+ "cover_prompt": "a glowing translucent sea creature drifting in pitch black deep water",
+ "subjects": [
+  {
+   "label": "Le\ntardigrade",
+   "label_prompt": "a microscopic eight legged plump tardigrade on green moss, macro view",
+   "text_prompt": "a tiny capsule satellite orbiting above the blue earth in black space",
+   "texts": [
+    "Il mesure moins d’un millimètre.",
+    "Desséché, il se met presque à l’arrêt.",
+    "En 2007, certains ont survécu au vide de l’espace."
+   ]
+  },
+  {
+   "label": "La méduse\nimmortelle",
+   "label_prompt": "a small transparent jellyfish with a red core in dark blue water",
+   "text_prompt": "tiny coral like polyps growing on a rock on the sea floor",
+   "texts": [
+    "Blessée ou affamée, elle peut rajeunir.",
+    "Elle redevient un polype, le premier stade de sa vie.",
+    "Elle peut pourtant mourir, mangée ou malade."
+   ]
+  },
+  {
+   "label": "L’axolotl",
+   "label_prompt": "a smiling pink axolotl with feathery gills underwater among plants",
+   "text_prompt": "an ancient mexican lake with canals and mountains at golden dawn",
+   "texts": [
+    "Ce petit animal vient du Mexique.",
+    "Une patte coupée repousse, avec ses os et ses nerfs.",
+    "Il peut aussi réparer une partie de son cœur."
+   ]
+  },
+  {
+   "label": "Le rat-taupe\nnu",
+   "label_prompt": "a wrinkled hairless naked mole rat in a sandy underground tunnel",
+   "text_prompt": "a network of underground burrows seen in cross section beneath a dry savanna",
+   "texts": [
+    "Il vit sous terre, là où l’air manque.",
+    "En laboratoire, il a tenu 18 minutes sans oxygène.",
+    "Et il vit plus de trente ans, un record pour sa taille."
+   ]
+  }
+ ]
+}
