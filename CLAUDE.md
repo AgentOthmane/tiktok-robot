@@ -1,28 +1,9 @@
 # Robot vidéos TikTok (français)
 
-## ARRÊT (30/12, 23h22 heure du propriétaire) : vidéos du 31/12 et du 01/01
-Le propriétaire a supprimé les 3 vidéos du 31/12 (seul le sujet Schrödinger est gardé) et demandé 6 nouvelles vidéos dans le style validé.
-La discussion principale fabrique le 31/12 et le 01/01. AUCUNE tâche programmée ne pousse de script.json : résumé puis fin,
-tant qu'il n'a pas demandé de relancer la production quotidienne.
-Voix : « un peu plus naturelle » → "tempo": 0.97.
-
-Outils communs des vidéos pixel : pixel/scene.py (titres, plans @S, décors ; exemples : commits du 30/12 au soir).
-
-## ARRÊT (29/12, 21h39 heure du propriétaire) : vidéos du 29/12 19:00 et du 30/12
-Le propriétaire a annulé les sujets lancés. Ces 4 vidéos sont faites par sa discussion principale.
-La tâche lancée le 29/12 à 13:31 UTC NE POUSSE PLUS AUCUN script.json : écris seulement ton résumé et termine.
-(Section à supprimer après le 30/12, avec le garde-fou "valide" de publish.yml.)
-
-## ARRÊT (30/12, 02h40 heure du propriétaire) : vidéos du 31/12
-Le propriétaire a demandé lui-même 3 sujets pour le 31/12 (chat de Schrödinger 09:30, réserve de graines du Svalbard 12:30,
-piège de Thucydide 19:00). La discussion principale les fabrique et les lance.
-La tâche lancée le 30/12 NE POUSSE AUCUN script.json : écris seulement ton résumé et termine.
-(Section à supprimer après le 31/12. Dès la tâche du 31/12, la production reprend normalement pour le 01/01.)
-
-## ARRÊT (30/12, 20h08 heure du propriétaire) : nouveau style en essai
-Le propriétaire supprime toutes les vidéos programmées dans Buffer et demande un essai d'un nouveau style.
-AUCUNE tâche programmée ne pousse de script.json sur main tant qu'il n'a pas validé l'essai : écris seulement ton résumé et termine.
-(Section à supprimer seulement après sa validation, écrite dans la discussion principale.)
+## PRODUCTION RELANCÉE (01/01, 04h13 heure du propriétaire : « feu vert »)
+La tâche quotidienne fabrique et publie de nouveau 3 vidéos par jour pour le lendemain, à partir du 02/01. L'analyse quotidienne reprend avec elle.
+Voix : "tempo": 0.97 (« un peu plus naturelle »). 320 à 350 mots par script.
+Modèles à suivre : pixel/scene.py (titres, plans @S, décors) et les 6 vidéos des 31/12 et 01/01 (commits du 30/12 au soir : git log -- pixel_scene.py).
 
 STYLE VALIDÉ par le propriétaire le 30/12 à 23h00 (heure chez lui), sur la vidéo Europe : « garde le même style, j'aime beaucoup ». Modèle : le pixel_scene.py de ce jour (commit « 30/12 16h15 »).
 
@@ -33,7 +14,7 @@ Demandes du 30/12 au soir (priment sur les règles plus bas) :
 - Durée : 1 min 40 à 2 min 30 (maximum fixé le 30/12).
 - Accroche « à la Ego » : elle dérange, crée de la curiosité et donne envie de rester ; jamais une accroche simplette. Faits vérifiés, aucune image choquante.
 - Musique d'ambiance immersive qui fait plonger le spectateur (sous la voix, jamais forte).
-- Durée maximale : 2 min 30, jamais plus (demandé le 30/12 ; prévoir 350 à 390 mots avec tempo 0.87).
+- Durée maximale : 2 min 30, jamais plus (demandé le 30/12 ; 320 à 350 mots avec tempo 0.97).
 - Écriture « version Ego » TOUJOURS (demandé le 30/12), observée sur ses vidéos (transcription lue le 30/12), sans jamais copier ses phrases :
   on tutoie et on parle directement au spectateur (« regarde », « tu vois ? ») ; la première phrase intrigue avec un détail concret
   et une promesse (« ça a l'air de rien, et pourtant… ») ; on raconte au présent, comme un voyage qu'on fait ensemble ; on part d'un
@@ -48,14 +29,12 @@ Chaque jour : choisir des sujets de géopolitique, d'histoire, de géographie, d
 vérifier chaque fait avec des sources, réécrire script.json et pixel_scene.py, contrôler les images (pixel_scene.py check), pousser sur main.
 
 Règles validées par le propriétaire :
-- 1 min 35 à 2 min 10 (demandé le 30/12, remplace 1 min 05 à 1 min 40) ; rendu le plus professionnel possible ; ne jamais dire « reste jusqu'à la fin ».
+- Durée : 1 min 40 à 2 min 30 ; rendu le plus professionnel possible ; ne jamais dire « reste jusqu'à la fin ».
 - Sujets passionnants (demandé le 30/12) : de vraies recherches et enquêtes en géopolitique, histoire, science et géographie
   (opérations secrètes, découvertes, mystères résolus par la recherche), jamais des sujets basiques.
 - Texte (demandé le 30/12) : ne pas aller trop vite ni sauter d'une chose à l'autre. Une seule histoire, peu d'étapes, et chaque
   idée développée (pourquoi, comment, ce que ça change) avec des phrases reliées entre elles.
-- Accroche directe, pas mystérieuse (demandé le 28/12) : la première phrase dit tout de suite de quoi parle la vidéo, avec ce qui choque,
-  puis le récit commence. Exemples donnés par le propriétaire : « Quelle est la journée d'un enfant à Gaza ? »,
-  « Et si la Terre s'arrêtait d'un coup ? ».
+- Accroche : « à la Ego » (voir plus haut), qui remplace l'ancienne règle « accroche directe » du 28/12.
 - Thèmes : géopolitique, histoire, géographie, science (dont espace et « et si ») et monde (précisé le 28/12) ;
   des sujets qui choquent ou surprennent.
 - Fin (demandé le 29/12, remplace « pas de question à la fin ») : après le récit, une dernière phrase naturelle qui conclut et s'adresse
@@ -66,7 +45,7 @@ Règles validées par le propriétaire :
 
 ## Format des vidéos (demandé le 29/12 au soir : « voilà ça sera mon nouveau format ») : pixel_scene.py
 Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y revenir sans demande du propriétaire.
-- Pixel 2D, bleu foncé et noir, texte blanc et accent bleu clair. Même montage que les anciennes vidéos du propriétaire :
+- Pixel 2D, toutes les couleurs (depuis le 30/12). Même montage que les anciennes vidéos du propriétaire :
   un titre court en haut (2 lignes au plus, un mot en accent), pas de sous-titres mot à mot, scènes longues qui évoluent,
   cartes qui zooment, étiquettes reliées, cartouches chiffrés, texte pixel, scènes pixel animées (personnages, mer, ciel).
 - pixel_scene.py est la vidéo du jour : à réécrire pour chaque sujet (modèle : la version sur main). Décors réutilisables (personnage, mer, navire, horloge, station) : pixel/decors.py.
@@ -77,11 +56,11 @@ Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y re
 - Niveau visuel attendu (exemples envoyés par le propriétaire le 30/12) : dans chaque vidéo, au moins 6 plans avec un grand
   sujet central en relief (pixel/fx.py : shaded, sphere, cluster, pen_hand ; dessiner de nouveaux sujets propres au thème),
   faisceau de lumière (spotlight), traînées (streaks) et un titre choc avec un mot énorme sur l'accroche (o.punch).
-  Garder le bleu foncé et noir. S'inspirer de la méthode, ne rien recopier des exemples (dessins, logos, textes).
+  S'inspirer de la méthode, ne rien recopier des exemples (dessins, logos, textes).
 - Voix : celle des anciennes vidéos du propriétaire, copiée (choisie le 30/12, « essai 1 », remplace « Voix grave 4 ») :
   Qwen avec voix/ref_ancienne.mp3, sans retouche de hauteur ni de débit, réglée dans voice.py, ne pas changer ; secours « Tom A ».
   Elle parle plus vite que l'ancienne (environ 3,3 mots par seconde sur le court essai, à remesurer sur la première vidéo) :
-  prévoir 320 à 380 mots pour tenir entre 1 min 35 et 2 min 10. Écrire comme on parle, 2 à 3 phrases enchaînées par scène.
+  prévoir 320 à 350 mots (tempo 0.97). Écrire comme on parle, 2 à 3 phrases enchaînées par scène.
 - Musique de fond différente à chaque vidéo (champ "mood" : triste, tension, epique, mystere), environ 22 dB sous la voix (demandé le 30/12 : « la musique est trop forte », ne pas remonter).
 - Effets sonores : 6 à 10 par vidéo, choisis dans la bibliothèque @fastmotion/sfx selon le sujet (liste SFX de
   pixel_scene.py), seulement quand l'image les justifie, jamais la même sélection que les vidéos précédentes.

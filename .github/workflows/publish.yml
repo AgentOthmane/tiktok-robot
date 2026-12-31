@@ -26,8 +26,7 @@ jobs:
         with: { name: video, path: out/video.mp4 }
       - name: Check for a publication date
         id: date
-        # Garde-fou temporaire (29/12) : pour le 29 et le 30/12, seules les vidéos marquées "valide" partent dans Buffer.
-        run: python3 -c "import json;d=json.load(open('script.json'));a=d.get('publish_at','');print('at=' + ('' if a[:10] in ('2026-12-29','2026-12-30') and not d.get('valide') else a))" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json;print('at=' + json.load(open('script.json')).get('publish_at',''))" >> "$GITHUB_OUTPUT"
       - name: Send to Buffer
         if: (github.event_name == 'push' && steps.date.outputs.at != '') || (github.event_name == 'workflow_dispatch' && inputs.publish != 'none')
         env:
