@@ -377,37 +377,67 @@
  "6b33c714ee76f8b08efc5ef7": {
   "date": "2026-12-29T15:03:35.270Z",
   "titre": "Et si la Lune disparaissait ?",
-  "maj": "2026-12-30T08:25:55.847Z",
+  "maj": "2026-12-31T07:29:52.311Z",
   "metrics": {
-   "reactions": 6,
+   "reactions": 7,
    "comments": 1,
-   "engagementRate": 3.06,
-   "views": 229,
+   "engagementRate": 3.35,
+   "views": 239,
    "shares": 0,
-   "reach": 0,
-   "totalTimeWatched": 49.67,
-   "averageTimeWatched": 11.25
+   "reach": 227,
+   "totalTimeWatched": 50.17,
+   "averageTimeWatched": 10.95
   }
  },
  "6b33bf0a131484acaefe9ab4": {
   "date": "2026-12-30T08:30:00.000Z",
   "titre": "Point Nemo : l'endroit le plus isolé de la Terre",
-  "maj": "2026-12-29T14:09:14.384Z",
+  "maj": "2026-12-31T07:29:52.311Z",
   "metrics": {
-   "reactions": 0,
+   "reactions": 18,
    "comments": 0,
-   "engagementRate": 0,
-   "views": 0,
+   "engagementRate": 2.86,
+   "views": 630,
    "shares": 0,
    "reach": 0,
-   "totalTimeWatched": 0,
-   "averageTimeWatched": 0
+   "totalTimeWatched": 79.35,
+   "averageTimeWatched": 4.55
   }
  },
  "6b351c786fcef7f14c0460e9": {
   "date": "2026-12-30T15:14:01.113Z",
   "titre": "Comment l'Europe a pris le contrôle du monde ?",
-  "maj": "2026-12-30T15:00:09.420Z",
+  "maj": "2026-12-31T07:29:52.311Z",
+  "metrics": {
+   "reactions": 11,
+   "comments": 2,
+   "engagementRate": 5.86,
+   "views": 239,
+   "shares": 1,
+   "reach": 0,
+   "totalTimeWatched": 121.55,
+   "averageTimeWatched": 27.32
+  }
+ },
+ "6b33caa02a68e87cc65e972a": {
+  "date": "2026-12-30T11:30:00.000Z",
+  "titre": "Comment on a créé la bombe atomique",
+  "maj": "2026-12-31T07:29:52.311Z",
+  "metrics": {
+   "reactions": 11,
+   "comments": 0,
+   "engagementRate": 4.8,
+   "views": 229,
+   "shares": 0,
+   "reach": 0,
+   "totalTimeWatched": 44.42,
+   "averageTimeWatched": 10.66
+  }
+ },
+ "6b3536debb0f54f22d6564bd": {
+  "date": "2026-12-31T08:30:00.000Z",
+  "titre": "Le chat mort et vivant à la fois",
+  "maj": "2026-12-30T16:52:46.705Z",
   "metrics": {
    "reactions": 0,
    "comments": 0,
@@ -419,10 +449,10 @@
    "averageTimeWatched": 0
   }
  },
- "6b33caa02a68e87cc65e972a": {
-  "date": "2026-12-30T11:30:00.000Z",
-  "titre": "Comment on a créé la bombe atomique",
-  "maj": "2026-12-29T14:58:40.208Z",
+ "6b3536aa897ea290669a572e": {
+  "date": "2026-12-31T11:30:00.000Z",
+  "titre": "La machine qui n'aurait pas dû exister",
+  "maj": "2026-12-30T16:51:54.825Z",
   "metrics": {
    "reactions": 0,
    "comments": 0,
