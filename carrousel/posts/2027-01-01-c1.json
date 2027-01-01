@@ -1,0 +1,51 @@
+{
+ "caption": "Les évasions les plus folles\nUne caisse, un ballon, des têtes en papier, un planeur.\n#histoire #évasion #insolite #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "LES ÉVASIONS",
+  "LES PLUS FOLLES"
+ ],
+ "cover_prompt": "a long rope of knotted sheets hanging from a high stone fortress window at night under a full moon",
+ "subjects": [
+  {
+   "label": "Caisse vers\nla liberté, 1849",
+   "label_prompt": "a large nailed wooden shipping crate on a horse drawn cart in an 1840s american street",
+   "text_prompt": "a wooden crate with small air holes lit by a candle in a dim 19th century office",
+   "texts": [
+    "Henry Brown est esclave en Virginie.",
+    "Il se fait expédier dans une caisse en bois, vers une ville où l’esclavage est aboli.",
+    "Après 27 heures de voyage, il en sort libre."
+   ]
+  },
+  {
+   "label": "Le ballon\nde 1979",
+   "label_prompt": "a colorful patchwork hot air balloon rising over a dark pine forest at night",
+   "text_prompt": "an old sewing machine surrounded by huge pieces of fabric in a small attic lit by one lamp",
+   "texts": [
+    "En Allemagne de l’Est, deux familles cousent un ballon en secret.",
+    "Une nuit, huit personnes montent à bord.",
+    "Environ une demi-heure plus tard, elles sont à l’Ouest."
+   ]
+  },
+  {
+   "label": "Alcatraz\n1962",
+   "label_prompt": "a rocky prison island in a foggy bay seen at night with one lighthouse beam",
+   "text_prompt": "an empty makeshift raft of stitched raincoats floating on black water",
+   "texts": [
+    "Trois détenus laissent de fausses têtes en papier mâché dans leurs lits.",
+    "Ils prennent la mer sur un radeau fait d’imperméables.",
+    "On ne les a jamais retrouvés."
+   ]
+  },
+  {
+   "label": "Le planeur\nde Colditz",
+   "label_prompt": "a large stone castle on a cliff above a german town in winter",
+   "text_prompt": "a handmade wooden glider being built in a hidden castle attic with wooden beams",
+   "texts": [
+    "Des prisonniers britanniques construisent un planeur dans un grenier.",
+    "La guerre se termine avant qu’il ait pu s’envoler.",
+    "En 2000, une copie est testée : elle vole."
+   ]
+  }
+ ]
+}

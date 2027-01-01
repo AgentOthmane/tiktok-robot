@@ -1,0 +1,51 @@
+{
+ "caption": "Inventé par accident\nUne barre de chocolat, un chien, une moisissure.\n#science #invention #histoire #découverte",
+ "title": "TOP 4",
+ "subtitle": [
+  "INVENTÉ PAR",
+  "ACCIDENT"
+ ],
+ "cover_prompt": "a glass flask spilling glowing blue liquid on an old laboratory workbench",
+ "subjects": [
+  {
+   "label": "La pénicilline\n1928",
+   "label_prompt": "an old petri dish with fuzzy green mold on a cluttered wooden laboratory table",
+   "text_prompt": "a 1920s laboratory window with rows of glass dishes in morning light",
+   "texts": [
+    "En rentrant de vacances, Alexander Fleming trouve une moisissure sur une culture.",
+    "Autour d’elle, les bactéries ont disparu.",
+    "Elle donnera le premier grand antibiotique."
+   ]
+  },
+  {
+   "label": "Le four\nà micro-ondes",
+   "label_prompt": "a melted chocolate bar in the pocket of a 1940s laboratory coat",
+   "text_prompt": "a huge early metal cooking oven in a 1940s workshop with popping corn",
+   "texts": [
+    "Vers 1945, Percy Spencer travaille sur des radars.",
+    "La barre chocolatée dans sa poche a fondu.",
+    "Il comprend que ces ondes peuvent cuire les aliments."
+   ]
+  },
+  {
+   "label": "Le Velcro",
+   "label_prompt": "spiky burdock burrs stuck in the fur of a happy hunting dog in the alps",
+   "text_prompt": "extreme close up of tiny hooks catching fabric loops",
+   "texts": [
+    "En 1941, George de Mestral rentre de promenade.",
+    "Des fruits de bardane s’accrochent aux poils de son chien.",
+    "Au microscope, il voit de petits crochets. Il les imitera."
+   ]
+  },
+  {
+   "label": "Les rayons X\n1895",
+   "label_prompt": "a glowing greenish screen in a dark 19th century physics laboratory",
+   "text_prompt": "an antique x ray photograph of a hand skeleton wearing a ring",
+   "texts": [
+    "Wilhelm Röntgen voit un écran briller sans raison apparente.",
+    "Des rayons invisibles traversent la matière.",
+    "Sur l’une des premières images : la main de sa femme et sa bague."
+   ]
+  }
+ ]
+}

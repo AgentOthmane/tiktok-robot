@@ -1,0 +1,51 @@
+{
+ "caption": "Les lieux les plus extrêmes\nLe froid, la chaleur, la sécheresse, les abysses.\n#géographie #nature #extrême #monde",
+ "title": "TOP 4",
+ "subtitle": [
+  "LES LIEUX",
+  "EXTRÊMES"
+ ],
+ "cover_prompt": "a tiny explorer silhouette between a frozen ice field and a burning desert under a dramatic sky",
+ "subjects": [
+  {
+   "label": "Oïmiakon\nSibérie",
+   "label_prompt": "a small wooden siberian village buried in snow with rising smoke at blue hour",
+   "text_prompt": "a frost covered old thermometer on a wooden wall in a frozen landscape",
+   "texts": [
+    "Des habitants vivent ici toute l’année.",
+    "En 1933, on y relève −67,7 degrés.",
+    "L’hiver, la moyenne tourne autour de −50."
+   ]
+  },
+  {
+   "label": "Dallol\nÉthiopie",
+   "label_prompt": "surreal yellow and green sulfur pools and salt terraces in the danakil desert",
+   "text_prompt": "a camel caravan crossing a blinding white salt flat in heat haze",
+   "texts": [
+    "C’est un paysage de sel, de soufre et de sources acides.",
+    "Entre 1960 et 1966, la moyenne annuelle y atteignait 34 degrés.",
+    "Nuits et hivers compris."
+   ]
+  },
+  {
+   "label": "Le désert\nd’Atacama",
+   "label_prompt": "vast red rocky atacama desert with snow capped volcanoes far away",
+   "text_prompt": "a cracked bone dry riverbed under a deep starry sky",
+   "texts": [
+    "Au Chili, certains coins ne voient presque jamais la pluie.",
+    "À Arica, il n’est pas tombé une goutte pendant plus de 14 ans.",
+    "Son ciel pur attire les plus grands télescopes."
+   ]
+  },
+  {
+   "label": "La fosse\ndes Mariannes",
+   "label_prompt": "a small deep sea submersible with lights descending into a dark ocean trench",
+   "text_prompt": "strange pale glowing deep sea fish over a dark ocean floor",
+   "texts": [
+    "Son point le plus profond est à près de 11 000 mètres.",
+    "La pression y est environ mille fois celle de la surface.",
+    "Et pourtant, on y trouve de la vie."
+   ]
+  }
+ ]
+}

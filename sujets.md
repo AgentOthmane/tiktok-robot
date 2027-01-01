@@ -39,3 +39,8 @@
 - 31/12 : frontières absurdes (Baarle, Diomède, île des Faisans, Bir Tawil)
 - 31/12 : animaux quasi immortels (tardigrade, méduse, axolotl, rat-taupe nu)
 - 31/12 : planètes cauchemar (WASP-76 b, HD 189733 b, Vénus, pulsar)
+- 01/01 (carrousels) : évasions folles (Henry Box Brown, ballon de RDA, Alcatraz, planeur de Colditz)
+- 01/01 : inventions par accident (pénicilline, micro-ondes, Velcro, rayons X)
+- 01/01 : lieux extrêmes (Oïmiakon, Dallol, Atacama, fosse des Mariannes)
+- 01/01 : animaux héros (Cher Ami, Balto, Wojtek, Laïka)
+- 01/01 : écritures indéchiffrées (Voynich, linéaire A, disque de Phaistos, rongorongo)

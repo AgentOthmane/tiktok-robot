@@ -1,0 +1,51 @@
+{
+ "caption": "Les animaux devenus héros\nUn pigeon, un chien, un ours et une chienne de l’espace.\n#histoire #animaux #héros #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "ANIMAUX",
+  "HÉROS"
+ ],
+ "cover_prompt": "a carrier pigeon flying above a smoky first world war battlefield at dawn",
+ "subjects": [
+  {
+   "label": "Cher Ami\n1918",
+   "label_prompt": "a carrier pigeon with a tiny message tube on its leg perched on a trench sandbag",
+   "text_prompt": "exhausted soldiers in a forest ravine looking up at the sky",
+   "texts": [
+    "Des soldats américains sont encerclés et bombardés par leur propre camp.",
+    "Un pigeon blessé porte leur message.",
+    "On lui attribue le sauvetage d’environ 194 hommes."
+   ]
+  },
+  {
+   "label": "Balto\n1925",
+   "label_prompt": "a husky sled dog team running through a fierce alaskan blizzard at night",
+   "text_prompt": "a small snowy alaskan gold rush town with lit windows under northern lights",
+   "texts": [
+    "En Alaska, la ville de Nome est frappée par la diphtérie.",
+    "Des attelages se relaient dans le blizzard pour apporter le remède.",
+    "Balto mène le dernier ; le chien Togo a fait le plus dur."
+   ]
+  },
+  {
+   "label": "L’ours\nWojtek",
+   "label_prompt": "a friendly brown bear sitting beside army tents and wooden crates in 1940s italy",
+   "text_prompt": "a brown bear carrying a wooden ammunition box near a military truck",
+   "texts": [
+    "Des soldats polonais adoptent un ourson.",
+    "En 1944, à Monte Cassino, il aide à porter des caisses de munitions.",
+    "Il finit sa vie au zoo d’Édimbourg."
+   ]
+  },
+  {
+   "label": "Laïka\n1957",
+   "label_prompt": "a small stray dog looking up at a starry sky in a 1950s soviet city",
+   "text_prompt": "a small round early satellite orbiting above the curved blue earth",
+   "texts": [
+    "Cette chienne errante vient des rues de Moscou.",
+    "Elle est le premier animal à tourner autour de la Terre.",
+    "Aucun retour n’était prévu : elle meurt en vol."
+   ]
+  }
+ ]
+}

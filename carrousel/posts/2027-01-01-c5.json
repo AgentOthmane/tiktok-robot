@@ -1,0 +1,51 @@
+{
+ "caption": "Les écritures que personne ne sait lire\nUn livre, des tablettes, un disque d’argile.\n#histoire #mystère #archéologie #écriture",
+ "title": "TOP 4",
+ "subtitle": [
+  "PERSONNE NE SAIT",
+  "LES LIRE"
+ ],
+ "cover_prompt": "an open ancient manuscript with unknown symbols lit by a single candle in a dark library",
+ "subjects": [
+  {
+   "label": "Le manuscrit\nde Voynich",
+   "label_prompt": "an old thick vellum book with drawings of strange plants on a library desk",
+   "text_prompt": "a medieval scribe desk with ink pots, quill and star charts by a window",
+   "texts": [
+    "Son parchemin date du début du XVe siècle.",
+    "Il montre des plantes inconnues et une écriture unique.",
+    "Personne n’a réussi à le lire."
+   ]
+  },
+  {
+   "label": "Le linéaire A\nCrète",
+   "label_prompt": "ancient minoan palace ruins with red columns above a blue sea",
+   "text_prompt": "a small clay tablet incised with thin unknown signs held in soft light",
+   "texts": [
+    "Les Minoens l’utilisaient il y a plus de 3 500 ans.",
+    "On devine des listes : des biens, des personnes.",
+    "Mais leur langue reste inconnue."
+   ]
+  },
+  {
+   "label": "Le disque\nde Phaistos",
+   "label_prompt": "a round baked clay disc with a spiral of small stamped symbols",
+   "text_prompt": "a dark archaeological cellar excavation in crete with an oil lamp",
+   "texts": [
+    "Il est découvert en Crète en 1908.",
+    "Ses signes, 45 différents, sont imprimés en spirale.",
+    "Aucun autre texte semblable n’a permis de le déchiffrer."
+   ]
+  },
+  {
+   "label": "Rongorongo\nÎle de Pâques",
+   "label_prompt": "moai stone statues on a grassy easter island hill at sunset",
+   "text_prompt": "a dark carved wooden tablet covered in rows of tiny glyphs",
+   "texts": [
+    "Des signes sont gravés sur des morceaux de bois.",
+    "Il n’en reste qu’environ deux douzaines.",
+    "Le secret de leur lecture s’est perdu."
+   ]
+  }
+ ]
+}
