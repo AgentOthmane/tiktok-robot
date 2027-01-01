@@ -45,3 +45,4 @@
 - 01/01 : animaux héros (Cher Ami, Balto, Wojtek, Laïka)
 - 01/01 : écritures indéchiffrées (Voynich, linéaire A, disque de Phaistos, rongorongo)
 - La flotte jaune, navires coincés dans le canal de Suez 1967-1975 (histoire/géopolitique, 02/01/2027 09h30)
+- Opération Azorian, la CIA repêche le sous-marin K-129 (histoire/espionnage, 02/01/2027 12h30)

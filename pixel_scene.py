@@ -1,272 +1,290 @@
-"""La flotte jaune, prisonnière du canal de Suez (1967-1975)."""
+"""Opération Azorian : la CIA repêche un sous-marin soviétique (1968-1975)."""
 import os, sys, math, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pixel'))
 from scene import *
 import numpy as np
-from fx import shaded, sphere, spotlight, streaks, pen_hand, RAMP_BLUE, RAMP_ICE
+from fx import shaded, sphere, spotlight, streaks, capsule, RAMP_BLUE, RAMP_ICE, RAMP_DARK
 
+ACIER = [(14,18,28), (34,44,62), (60,76,100), (96,116,142), (150,172,196), (220,232,244)]
+ROUGE = [(30,6,8), (76,16,18), (130,30,26), (188,52,36), (232,96,62), (255,170,130)]
 OR = [(40,22,6), (92,52,12), (150,94,20), (206,146,36), (240,196,74), (255,236,170)]
-ROUILLE = [(30,10,8), (74,24,16), (120,42,24), (170,72,34), (214,118,54), (250,184,110)]
-SABLE = (222,170,70)
 
-def cargo(im, x, y, s=1.0, ramp=OR, sable=0.0, t=0):
-    """Cargo vu de profil ; y = ligne de flottaison."""
+def abysse(t, haut=(20,70,110), bas=(2,5,14), surf=None):
+    im = Image.new('RGB', (W,H), bas); vgrad(im, [(0,haut), (.55,mix(haut,bas,.7)), (1,bas)], 0, H)
+    d = ImageDraw.Draw(im); r = random.Random(11)
+    for i in range(120):
+        x = (r.random()*W+math.sin(t*.6+i)*4) % W; y = (r.random()*H+t*r.uniform(3,10)) % H; d.point((x,y), fill=(110,150,180))
+    return im
+def navire(im, x, y, s=1.0, t=0, trou=False):
+    """Glomar Explorer : coque, derrick central, grues."""
     P = lambda dx, dy: (x+dx*s, y+dy*s)
-    shaded(im, lambda d: d.polygon([P(-92,-24), P(-66,-24), P(-60,-18), P(74,-18), P(102,-30), P(86,8), P(-80,8)], fill=255), ramp, bevel=max(2, 6*s))
-    shaded(im, lambda d: d.rectangle([*P(-78,-52), *P(-40,-22)], fill=255), RAMP_ICE, bevel=max(1.5, 4*s))
-    shaded(im, lambda d: d.rectangle([*P(-68,-68), *P(-56,-50)], fill=255), ROUILLE, bevel=2)
+    shaded(im, lambda d: d.polygon([P(-110,-20), P(96,-20), P(120,-34), P(104,10), P(-100,10)], fill=255), ACIER, bevel=6)
+    shaded(im, lambda d: d.rectangle([*P(-100,-52), *P(-66,-20)], fill=255), RAMP_ICE, bevel=3)
+    shaded(im, lambda d: d.rectangle([*P(66,-44), *P(92,-20)], fill=255), RAMP_ICE, bevel=3)
     d = ImageDraw.Draw(im)
-    for k in range(5): d.rectangle([*P(-75+k*7,-44), *P(-72+k*7,-39)], fill=(16,24,48))
-    for mx in (-8, 40):
-        d.line([P(mx,-18), P(mx,-62)], fill=(230,220,200), width=max(1,int(2*s))); d.line([P(mx,-56), P(mx+24,-26)], fill=(190,180,160))
-    for k, dx in enumerate((-26, 4, 36, 64)):
-        shaded(im, lambda d: d.rectangle([*P(dx-10,-28), *P(dx+12,-18)], fill=255), ROUILLE if k % 2 else RAMP_BLUE, bevel=2)
-    if sable > 0:
-        d = ImageDraw.Draw(im); r = random.Random(9)
-        for i in range(int(420*sable*s)):
-            d.point(P(r.uniform(-86,92), -18+r.uniform(-4,14)) if i % 2 else P(r.uniform(-78,-40), r.uniform(-54,-46)), fill=(250,214,130))
-def eau(im, t, y0, col=(16,52,92), hi=(86,150,190)):
-    d = ImageDraw.Draw(im); d.rectangle([0,y0,W,H], fill=col); r = random.Random(8)
-    for i in range(190):
-        y = y0+3+(r.random()**1.3)*(H-y0-3); x = (r.random()*W+t*(4+(y-y0)/10)) % (W+30)-15; l = 3+(y-y0)/16
-        d.line([x, y, x+l, y], fill=hi if i % 3 == 0 else (32,76,118))
-def ciel_c(haut=(12,18,44), bas=(220,130,60), hz=300):
-    im = Image.new('RGB', (W, H)); vgrad(im, [(0,haut), (.65,mix(haut,bas,.55)), (1,bas)], 0, hz); return im
-def desert(im, y, t):
-    d = ImageDraw.Draw(im)
-    d.polygon([(0,y), (40,y-16), (96,y-2), (160,y-22), (220,y-6), (270,y-18), (270,y+8), (0,y+8)], fill=(120,72,34))
-def lac(t, sable=0.0, n=3, hz=300, haut=(12,18,44), bas=(226,140,62)):
-    im = ciel_c(haut, bas, hz); desert(im, hz, t); eau(im, t, hz+6)
-    for x, y, s in [(70,330,.46), (200,322,.38), (132,392,.92), (40,436,.6), (238,448,.6)][:max(1,n)]:
-        cargo(im, x, y+math.sin(t*1.3+x)*1.5, s, OR, sable, t)
-    return im
-def timbre(im, x, y, s=1.0, txt=True):
-    P = lambda dx, dy: (x+dx*s, y+dy*s); d = ImageDraw.Draw(im)
-    d.rectangle([*P(-70,-84), *P(70,84)], fill=(244,232,200))
-    for k in range(-70, 71, 14):
-        for yy in (-84, 84): d.ellipse([*P(k-4,yy-4), *P(k+4,yy+4)], fill=(20,16,28))
-    for k in range(-84, 85, 14):
-        for xx in (-70, 70): d.ellipse([*P(xx-4,k-4), *P(xx+4,k+4)], fill=(20,16,28))
-    d.rectangle([*P(-56,-68), *P(56,54)], fill=(52,120,160))
-    d.ellipse([*P(8,-58), *P(44,-22)], fill=(250,196,80))
-    d.rectangle([*P(-56,22), *P(56,54)], fill=(20,60,96))
-    cargo(im, *P(0,26), .5*s, ROUILLE)
-    d = ImageDraw.Draw(im)
-    if txt: d.text(P(0,69), 'GRAND LAC AMER', font=font(11*s), fill=(60,30,20), anchor='mm')
-def suez(t, s, lat=29.9, lon=32.6, ferme=0.0, lac_pin=False):
-    cam = Cam(lon, lat, s, 270)
-    im = carte(cam, {'Egypt':(120,86,44), 'Israel':(70,96,150)}); d = ImageDraw.Draw(im)
-    pts = [cam(32.31,31.25), cam(32.31,30.6), cam(32.4,30.35), cam(32.55,29.95)]
-    d.line(pts, fill=(110,220,255), width=3); dashed(d, pts, (255,255,255), 1, 4, 5, 2, -t*16)
-    if lac_pin: pin(d, *cam(32.4,30.35), t, (255,210,90))
-    if ferme > 0:
-        for p in (pts[0], pts[-1]):
-            u = ease(ferme); r = 9*u; d.line([p[0]-r,p[1]-r,p[0]+r,p[1]+r], fill=RED, width=5); d.line([p[0]-r,p[1]+r,p[0]+r,p[1]-r], fill=RED, width=5)
-    return im
-
-@S('hook', t1='Regarde ce', t2='*petit timbre.*', ramp=PAPER)
-def h1(t, lt, dur):
-    im = Image.new('RGB', (W,H), (14,10,22)); spotlight(im, 135, 20, 150, (150,100,40), .7, 60, 470)
-    timbre(im, 135, 300, 1.15+.12*ease(lt/3)); return im
-@S('hook', 'Aucun', -.2, t1="Aucun pays", t2="*ne l'a imprimé.*", ramp=PAPER)
-def h2(t, lt, dur):
-    im = Image.new('RGB', (W,H), (44,26,18)); d = ImageDraw.Draw(im); spotlight(im, 100, 30, 170, (170,120,60), .6, 60, 470)
-    timbre(im, 118, 290, .95); d = ImageDraw.Draw(im)
-    x = 190-50*math.sin(t*2.2); y = 352+6*math.sin(t*7)
-    pen_hand(im, x, y, .8, OR); return im
-@S('hook', 'navire', -.8, t1='Des marins', t2="*qui n'avancent plus.*", ramp=DUSK)
-def h3(t, lt, dur): return lac(t, 0, 3)
-@S('hook', 'certains', -.4, t1='Certains vont', t2='*attendre 8 ans.*', ramp=EMBER, punch='8 ANS', punchw='huit', py=1470)
-def h4(t, lt, dur):
-    im = ciel_c((24,8,20), (210,80,40), 300); eau(im, t, 306, (40,20,40), (150,80,80)); cargo(im, 135, 340, 1.05, ROUILLE, .5); streaks(im, t); return im
-@S('canal', t1='Juin 1967.', t2='*Deux mers.*', ramp=COLD)
-def c1(t, lt, dur): return suez(t, 13+3*ease(lt/dur), 31, 33)
-@S('canal', 'canal', -.5, t1='Le canal', t2='*de Suez.*', ban='ÉGYPTE', banw='canal', col=(140,90,30))
-def c2(t, lt, dur): return suez(t, 62+10*ease(lt/dur), 30.3, 32.6)
-@S('canal', 'cargos', -.5, t1='Les cargos', t2='*passent.*', ramp=DUSK)
-def c3(t, lt, dur):
-    im = ciel_c((20,60,120), (240,190,120), 300); desert(im, 300, t); eau(im, t, 306)
-    cargo(im, 30+lt*26, 370, .95, ROUILLE); cargo(im, 190+lt*15, 322, .4, OR)
-    d = ImageDraw.Draw(im); d.polygon([(0,420),(60,440),(40,480),(0,480)], fill=(150,96,44)); d.polygon([(270,420),(210,440),(230,480),(270,480)], fill=(150,96,44)); return im
-@S('guerre', t1='La guerre', t2='*des Six Jours.*', ramp=EMBER, shake=lambda lt: 3 if lt < .5 else 1)
-def g1(t, lt, dur):
-    G = fond(8, 60, 10, 135, 300, 190, 130, sol=16, soly=400)
-    for k, (x, h) in enumerate(((30,90),(220,120),(150,60))):
-        for i in range(12):
-            u = (t*.35+i/12+k*.3) % 1; r = 6+u*20
-            ImageDraw.Draw(G).ellipse([x+u*30-r, 400-u*h*1.8-r, x+u*30+r, 400-u*h*1.8+r], fill=int(110-80*u))
-    jet = (-40+lt*120) % 380-50; d = ImageDraw.Draw(G)
-    d.polygon([(jet,212),(jet+52,204),(jet+70,212),(jet+52,216)], fill=230); d.polygon([(jet+24,210),(jet+8,188),(jet+40,210)], fill=230)
-    canon(G, 60, 404, 1.0, (lt % 1.6), t); return G
-@S('guerre', 'ferme', -.4, t1="L'Égypte ferme", t2='*les deux entrées.*', size=72)
-def g2(t, lt, dur): return suez(t, 72, 30.3, 32.6, clamp((lt-.5)/.5))
-@S('guerre', 'coulés', -.5, t1='Bateaux coulés,', t2='*mines.*', ramp=TOXIC)
-def g3(t, lt, dur):
-    im = Image.new('RGB', (W,H), (8,30,52)); vgrad(im, [(0,(30,100,130)), (1,(4,14,30))], 180, H)
-    d = ImageDraw.Draw(im); d.line([(x,180+math.sin(x*.1+t*3)*3) for x in range(0,272,6)], fill=(150,220,230), width=2)
-    epave = Image.new('RGBA', (W,H)); tmp = Image.new('RGB', (W,H), (255,0,255)); cargo(tmp, 135, 300, .95, ROUILLE)
+    for sd in (-1, 1): d.line([P(sd*30,-20), P(sd*7,-112)], fill=(232,120,70), width=max(2,int(3*s)))
+    for k in range(6):
+        u = k/6; w = 30-23*u; yy = -20-92*u; d.line([P(-w,yy), P(w-4,yy-15)], fill=(232,120,70)); d.line([P(w,yy), P(-w+4,yy-15)], fill=(232,120,70))
+    d.rectangle([*P(-10,-118), *P(10,-110)], fill=(240,210,160))
+    for mx in (-52, 44): d.line([P(mx,-20), P(mx,-60)], fill=(210,220,235), width=2); d.line([P(mx,-58), P(mx+22,-40)], fill=(210,220,235))
+    if trou: d.rectangle([*P(-34,-8), *P(34,10)], fill=(2,6,14), outline=(130,214,226))
+def sousmarin(im, x, y, s=1.0, ramp=ACIER, ang=0, missiles=False, etoile=True):
+    tmp = Image.new('RGB', (W,H), (255,0,255))
+    P = lambda dx, dy: (x+dx*s, y+dy*s)
+    shaded(tmp, lambda d: capsule(d, P(-92,0), P(86,0), 20*s), ramp, bevel=max(3,9*s))
+    shaded(tmp, lambda d: d.polygon([P(-26,-18), P(-16,-46), P(22,-46), P(30,-18)], fill=255), ramp, bevel=5)
+    shaded(tmp, lambda d: d.polygon([P(-104,-22), P(-90,0), P(-104,22), P(-112,18), P(-106,0), P(-112,-18)], fill=255), ramp, bevel=3)
+    d = ImageDraw.Draw(tmp); d.line([P(2,-46), P(2,-62)], fill=(150,172,196), width=2)
+    if missiles:
+        for k in (-12, 2, 16): d.rectangle([*P(k-4,-38), *P(k+4,6)], fill=(20,12,14)); d.polygon([P(k-4,-28), P(k,-38), P(k+4,-28)], fill=(255,84,56)); d.rectangle([*P(k-2,-27), *P(k+2,2)], fill=(232,232,240))
+    if etoile:
+        cx, cy = P(52,-2); pts = [(cx+(9 if i % 2 == 0 else 4)*s*math.sin(i*math.pi/5), cy-(9 if i % 2 == 0 else 4)*s*math.cos(i*math.pi/5)) for i in range(10)]
+        d.polygon(pts, fill=(255,60,50))
     a = np.array(tmp); m = Image.fromarray((((a != (255,0,255)).any(2))*255).astype(np.uint8))
-    m = m.rotate(-17, center=(135,300)); tmp = tmp.rotate(-17, center=(135,300)); im.paste(tmp, (0,110), m)
-    for x, y, k in ((52,262,0), (214,300,1), (74,352,2)):
-        yy = y+math.sin(t*1.6+k)*5; d = ImageDraw.Draw(im); d.line([x,yy,x,470], fill=(60,90,110))
-        for an in range(8): d.line([x,yy,x+19*math.cos(an*.785),yy+19*math.sin(an*.785)], fill=(150,150,160), width=3)
-        sphere(im, x, yy, 12, RAMP_BLUE)
+    if ang: m = m.rotate(ang, center=(x,y)); tmp = tmp.rotate(ang, center=(x,y))
+    im.paste(tmp, (0,0), m)
+def pince(im, x, y, s=1.0, ouv=1.0, haut=0, casse=False):
+    """Pince au bout d'un train de tubes ; y = poutre."""
+    P = lambda dx, dy: (x+dx*s, y+dy*s); d = ImageDraw.Draw(im)
+    d.line([x, haut, x, y], fill=(200,210,225), width=max(2,int(5*s)))
+    for yy in range(int(haut)+6, int(y), 16): d.rectangle([x-4*s, yy, x+4*s, yy+3], fill=(232,120,70))
+    shaded(im, lambda d: d.rectangle([*P(-88,-6), *P(88,8)], fill=255), OR, bevel=4)
+    for i, k in enumerate((-72,-36,0,36,72)):
+        if casse and i in (3,4): 
+            shaded(im, lambda d: d.line([P(k,8), P(k+6,22)], fill=255, width=max(3,int(6*s))), ROUGE, bevel=2); continue
+        for sd in (-1,1):
+            e = (10+14*ouv)*sd
+            shaded(im, lambda d: d.line([P(k,8), P(k+e,30), P(k+e*.25+(1-ouv)*0,52-ouv*4)], fill=255, width=max(3,int(5*s)), joint='curve'), OR, bevel=2)
+def cailloux(im, y, n=26, seed=4, col=ACIER):
+    r = random.Random(seed)
+    for i in range(n): sphere(im, r.uniform(4,266), y+r.uniform(-6,30), r.uniform(5,11), col)
+def surface(t, haut=(14,24,50), bas=(232,150,90), hz=300):
+    im = Image.new('RGB', (W,H)); vgrad(im, [(0,haut), (1,bas)], 0, hz); d = ImageDraw.Draw(im); d.rectangle([0,hz,W,H], fill=(10,34,62)); r = random.Random(8)
+    for i in range(170):
+        y = hz+3+(r.random()**1.3)*(H-hz-3); x = (r.random()*W+t*(4+(y-hz)/10)) % (W+30)-15; d.line([x,y,x+3+(y-hz)/16,y], fill=(70,130,176) if i % 3 == 0 else (28,66,106))
     return im
-@S('guerre', 'milieu', -.4, t1='Le Grand', t2='*Lac Amer.*', ban='14 NAVIRES PRIS AU PIÈGE', banw='quatorze', bs=56, col=(160,60,30))
-def g4(t, lt, dur):
-    im = Image.new('RGB', (W,H), (150,104,52)); d = ImageDraw.Draw(im); r = random.Random(3)
-    for i in range(900): d.point((r.randrange(W), r.randrange(H)), fill=(176,128,70))
-    d.polygon([(122,0),(134,0),(140,170),(196,215),(220,300),(182,372),(140,388),(140,480),(128,480),(128,392),(70,360),(48,280),(72,214),(124,170)], fill=(24,78,120))
-    n = int(14*clamp((lt-.3)/max(1, dur*.6)))
-    for i in range(n):
-        x = 98+(i % 4)*28+(i//4 % 2)*9; y = 226+(i//4)*36
-        shaded(im, lambda d: d.polygon([(x-5,y-13),(x,y-19),(x+5,y-13),(x+5,y+12),(x-5,y+12)], fill=255), OR, bevel=2)
-    return im
-@S('attente', t1='Quelques semaines,', t2='*croit-on.*', size=72, ramp=PAPER)
-def a1(t, lt, dur):
-    G = fond(20, 60, 20, 135, 300, 190, 70); d = ImageDraw.Draw(G)
-    d.rectangle([55,190,215,370], fill=225, outline=30, width=3); d.rectangle([55,190,215,226], fill=70)
-    mois = ['JUIN 1967','JUILLET 1967','SEPT. 1967','DÉC. 1967','1968','1969','1971','1973']; i = min(7, int(max(0,lt-.5)*2.4))
-    d.text((135,208), mois[i], font=font(15), fill=255, anchor='mm')
-    for j in range(5):
-        for k in range(7):
-            x, y = 66+k*21, 238+j*25; d.rectangle([x,y,x+15,y+18], outline=120)
-            if j*7+k < int(lt*11) % 36: d.line([x,y,x+15,y+18], fill=40, width=2); d.line([x,y+18,x+15,y], fill=40, width=2)
-    return G
-@S('attente', 'sable', -1.4, t1='Le sable', t2='*recouvre tout.*', ramp=SEPIA)
-def a2(t, lt, dur):
-    im = ciel_c((60,36,20), (220,160,80), 300); eau(im, t, 306, (80,66,44), (160,130,80)); cargo(im, 135, 350, 1.2, OR, clamp(lt/3))
-    d = ImageDraw.Draw(im); r = random.Random(5)
-    for i in range(int(90+260*clamp(lt/3))):
-        x = (r.random()*W+t*r.uniform(70,170)) % W; y = r.randrange(110,470); d.line([x,y,x+r.randrange(3,11),y+1], fill=(240,200,120))
-    return im
-@S('attente', 'flotte', -.6, t1='La flotte', t2='*jaune.*', ramp=EMBER, punch='FLOTTE JAUNE', punchw='flotte', py=1500)
-def a3(t, lt, dur): return lac(t, 1.0, 5, 288, (60,40,10), (250,190,60))
-@S('peuple', t1='Aller où ?', t2='*Nulle part.*', ramp=DUSK)
+def pacifique(t, s=1.5, lon=-170, lat=32):
+    cam = Cam(lon, lat, s, 270); return cam, carte(cam, {'United States of America':(70,96,150), 'Russia':(130,50,44)})
+
+@S('hook', t1='Regarde', t2='*ce navire.*', ramp=COLD)
+def h1(t, lt, dur):
+    im = surface(t); navire(im, 135, 340+math.sin(t*1.4)*2, .9+.05*ease(lt/3), t); return im
+@S('hook', 'cailloux', -1.0, t1='Des cailloux,', t2='*pour un milliardaire ?*', size=70, ramp=COLD)
+def h2(t, lt, dur):
+    im = abysse(t); cailloux(im, 390, 34); navire(im, 135, 170, .45, t)
+    d = ImageDraw.Draw(im); dashed(d, [(135,180),(135,380)], (200,230,255), clamp(lt/1.5), 5, 4, 2, t*10); return im
+@S('hook', 'pourtant', -.5, t1='Sous sa coque,', t2='*une pince.*', ramp=COLD, punch='UNE PINCE', punchw='pince', py=1500)
+def h3(t, lt, dur):
+    im = abysse(t, (24,80,120)); navire(im, 135, 190, .8, t, True); pince(im, 135, 200+80*ease(lt/2.5), .75, 1, 188); return im
+@S('hook', 'appartient', -1.2, t1="Elle appartient", t2="*à l'ennemi.*", ramp=COLD)
+def h4(t, lt, dur):
+    im = abysse(t, (10,30,60)); spotlight(im, 135, 10, 150, (120,30,30), .6, 100, 470); sousmarin(im, 135, 360, .95, ang=-6); return im
+@S('perdu', t1='Mars 1968,', t2='*le Pacifique.*', ramp=COLD)
 def p1(t, lt, dur):
-    G = fond(8, 70, 10, 135, 280, 150, 100); d = ImageDraw.Draw(G); d.rectangle([0,390,W,H], fill=24)
-    for x in range(0,271,30): d.line([x,340,x,390], fill=150, width=3)
-    d.line([0,340,270,340], fill=170, width=4); d.line([0,362,270,362], fill=110, width=2)
-    figure(G, 96, 456, 210, 'ouvrier', face=1, seed=4, light=225); figure(G, 190, 450, 190, 'monsieur', face=-1, seed=8, light=225); return G
-@S('peuple', 'Anglais', -.3, t1='Huit pays,', t2='*un seul lac.*', ramp=COLD, note='EN PLEINE GUERRE FROIDE')
+    cam, im = pacifique(t, 1.5+.3*ease(lt/dur)); pin(ImageDraw.Draw(im), *cam(-180,40), t, (255,90,60)); return im
+@S('perdu', 'sous-marin', -.5, t1='Le K-129', t2='*ne répond plus.*', ramp=TEAL, ban='SOUS-MARIN SOVIÉTIQUE', banw='soviétique', bs=56, col=(150,40,30))
 def p2(t, lt, dur):
-    im = Image.new('RGB', (W,H), (10,18,40)); spotlight(im, 135, 60, 180, (60,90,150), .5, 80, 470)
-    noms = [('ANGLAIS','Anglais'),('POLONAIS','Polonais'),('ALLEMANDS','Allemands'),('SUÉDOIS','Suédois'),('BULGARES','Bulgares')]
-    d = ImageDraw.Draw(im)
-    for i, (n, w) in enumerate(noms):
-        if since(t,'peuple',w) < 0: continue
-        u = ease(since(t,'peuple',w)/.3); y = 176+i*44
-        d.rectangle([135-92*u, y, 135+92*u, y+36], fill=(28,48,96), outline=(122,160,218))
-        d.text((135, y+19), n, font=font(17), fill=(255,255,255), anchor='mm')
+    im = abysse(t, (24,84,124)); sousmarin(im, 135, 280+lt*9, 1.0, ang=-min(10,lt*3)); d = ImageDraw.Draw(im)
+    for i in range(12): 
+        u = (t*.5+i/12) % 1; d.ellipse([56+i % 3*5, 260-u*130, 60+i % 3*5+u*3, 264-u*130+u*3], outline=(190,230,240))
     return im
-@S('peuple', 'réunissent', -.6, t1='Ils fondent', t2='*une association.*', ramp=SEPIA, ban='OCTOBRE 1967', banw='fondent', col=(140,90,30))
+@S('perdu', 'bord', -.5, t1='Des missiles,', t2='*près de 100 hommes.*', size=72, ramp=EMBER, note='SCHÉMA SIMPLIFIÉ')
 def p3(t, lt, dur):
-    G = fond(14, 70, 14, 135, 220, 150, 110, sol=26, soly=430); d = ImageDraw.Draw(G)
-    d.line([135,120,135,218], fill=120); d.polygon([(112,232),(158,232),(148,214),(122,214)], fill=250)
-    for x, k, sd, f in ((44,'ouvrier',2,1), (92,'monsieur',5,1), (180,'bourgeois',9,-1), (228,'docteur',12,-1)):
-        figure(G, x, 432, 150, k, face=f, seed=sd, light=225)
-    d = ImageDraw.Draw(G); d.rectangle([46,366,224,380], fill=150, outline=20); d.rectangle([60,380,70,440], fill=60); d.rectangle([200,380,210,440], fill=60); return G
-@S('jeux', t1='Football', t2='*sur le pont.*', ramp=TEAL)
-def j1(t, lt, dur):
-    im = ciel_c((20,60,120), (180,210,220), 300); eau(im, t, 300)
-    d = ImageDraw.Draw(im); d.polygon([(0,380),(270,366),(270,480),(0,480)], fill=(130,70,44)); d.line([0,380,270,366], fill=(250,196,120), width=3)
-    G = im.convert('L')
-    for x, sd, f in ((62,1,1), (206,6,-1)): figure(G, x, 436, 118, 'ouvrier', phase=t*7+sd, face=f, seed=sd, light=235)
-    m = Image.fromarray(((np.array(G) != np.array(im.convert('L')))*255).astype(np.uint8)); im.paste(tone(G, PAPER), (0,0), m)
-    u = (t*.9) % 1; x = 82+106*(u if int(t*.9) % 2 == 0 else 1-u); y = 418-math.sin(math.pi*u)*90
-    sphere(im, x, y, 9, RAMP_ICE); return im
-@S('jeux', '1968', -.6, t1='Leurs propres', t2='*Jeux olympiques.*', ramp=COLD, num='1968', numw='1968')
-def j2(t, lt, dur):
-    im = lac(t, .6, 3, 300, (16,30,70), (120,160,200)); d = ImageDraw.Draw(im)
-    for i, (dx, dy, c) in enumerate(((-34,0,(86,150,232)), (0,0,(240,240,240)), (34,0,(255,84,56)), (-17,16,(250,196,80)), (17,16,(110,200,100)))):
-        u = clamp((lt-.6-i*.3)/.4)
-        if u > 0: d.arc([135+dx-15, 222+dy-15, 135+dx+15, 222+dy+15], -90, -90+360*u, fill=c, width=4)
+    im = abysse(t, (40,30,50)); sousmarin(im, 135, 280, 1.15, missiles=True, etoile=False); d = ImageDraw.Draw(im)
+    r = random.Random(2); n = int(98*clamp((lt-.8)/2.4))
+    for i in range(n):
+        x = 44+(i % 14)*14; y = 322+(i//14)*11; d.ellipse([x-2,y-5,x+2,y-1], fill=(255,214,150)); d.rectangle([x-3,y,x+3,y+7], fill=(255,214,150))
     return im
-@S('jeux', 'médailles', -1.0, t1='Des médailles', t2='*faites à bord.*', ramp=EMBER)
-def j3(t, lt, dur):
-    im = Image.new('RGB', (W,H), (16,10,24)); spotlight(im, 135, 20, 160, (170,120,50), .7, 60, 470)
-    for i, (x, y, r, rp) in enumerate(((66,318,34,RAMP_ICE), (135,292,48,OR), (206,328,32,ROUILLE))):
-        if lt < .2+i*.35: continue
-        a = math.sin(t*1.7+i)*6; d = ImageDraw.Draw(im)
-        d.polygon([(x-18,150),(x-4,150),(x+a+4,y-r+4),(x+a-10,y-r+6)], fill=(200,50,50)); d.polygon([(x+4,150),(x+18,150),(x+a+10,y-r+6),(x+a-4,y-r+4)], fill=(240,240,240))
-        sphere(im, x+a, y, r, rp); d = ImageDraw.Draw(im); d.text((x+a, y), str((2,1,3)[i]), font=font(r), fill=(40,20,10), anchor='mm')
+@S('cherche', t1='Les Soviétiques', t2='*ne trouvent rien.*', size=72, ramp=TOXIC)
+def c1(t, lt, dur):
+    im = Image.new('RGB', (W,H), (6,20,16)); d = ImageDraw.Draw(im); cx, cy = 135, 300
+    for r_ in (40,75,110): d.ellipse([cx-r_,cy-r_,cx+r_,cy+r_], outline=(50,130,90))
+    d.line([cx-115,cy,cx+115,cy], fill=(30,80,60)); d.line([cx,cy-115,cx,cy+115], fill=(30,80,60))
+    a = t*2.2
+    for k in range(14): d.line([cx,cy,cx+110*math.cos(a-k*.05),cy+110*math.sin(a-k*.05)], fill=(int(180-k*11),int(255-k*14),int(150-k*9)))
     return im
-@S('timbres', t1='Et ils dessinent', t2='*des timbres.*', size=72)
-def m1(t, lt, dur):
-    im = Image.new('RGB', (W,H), (56,32,20)); spotlight(im, 135, 60, 190, (180,130,70), .55, 60, 470)
-    for i, (x, y, s) in enumerate(((76,250,.6), (196,264,.6), (84,372,.6), (192,380,.6))):
-        if lt > .2+i*.45: timbre(im, x, y+math.sin(t*1.4+i)*3, s, False)
-    return im
-@S('timbres', 'Sans', -.4, t1='Un petit pays', t2='*flottant.*', ramp=DUSK, note='COINCÉ ENTRE DEUX ARMÉES')
-def m2(t, lt, dur):
-    im = lac(t, .8, 5, 290, (30,16,50), (230,120,70)); d = ImageDraw.Draw(im)
-    d.line([135,226,135,330], fill=(240,230,210), width=2)
-    d.polygon([(136,228),(190,232+math.sin(t*5)*4),(188,262+math.sin(t*5+1)*4),(136,258)], fill=(250,196,80)); d.text((162,245), 'GBLA', font=font(13), fill=(40,20,10), anchor='mm'); return im
-@S('releve', t1='Les équipages', t2='*se relaient.*', ramp=COLD, num=lambda t, lt: f'{int(3000*ease((lt-.6)/2.2)):,}'.replace(',', ' ')+' +', numw=None, note='PERSONNES PASSÉES À BORD')
-def e1(t, lt, dur):
-    G = fond(8, 50, 8, 135, 300, 180, 100, sol=18, soly=420); d = ImageDraw.Draw(G); d.polygon([(0,420),(270,420),(270,430),(0,430)], fill=90)
+@S('cherche', 'micros', -.8, t1='Des micros', t2='*au fond des mers.*', ramp=COLD, ban='ÉCOUTE SOUS-MARINE AMÉRICAINE', banw='micros', bs=46, col=(40,80,140))
+def c2(t, lt, dur):
+    im = abysse(t, (18,60,100)); d = ImageDraw.Draw(im); d.polygon([(0,400),(60,384),(140,402),(210,386),(270,398),(270,480),(0,480)], fill=(26,30,46))
+    for i, x in enumerate((50,135,220)):
+        shaded(im, lambda d: d.rectangle([x-7,366,x+7,396], fill=255), ACIER, bevel=3); sphere(im, x, 360, 8, OR)
+    d = ImageDraw.Draw(im)
     for i in range(6):
-        x = (i*56+lt*36) % 330-30; figure(G, x, 440, 120, ('ouvrier','monsieur','femme' if i == 3 else 'ouvrier')[i % 3], phase=t*6+i*2, face=1, seed=i*3+1, bag=True, light=225)
-    return G
-@S('releve', 'contournent', -1.0, t1="Toute l'Afrique", t2='*à contourner.*', ramp=COLD, note='TRAJET SIMPLIFIÉ')
-def e2(t, lt, dur):
-    cam = Cam(28, 12, 2.5, 280); im = carte(cam, {'Egypt':(150,90,40)}); d = ImageDraw.Draw(im)
-    route = [(0,50),(-10,44),(-18,28),(-20,14),(-12,0),(2,-8),(10,-22),(18,-35),(30,-36),(42,-22),(52,-4),(56,12),(66,18),(72,18)]
-    pts = [cam(*p) for p in route]; u = clamp(lt/max(2.5, dur*.75)); dashed(d, pts, (255,200,90), u, 6, 3, 3, -t*12)
-    d.line([cam(32.3,31.3), cam(32.6,29.9)], fill=RED, width=5); return im
-@S('releve', 'construit', -.6, t1='Des pétroliers', t2='*toujours plus grands.*', size=70, ramp=DUSK)
-def e3(t, lt, dur):
-    im = ciel_c((16,24,56), (200,110,80), 240); eau(im, t, 246)
-    for i, (y, s) in enumerate(((276,.4), (336,.7), (420,1.15))):
-        u = ease((lt-i*.6)/.5)
-        if u <= 0: continue
-        x = 135-(1-u)*220; shaded(im, lambda d: d.polygon([(x-105*s,y-14*s),(x+88*s,y-14*s),(x+112*s,y-30*s),(x+96*s,y+16*s),(x-96*s,y+16*s)], fill=255), ROUILLE, bevel=5)
-        shaded(im, lambda d: d.rectangle([x-94*s,y-46*s,x-62*s,y-14*s], fill=255), RAMP_ICE, bevel=3)
+        u = (t*.45+i/6) % 1; r_ = 12+170*u; c = int(255*(1-u)); d.arc([135-r_,200-r_,135+r_,200+r_], 10, 170, fill=(c,c,min(255,c+40)), width=2)
+    sphere(im, 135, 200, 7, ROUGE); return im
+@S('cherche', 'photographient', -.8, t1='Ils photographient', t2="*l'épave.*", size=70, ramp=COLD)
+def c3(t, lt, dur):
+    im = abysse(t, (4,12,26)); spotlight(im, 135, 12, 130, (110,150,190), .75, 140, 440); cailloux(im, 400, 18); sousmarin(im, 135, 374, .85, ang=8)
+    d = ImageDraw.Draw(im)
+    for x0, y0, sx, sy in ((30,300,1,1),(240,300,-1,1),(30,440,1,-1),(240,440,-1,-1)): d.line([x0,y0,x0+22*sx,y0], fill=(255,255,255), width=3); d.line([x0,y0,x0,y0+22*sy], fill=(255,255,255), width=3)
+    if 1.2 < lt < 1.4 or 2.6 < lt < 2.8: im = Image.blend(im, Image.new('RGB',(W,H),(255,255,255)), .6)
     return im
-@S('retour', t1='1975 :', t2='*le canal va rouvrir.*', size=72)
-def r1(t, lt, dur): return suez(t, 68+6*ease(lt/dur), 30.3, 32.6, clamp(1-(lt-1.0)/.8), True)
-@S('retour', 'dérange', -.6, t1='Sur les', t2='*quatorze…*', ramp=EMBER)
-def r2(t, lt, dur):
-    im = Image.new('RGB', (W,H), (18,10,24)); spotlight(im, 135, 60, 190, (150,80,50), .4, 80, 470)
-    out = since(t,'retour','seuls')
+@S('profondeur', t1='Environ', t2='*5 000 mètres.*', ramp=COLD, note='SCHÉMA SIMPLIFIÉ')
+def d1(t, lt, dur):
+    im = abysse(t, (60,150,190)); d = ImageDraw.Draw(im); navire(im, 100, 172, .34, t); d = ImageDraw.Draw(im); u = ease(lt/2.6)
+    d.line([230,176,230,386], fill=(220,235,250), width=2)
+    for i in range(6): d.line([224,176+i*42,236,176+i*42], fill=(220,235,250)); d.text((210,176+i*42), f'{i*1000}', font=font(10), fill=(220,235,250), anchor='rm')
+    d.polygon([(226,176+210*u),(242,168+210*u),(242,184+210*u)], fill=(255,84,56)); sousmarin(im, 100, 392, .4, ang=6); return im
+@S('profondeur', 'Titanic', -.6, t1='Plus profond', t2='*que le Titanic.*', ramp=COLD, note='ÉPAVE DU TITANIC : ENVIRON 3 800 M')
+def d2(t, lt, dur):
+    im = abysse(t, (20,70,110)); d = ImageDraw.Draw(im)
+    d.line([20,310,250,310], fill=(130,214,226)); d.line([20,396,250,396], fill=(255,84,56))
+    d.polygon([(40,292),(140,292),(134,310),(46,310)], fill=(150,172,196))
+    for k in range(4): d.rectangle([58+k*20,278,66+k*20,292], fill=(220,120,70))
+    d.text((196,298), '3 800 m', font=font(15), fill=(200,240,255), anchor='mm')
+    if lt > .9: sousmarin(im, 96, 378, .45); d = ImageDraw.Draw(im); d.text((200,380), '~5 000 m', font=font(17), fill=(255,150,110), anchor='mm')
+    return im
+@S('profondeur', 'CIA', -.6, t1='La CIA veut', t2='*la prendre.*', ramp=EMBER, punch='EN SECRET', punchw='sache', py=1480)
+def d3(t, lt, dur):
+    G = fond(8, 60, 8, 135, 240, 150, 110, sol=14, soly=420); d = ImageDraw.Draw(G); d.rectangle([96,140,174,196], fill=190, outline=20)
+    d.text((135,168), 'CIA', font=font(24), fill=10, anchor='mm'); d.rectangle([30,380,240,396], fill=110); d.rectangle([44,396,56,450], fill=50); d.rectangle([214,396,226,450], fill=50)
+    for x, k, sd, f in ((52,'monsieur',3,1), (135,'bourgeois',7,1), (220,'monsieur',11,-1)): figure(G, x, 444, 165, k, face=f, seed=sd, light=225)
+    d = ImageDraw.Draw(G); d.rectangle([30,380,240,396], fill=130, outline=20); d.polygon([(112,372),(168,372),(176,380),(104,380)], fill=240); return G
+@S('couverture', t1='Il faut', t2='*un énorme mensonge.*', size=70, ramp=SEPIA)
+def v1(t, lt, dur):
+    G = fond(14, 70, 14, 135, 300, 180, 90, sol=22, soly=410); d = ImageDraw.Draw(G)
+    d.polygon([(74,196),(196,196),(196,276),(166,338),(135,356),(104,338),(74,276)], fill=232, outline=20)
+    for x in (108,162): d.ellipse([x-17,240,x+17,258], fill=20)
+    d.arc([104,274,166,322], 20, 160, fill=20, width=5); d.line([74,214,40,262], fill=160, width=3); d.line([196,214,230,262], fill=160, width=3); return G
+@S('couverture', 'Howard', -.8, t1='Howard Hughes', t2='*prête son nom.*', ramp=DUSK, ban='MILLIARDAIRE AMÉRICAIN', banw='Howard', bs=56, col=(120,60,30))
+def v2(t, lt, dur):
+    G = fond(8, 80, 8, 135, 250, 160, 120, sol=16, soly=430); beam(G, 135, 100, 440, 20, 120, 80)
+    figure(G, 135, 440, 230, 'monsieur', face=1, seed=17, light=240)
+    d = ImageDraw.Draw(G)
     for i in range(14):
-        x, y = 48+(i % 4)*58+(29 if i >= 12 else 0), 190+(i//4)*56
-        if i in (5, 6) or out < 0: cargo(im, x, y, .27, OR if out < 0 or i not in (5,6) else RAMP_ICE)
-        elif out < (i % 7)*.12: cargo(im, x, y, .27, OR)
-        else: cargo(im, x, y, .27, [(8,8,14),(16,16,24),(26,26,36),(38,38,50),(52,52,66),(70,70,84)])
-    if out > .9:
-        d = ImageDraw.Draw(im); d.rectangle([76,222,196,266], outline=(130,214,226), width=2)
-    return im
-@S('retour', 'allemands', -.5, t1='Deux navires', t2='*rentrent.*', ramp=COLD, ban='ALLEMAGNE DE L\'OUEST', banw='allemands', bs=52, col=(40,80,140))
-def r3(t, lt, dur):
-    im = ciel_c((24,40,80), (240,170,100), 300); eau(im, t, 306); cargo(im, 60+lt*14, 346, .72, RAMP_ICE); cargo(im, 150+lt*14, 410, .95, OR); return im
-@S('retour', 'Hambourg', -.4, t1='Hambourg,', t2='*la foule.*', ramp=DUSK)
-def r4(t, lt, dur):
-    G = fond(20, 110, 20, 135, 240, 170, 90); d = ImageDraw.Draw(G)
-    for x, h in ((10,70),(48,96),(86,64),(190,88),(232,70)):
-        d.polygon([(x,300),(x,300-h),(x+16,300-h-22),(x+32,300-h),(x+32,300)], fill=36)
-    d.rectangle([0,300,W,H], fill=30); r = random.Random(2)
-    d.polygon([(70,296),(210,296),(196,326),(84,326)], fill=150, outline=240); d.rectangle([88,272,112,296], fill=220); d.line([150,296,150,240], fill=220, width=2)
-    for row, (y, n, hh) in enumerate(((372,12,46), (412,10,62), (466,8,90))):
-        for i in range(n):
-            x = (i+.5)*270/n+r.uniform(-7,7); bras = math.sin(t*5+i*2+row) > .2
-            figure(G, x, y, hh+r.uniform(-6,6), r.choice(('monsieur','femme','ouvrier','bourgeois')), face=r.choice((-1,1)), seed=row*20+i,
-                   arms=[(x-hh*.22, y-hh*1.02), None] if bras else None, light=200)
+        x = 20+(i*41) % 240; y = (lt*70+i*57) % 300+140
+        if abs(x-135) > 55: d.rectangle([x,y,x+18,y+10], fill=170, outline=40); d.text((x+9,y+5), '$', font=font(9), fill=20, anchor='mm')
     return G
-@S('fin', t1='Huit ans,', t2='*pour six jours.*', ramp=EMBER, punch='8 ANS', punchw='Huit', py=1470)
+@S('couverture', 'construit', -.5, t1='Le Glomar', t2='*Explorer.*', ramp=COLD, note='OFFICIELLEMENT : MINIER')
+def v3(t, lt, dur):
+    im = surface(t, (30,60,110), (240,190,130), 300); navire(im, 135, 360, 1.12, t); return im
+@S('couverture', 'manganèse', -.6, t1='Ramasser', t2='*du manganèse.*', ramp=TEAL)
+def v4(t, lt, dur):
+    im = abysse(t, (14,60,80)); spotlight(im, 135, 20, 150, (60,150,150), .45, 90, 470)
+    for i, (x,y,r_) in enumerate(((80,330,34),(178,302,26),(150,392,44),(60,404,22),(226,380,28))):
+        if lt > i*.25: sphere(im, x, y+math.sin(t+i)*3, r_, ACIER)
+    return im
+@S('couverture', 'presse', -.4, t1='La presse', t2='*y croit.*', ramp=PAPER)
+def v5(t, lt, dur):
+    G = fond(20, 60, 20, 135, 300, 190, 80); d = ImageDraw.Draw(G); u = ease(lt/.5); w = 100*u
+    d.rectangle([135-w,190,135+w,400], fill=228, outline=20, width=3)
+    if u > .9:
+        d.text((135,212), 'LE JOURNAL', font=font(17), fill=10, anchor='mm'); d.line([44,228,226,228], fill=20, width=2)
+        d.text((135,248), 'UN MILLIARDAIRE', font=font(14), fill=10, anchor='mm'); d.text((135,266), 'EXPLORE LES FONDS', font=font(14), fill=10, anchor='mm')
+        r = random.Random(3)
+        for j in range(13):
+            for x in (46,140): d.line([x, 284+j*8, x+r.randrange(60,84), 284+j*8], fill=110)
+    return G
+@S('pince', t1='Juillet 1974,', t2='*sur place.*', ramp=DUSK)
+def n1(t, lt, dur):
+    im = surface(t, (40,20,60), (240,120,70), 290); navire(im, 30+110*ease(lt/3), 336+math.sin(t*1.4)*2, .85, t); return im
+@S('pince', 'Tube', -.5, t1='Tube après tube,', t2='*la pince descend.*', size=72, ramp=COLD, note='SCHÉMA SIMPLIFIÉ')
+def n2(t, lt, dur):
+    im = abysse(t, (24,80,120)); navire(im, 135, 180, .6, t, True); u = ease(clamp(lt/max(3,dur)))
+    pince(im, 135, 212+110*u, .6, 1, 178); sousmarin(im, 135, 390, .6); return im
+@S('pince', 'soviétiques', -1.2, t1='Les Soviétiques', t2='*observent.*', ramp=EMBER)
+def n3(t, lt, dur):
+    G = fond(10, 90, 10, 135, 280, 170, 100); d = ImageDraw.Draw(G); d.rectangle([0,330,W,H], fill=26)
+    d.polygon([(148,330),(246,330),(236,346),(158,346)], fill=12); d.rectangle([184,306,212,330], fill=12); d.line([198,306,198,276], fill=12, width=3)
+    im = tone(G, EMBER); m = Image.new('L', (W,H), 255); md = ImageDraw.Draw(m)
+    for x in (88,182): md.ellipse([x-80,250,x+80,410], fill=0)
+    im.paste((4,3,6), (0,0), m); d = ImageDraw.Draw(im)
+    for x in (88,182): d.ellipse([x-80,250,x+80,410], outline=(90,80,90), width=3)
+    d.line([135+math.sin(t)*3,318,135+math.sin(t)*3,342], fill=(255,120,90)); return im
+@S('casse', t1='La pince', t2='*se referme.*', ramp=COLD)
+def k1(t, lt, dur):
+    im = abysse(t, (8,30,56)); spotlight(im, 135, 30, 150, (90,120,160), .5, 100, 470); sousmarin(im, 135, 392, .75); pince(im, 135, 340+14*ease(lt), .85, 1-ease(clamp((lt-.5)/1.2)), 100); return im
+@S('casse', 'remontée', -.5, t1='Elle remonte.', ramp=COLD, num=lambda t, lt: f'- {int(5000-1400*clamp(lt/1.6)):,} m'.replace(',', ' '))
+def k2(t, lt, dur):
+    im = abysse(t, (12,40,70)); y = 300-lt*8; sousmarin(im, 135, y+50, .75); pince(im, 135, y, .85, 0, 150); d = ImageDraw.Draw(im)
+    for i in range(16):
+        x = (i*37) % 260+5; yy = (i*53+lt*80) % 330+150; d.line([x,yy,x,yy+12], fill=(90,140,180))
+    return im
+@S('casse', 'griffes', -.8, t1='Les griffes', t2='*cassent.*', ramp=EMBER, punch='CRAC', punchw='casse', py=1420, shake=lambda lt: 0)
+def k3(t, lt, dur):
+    im = abysse(t, (50,20,30)); br = lt > .8; sousmarin(im, 90 if br else 135, 330, .75)
+    if br: sousmarin(im, 172, 340+(lt-.8)*45, .45, ang=-22-(lt-.8)*10, etoile=False)
+    pince(im, 135, 270, .85, 0, 150, br); return camera(im, 1.02, 135, 280, 4 if br and lt < 1.8 else 0, t)
+@S('casse', 'retombe', -.5, t1='Dans', t2='*le noir.*', ramp=COLD)
+def k4(t, lt, dur):
+    im = abysse(t, (8,22,44)); sousmarin(im, 140+math.sin(lt)*8, 210+lt*62, .7, ramp=RAMP_DARK, ang=-30-lt*14, etoile=False); return im
+@S('reste', t1="Seul l'avant", t2='*arrive.*', ramp=COLD)
+def s1(t, lt, dur):
+    im = Image.new('RGB', (W,H), (10,14,26)); spotlight(im, 135, 60, 170, (170,130,80), .5, 110, 470); d = ImageDraw.Draw(im)
+    d.rectangle([0,392,W,H], fill=(44,40,46))
+    for x in (14,256): d.rectangle([x-8,140,x+8,392], fill=(70,60,60))
+    y = 356-26*(1-ease(lt/1.6)); shaded(im, lambda d: d.polygon([(60,y-28),(160,y-30),(196,y-18),(212,y),(196,y+20),(160,y+28),(60,y+28),(72,y+10),(56,y-4),(74,y-14)], fill=255), ACIER, bevel=9)
+    G = im.convert('L'); base = np.array(G).copy()
+    for x in (34,238): figure(G, x, 458, 92, 'ouvrier', face=1 if x < 135 else -1, seed=x, light=230)
+    m = Image.fromarray(((np.array(G) != base)*255).astype(np.uint8)); im.paste(tone(G, SEPIA), (0,0), m)
+    return im
+@S('reste', 'intérieur', -.5, t1='Les corps de', t2='*six marins.*', ramp=COLD)
+def s2(t, lt, dur):
+    G = fond(6, 34, 6, 135, 300, 180, 60); d = ImageDraw.Draw(G)
+    for i in range(6):
+        u = ease(clamp((lt-.2-i*.28)/.4)); x = 50+(i % 3)*85; y = 260+(i//3)*110
+        if u > 0:
+            glow(G, x, y, 34*u, 120); d = ImageDraw.Draw(G); d.rectangle([x-2,y-6,x+2,y+20], fill=int(230*u)); d.polygon([(x,y-24+math.sin(t*9+i)*2),(x-5,y-10),(x,y-6),(x+5,y-10)], fill=255)
+    return G
+@S('reste', 'adversaires', -.8, t1='Avec les', t2='*honneurs militaires.*', size=70, ramp=DUSK)
+def s3(t, lt, dur):
+    G = fond(20, 110, 20, 135, 270, 170, 90); d = ImageDraw.Draw(G); d.rectangle([0,330,W,H], fill=40)
+    for i in range(30):
+        x = (i*47+t*6) % 280-5; y = 338+(i*13) % 40; d.line([x,y,x+12,y], fill=110)
+    d.rectangle([0,390,W,H], fill=20); d.line([0,390,270,390], fill=180, width=3)
+    for x, sd in ((36,2),(82,5),(190,8),(236,12)): figure(G, x, 456, 130, 'ouvrier', face=1 if x < 135 else -1, arms=[None,(x+(8 if x < 135 else -8), 356)], seed=sd, light=230)
+    d = ImageDraw.Draw(G); d.line([135,390,135,230], fill=220, width=3); d.polygon([(137,232),(182,236+math.sin(t*4)*4),(180,262+math.sin(t*4+1)*4),(137,258)], fill=190); return G
+@S('reste', 'filment', -.5, t1='Et ils', t2='*filment.*', ramp=SEPIA)
+def s4(t, lt, dur):
+    G = fond(8, 60, 8, 60, 300, 200, 80); beam(G, 66, 250, 380, 6, 60, 60); d = ImageDraw.Draw(G)
+    d.rectangle([92,276,190,346], fill=60, outline=230, width=3); d.polygon([(92,292),(56,276),(56,346),(92,330)], fill=120, outline=230)
+    for cx in (118,166):
+        engrenage(G, cx, 250, 24, t*3, 190, creux=5)
+    d = ImageDraw.Draw(G); d.line([140,346,104,450], fill=200, width=5); d.line([140,346,178,450], fill=200, width=5); d.line([140,346,140,454], fill=160, width=4)
+    if int(t*3) % 2: d.ellipse([174,286,184,296], fill=255)
+    return G
+@S('fuite', t1='1975 :', t2='*tout sort.*', ramp=PAPER)
 def f1(t, lt, dur):
-    im = lac(t, 1.0, 3, 300, (30,8,16), (200,70,40)); return im
-@S('fin', 'Nous', -.4, t1='Les portes', t2='*du monde.*', ramp=COLD)
+    G = fond(20, 60, 20, 135, 300, 190, 80); d = ImageDraw.Draw(G)
+    for i in range(3):
+        u = ease(clamp((lt-i*.45)/.4))
+        if u <= 0: continue
+        x, y = 40+i*22, 180+i*66; d.rectangle([x,y,x+150*u,y+92], fill=228, outline=20, width=3)
+        if u > .9: d.text((x+75,y+20), ('LOS ANGELES TIMES','JACK ANDERSON','NEW YORK TIMES')[i], font=font(12), fill=10, anchor='mm'); d.text((x+75,y+48), 'LE SOUS-MARIN', font=font(15), fill=10, anchor='mm'); d.line([x+14,y+70,x+136,y+70], fill=110, width=2)
+    return G
+@S('fuite', 'CIA', -.6, t1='La CIA', t2='*répond :*', ramp=EMBER)
 def f2(t, lt, dur):
-    im = globe_plan(t, R=96, lon=20, lat=22, v=8); return im
-@S('fin', 'toi', -.8, t1='Et toi…', ramp=DUSK, ban="AVEC QUI SERAIS-TU COINCÉ ?", banw='avec', banoff=-1.0, z=.14, bs=50)
+    G = fond(8, 70, 8, 135, 260, 150, 120, sol=16, soly=430)
+    figure(G, 135, 446, 210, 'monsieur', face=1, seed=23, light=240); d = ImageDraw.Draw(G); d.rectangle([88,336,182,452], fill=60, outline=230, width=3); d.text((135,372), 'CIA', font=font(20), fill=240, anchor='mm')
+    for x in (114,135,156): d.line([x,336,x+(x-135)*.3,318], fill=200, width=2); d.ellipse([x+(x-135)*.3-6,308,x+(x-135)*.3+6,320], fill=30, outline=230)
+    return G
+@S('fuite', 'ni', -.6, t1='« Ni confirmer', t2='*ni démentir. »*', ramp=PAPER, z=0)
 def f3(t, lt, dur):
-    G = fond(10, 90, 12, 190, 260, 150, 100, sol=16, soly=400); ciel(G, t, 60, 250); d = ImageDraw.Draw(G)
-    for x in range(0,271,34): d.line([x,366,x,402], fill=130, width=3)
-    d.line([0,366,270,366], fill=170, width=4); figure(G, 100, 448, 170, 'ouvrier', face=1, seed=13, light=235); return G
+    G = fond(16, 50, 14, 135, 300, 170, 80); d = ImageDraw.Draw(G); d.rectangle([34,196,236,420], fill=226, outline=20, width=3); r = random.Random(5)
+    for j in range(13):
+        y = 214+j*15; x = 48
+        while x < 220:
+            w = r.randrange(12,44); d.rectangle([x,y,min(x+w,222),y+7], fill=20 if lt > .3+j*.14 else 120); x += w+6
+    return G
+@S('fin', t1="Aujourd'hui encore,", t2='*des secrets.*', ramp=COLD, ban='ARCHIVES EN PARTIE CAVIARDÉES', banw='secrète', bs=44, col=(150,40,30))
+def z1(t, lt, dur):
+    G = fond(6, 44, 6, 135, 300, 180, 80, sol=14, soly=430); d = ImageDraw.Draw(G)
+    for k in range(3):
+        x = 30+k*76; d.rectangle([x,200,x+64,430], fill=70, outline=180, width=2)
+        for j in range(4): d.rectangle([x+6,210+j*54,x+58,256+j*54], fill=100, outline=30); d.rectangle([x+22,226+j*54,x+42,232+j*54], fill=220)
+    return G
+@S('fin', 'Nous', -.4, t1='Des histoires', t2='*pas finies.*', ramp=COLD)
+def z2(t, lt, dur):
+    im = abysse(t, (14,44,76)); spotlight(im, 135, 10, 120, (80,120,170), .5, 120, 460); cailloux(im, 420, 16)
+    sousmarin(im, 135, 390, .6, ang=-18, etoile=False); return im
+@S('fin', 'toi', -.8, t1='Et toi…', ramp=DUSK, ban="ILS N'ONT RIEN TROUVÉ ?", banw='trouvé', banoff=-1.2, z=.14, bs=56)
+def z3(t, lt, dur):
+    im = surface(t, (20,10,36), (200,90,70), 310); navire(im, 190, 330, .4, t); d = ImageDraw.Draw(im); d.polygon([(0,420),(120,412),(140,480),(0,480)], fill=(16,10,18))
+    G = im.convert('L'); base = np.array(G).copy(); figure(G, 72, 428, 150, 'ouvrier', face=1, seed=13, light=235)
+    m = Image.fromarray(((np.array(G) != base)*255).astype(np.uint8)); im.paste(tone(G, DUSK), (0,0), m); return im
 
 def _mini():
-    im = lac(.3, 1.0, 3, 300, (40,26,8), (240,170,50)); return im
-cover_std(_mini, 'LA FLOTTE', 'JAUNE', 'CANAL DE SUEZ, 1967')
-go([('h2', .2, 'Pen drawing', .8), ('g1', .05, 'Cinematic thunderclap, big', .45), ('g2', .5, 'Latch, heavy', .8), ('g3', .2, 'Splash', .6), ('a1', .6, 'Page turn', .8),
-    ('a2', .1, 'wind', .6), ('p3', .2, 'Wood touch', .7), ('j3', .2, 'Shimmer, medium, soft', .4), ('r3', .1, 'wave', .5)])
+    im = abysse(.3, (24,90,130)); navire(im, 135, 236, .6, .3, True); pince(im, 135, 310, .75, .6, 232); sousmarin(im, 135, 372, .8); return im
+cover_std(_mini, 'VOLER UN', 'SOUS-MARIN', 'LA CIA, 1974')
+go([('h3', .2, 'Latch, heavy', .7), ('p2', .2, 'Rumble, medium', .5), ('c1', .3, 'Scan, clear', .45), ('c3', 1.2, 'Shutter, heavy', .8), ('v5', .1, 'Paper slide', .8),
+    ('n2', .2, 'Ratchet, heavy', .5), ('k3', .8, 'Cinematic metal hit, massive', .55), ('k4', .1, 'Faller, 4 s, soft', .4), ('f3', .3, 'Whiteboard marker drawing', .6)])

@@ -1,20 +1,20 @@
 {
- "slug": "la-flotte-jaune",
- "mood": "triste",
+ "slug": "le-sous-marin-vole",
+ "mood": "tension",
  "tempo": 0.97,
  "cover_ms": 112000,
- "publish_at": "2027-01-02 09:30",
- "caption": "Partis pour quelques semaines, coincés huit ans\nEn 1967, la guerre ferme le canal de Suez. Quatorze navires restent prisonniers d'un lac, et leurs équipages inventent leur propre pays.\n#histoire #geopolitique #suez #mer",
+ "publish_at": "2027-01-02 12:30",
+ "caption": "La CIA a voulu voler un sous-marin au fond de l'océan\nUn milliardaire, un faux navire minier et une pince géante à cinq mille mètres de profondeur. L'opération Azorian.\n#histoire #espionnage #guerrefroide #cia",
  "scenes": [
-  ["hook", "Regarde bien ce petit timbre. Aucun pays ne l'a imprimé. Il a été dessiné à la main, sur un navire qui n'avançait plus, par des marins qui ne savaient pas quand ils rentreraient chez eux. Et certains bateaux vont attendre huit ans."],
-  ["canal", "Nous sommes en juin {1967|mille neuf cent soixante-sept}. Tu vois ce trait entre deux mers ? C'est le canal de Suez, le raccourci entre l'Europe et l'Asie. Des cargos le traversent tranquillement, comme tous les jours."],
-  ["guerre", "Et soudain, la guerre des Six Jours éclate. L'Égypte ferme les deux entrées. Des bateaux coulés, des mines, plus personne ne passe. Au milieu, dans le Grand Lac Amer, quatorze navires sont pris au piège."],
-  ["attente", "Au début, on croit que c'est l'affaire de quelques semaines. Puis les mois passent. Le désert souffle sur les ponts, le sable recouvre tout, et on finit par les appeler la flotte jaune."],
-  ["peuple", "Alors, que font des hommes qui ne peuvent aller nulle part ? Anglais, Polonais, Allemands, Suédois, Bulgares… en pleine guerre froide, ils auraient pu s'ignorer. Ils se réunissent. Ils fondent une association."],
-  ["jeux", "On s'échange des services, on joue au football sur le pont. Et en {1968|mille neuf cent soixante-huit}, pendant que le monde regarde les Jeux de Mexico, ils organisent les leurs, au milieu du lac, avec des médailles faites à bord."],
-  ["timbres", "Et ils dessinent des timbres. Tu commences à comprendre ? Sans le vouloir, ils ont créé une sorte de petit pays flottant, coincé entre deux armées."],
-  ["releve", "Les équipages se relaient. Plus de trois mille personnes passeront sur ces ponts. Pendant ce temps, le monde, lui, s'habitue. Les navires contournent toute l'Afrique, et on construit des pétroliers toujours plus grands."],
-  ["retour", "En {1975|mille neuf cent soixante-quinze}, le canal va enfin rouvrir. Et voici ce qui dérange : sur les quatorze, seuls deux navires allemands rentrent par leurs propres moyens. À Hambourg, une foule immense les attend."],
-  ["fin", "Huit ans, pour une guerre qui avait duré six jours. Nous croyons toujours que les portes du monde resteront ouvertes. Et toi… si tout se fermait demain, avec qui voudrais-tu être coincé ?"]
+  ["hook", "Regarde ce navire. Officiellement, il cherche des cailloux au fond de l'océan, pour un milliardaire. Personne ne se méfie. Et pourtant, sous sa coque, se cache une pince géante. Ce qu'elle va chercher appartient à l'ennemi."],
+  ["perdu", "Nous sommes en mars {1968|mille neuf cent soixante-huit}, en pleine guerre froide. Dans le Pacifique, un sous-marin soviétique, le {K-129|K cent vingt-neuf}, ne répond plus. À bord, des missiles nucléaires et près de cent hommes."],
+  ["cherche", "Les Soviétiques le cherchent pendant des semaines. Ils ne trouvent rien. Mais les Américains, eux, ont des micros au fond des mers. Ils remontent la trace d'un bruit, et ils photographient l'épave."],
+  ["profondeur", "Elle repose à environ cinq mille mètres. Tu imagines ? Plus profond que l'épave du Titanic. Et la CIA décide quand même d'aller la prendre, sans que personne le sache."],
+  ["couverture", "Il faut un mensonge énorme. Le milliardaire Howard Hughes accepte de prêter son nom. On construit un navire géant, le Glomar Explorer, censé ramasser du manganèse. La presse y croit."],
+  ["pince", "En juillet {1974|mille neuf cent soixante-quatorze}, le navire arrive sur place. Au centre, une ouverture dans la coque. Tube après tube, on descend la pince, pendant que des navires soviétiques viennent observer."],
+  ["casse", "La pince se referme. La remontée commence, mètre par mètre. Et là, une partie des griffes casse. Un grand morceau du sous-marin retombe dans le noir, avec une partie de ses secrets."],
+  ["reste", "Seul l'avant arrive dans le navire. À l'intérieur, les corps de six marins. Et voici ce qui est étrange : leurs adversaires les enterrent en mer, avec les honneurs militaires, et filment la cérémonie."],
+  ["fuite", "Début {1975|mille neuf cent soixante-quinze}, la presse révèle tout. Interrogée, la CIA invente une réponse : nous ne pouvons ni confirmer ni démentir. Tu l'as sûrement déjà entendue."],
+  ["fin", "Aujourd'hui encore, une partie de ce qui a été remonté reste secrète. Nous vivons avec des histoires que personne n'a fini de raconter. Et toi… tu crois vraiment qu'ils n'ont rien trouvé ?"]
  ]
 }
