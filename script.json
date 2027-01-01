@@ -1,19 +1,20 @@
 {
- "slug": "le-signal-wow",
- "mood": "mystere",
+ "slug": "la-flotte-jaune",
+ "mood": "triste",
  "tempo": 0.97,
- "cover_ms": 120000,
- "publish_at": "2027-01-01 19:00",
- "caption": "Le signal venu de l'espace qu'on n'a jamais réentendu\nSoixante-douze secondes, un mot écrit en rouge, et une question encore ouverte.\n#espace #science #mystere #astronomie",
+ "cover_ms": 112000,
+ "publish_at": "2027-01-02 09:30",
+ "caption": "Partis pour quelques semaines, coincés huit ans\nEn 1967, la guerre ferme le canal de Suez. Quatorze navires restent prisonniers d'un lac, et leurs équipages inventent leur propre pays.\n#histoire #geopolitique #suez #mer",
  "scenes": [
-  ["hook", "Regarde cette feuille de chiffres. Au milieu, un homme a entouré six caractères au stylo rouge, et il a écrit un seul mot : Wow. Il vient peut-être de lire la chose la plus étrange jamais reçue du ciel. Et depuis, personne n'a réussi à la retrouver."],
-  ["ohio", "Nous sommes en août {1977|mille neuf cent soixante-dix-sept}, dans l'Ohio. Un grand radiotélescope, qu'on appelle Big Ear, la grande oreille, écoute l'espace. Jour et nuit, sans personne devant, il balaie le ciel à la recherche d'un signe de vie."],
-  ["papier", "Une machine imprime ce qu'il entend. Des colonnes de petits chiffres. Du bruit, encore du bruit. Quelques jours plus tard, l'astronome Jerry Ehman feuillette les pages à la main, une par une, sans s'attendre à rien."],
-  ["code", "Et soudain : {6EQUJ5|six, E, Q, U, J, cinq}. Ce n'est pas un message. C'est la force du signal, qui monte, atteint un sommet, puis redescend. Exactement ce qu'on attend d'une source lointaine qui traverse le champ du télescope."],
-  ["duree", "Le tout dure {72|soixante-douze} secondes. Et il arrive tout près d'une fréquence très particulière, celle de l'hydrogène. L'élément le plus courant de l'Univers."],
-  ["pourquoi", "Imagine que tu veuilles te faire entendre d'une autre civilisation. Quel canal choisirais-tu ? Des scientifiques avaient proposé celui-là, justement. Et le signal tombe presque exactement dessus. Voilà pourquoi les mains tremblent."],
-  ["retour", "Alors on écoute à nouveau. Le même coin du ciel, vers la constellation du Sagittaire. Encore et encore, avec des instruments bien meilleurs. Pendant des années, on attend qu'il revienne. Rien. Le silence."],
-  ["pistes", "Alors quoi ? Un avion, un satellite ? Rien ne colle vraiment. En {2024|deux mille vingt-quatre}, des chercheurs proposent une explication : un nuage d'hydrogène qui se serait brusquement mis à briller. Une piste sérieuse, mais pas une preuve."],
-  ["fin", "Près de cinquante ans plus tard, il reste une feuille, un cercle rouge, et une question. Nous écoutons le ciel depuis si peu de temps. Et toi… si le signal revenait ce soir, est-ce qu'il faudrait répondre ?"]
+  ["hook", "Regarde bien ce petit timbre. Aucun pays ne l'a imprimé. Il a été dessiné à la main, sur un navire qui n'avançait plus, par des marins qui ne savaient pas quand ils rentreraient chez eux. Et certains bateaux vont attendre huit ans."],
+  ["canal", "Nous sommes en juin {1967|mille neuf cent soixante-sept}. Tu vois ce trait entre deux mers ? C'est le canal de Suez, le raccourci entre l'Europe et l'Asie. Des cargos le traversent tranquillement, comme tous les jours."],
+  ["guerre", "Et soudain, la guerre des Six Jours éclate. L'Égypte ferme les deux entrées. Des bateaux coulés, des mines, plus personne ne passe. Au milieu, dans le Grand Lac Amer, quatorze navires sont pris au piège."],
+  ["attente", "Au début, on croit que c'est l'affaire de quelques semaines. Puis les mois passent. Le désert souffle sur les ponts, le sable recouvre tout, et on finit par les appeler la flotte jaune."],
+  ["peuple", "Alors, que font des hommes qui ne peuvent aller nulle part ? Anglais, Polonais, Allemands, Suédois, Bulgares… en pleine guerre froide, ils auraient pu s'ignorer. Ils se réunissent. Ils fondent une association."],
+  ["jeux", "On s'échange des services, on joue au football sur le pont. Et en {1968|mille neuf cent soixante-huit}, pendant que le monde regarde les Jeux de Mexico, ils organisent les leurs, au milieu du lac, avec des médailles faites à bord."],
+  ["timbres", "Et ils dessinent des timbres. Tu commences à comprendre ? Sans le vouloir, ils ont créé une sorte de petit pays flottant, coincé entre deux armées."],
+  ["releve", "Les équipages se relaient. Plus de trois mille personnes passeront sur ces ponts. Pendant ce temps, le monde, lui, s'habitue. Les navires contournent toute l'Afrique, et on construit des pétroliers toujours plus grands."],
+  ["retour", "En {1975|mille neuf cent soixante-quinze}, le canal va enfin rouvrir. Et voici ce qui dérange : sur les quatorze, seuls deux navires allemands rentrent par leurs propres moyens. À Hambourg, une foule immense les attend."],
+  ["fin", "Huit ans, pour une guerre qui avait duré six jours. Nous croyons toujours que les portes du monde resteront ouvertes. Et toi… si tout se fermait demain, avec qui voudrais-tu être coincé ?"]
  ]
 }
