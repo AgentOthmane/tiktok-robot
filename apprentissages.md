@@ -35,3 +35,13 @@ Priorité : les 5 premières secondes. Le 28/12, les vidéos du robot sont regar
 - Hypothèse à vérifier : la question « Et si… » directe retient mieux que « Dans la peau de… ».
 - Essai prévu pour les premières vidéos pixel (à lancer quand le moteur est là) : mouvement et image forte dès la première
   seconde, et durée de 65 à 75 s (dans la plage autorisée), à comparer au temps moyen regardé.
+
+## 01/01/2027 — analyse (production relancée)
+Relevé Buffer du 01/01. À 48 h ou presque (39 à 64 h), temps moyen regardé : Europe 26,2 s (255 vues), Lune 11,1 s (241),
+Bombe atomique 10,8 s (238), Point Nemo 4,7 s (650). Plus jeunes, indication seulement : Malacca 26,5 s (719 vues, 13 h),
+machine d'Anticythère 10,9 s (680), chat de Schrödinger 7,5 s (694).
+- Hypothèse : un sujet de puissance ou de géopolitique qui nous concerne (Europe, Chine) retient deux à trois fois mieux qu'un
+  sujet de science ou de curiosité. Les anciennes vidéos du propriétaire (21 à 31 s quand c'est connu) vont dans le même sens.
+  Deux vidéos seulement : à confirmer.
+- Essai en cours (remplace les précédents), à relire à partir du 04/01 : 1) la première phrase montre un objet concret visible
+  dès la première image (timbre, navire, téléphone) ; 2) à 19h00, un sujet de géopolitique ou de puissance (ASML le 02/01).
