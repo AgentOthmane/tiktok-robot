@@ -1,20 +1,20 @@
 {
- "slug": "le-sous-marin-vole",
- "mood": "tension",
+ "slug": "la-machine-que-personne-ne-copie",
+ "mood": "epique",
  "tempo": 0.97,
  "cover_ms": 112000,
- "publish_at": "2027-01-02 12:30",
- "caption": "La CIA a voulu voler un sous-marin au fond de l'océan\nUn milliardaire, un faux navire minier et une pince géante à cinq mille mètres de profondeur. L'opération Azorian.\n#histoire #espionnage #guerrefroide #cia",
+ "publish_at": "2027-01-02 19:00",
+ "caption": "La machine que la Chine ne peut pas acheter\nUne seule entreprise au monde sait la fabriquer, dans une ville que tu ne connais sans doute pas. Et nos puces les plus avancées en dépendent.\n#geopolitique #technologie #chine #puces",
  "scenes": [
-  ["hook", "Regarde ce navire. Officiellement, il cherche des cailloux au fond de l'océan, pour un milliardaire. Personne ne se méfie. Et pourtant, sous sa coque, se cache une pince géante. Ce qu'elle va chercher appartient à l'ennemi."],
-  ["perdu", "Nous sommes en mars {1968|mille neuf cent soixante-huit}, en pleine guerre froide. Dans le Pacifique, un sous-marin soviétique, le {K-129|K cent vingt-neuf}, ne répond plus. À bord, des missiles nucléaires et près de cent hommes."],
-  ["cherche", "Les Soviétiques le cherchent pendant des semaines. Ils ne trouvent rien. Mais les Américains, eux, ont des micros au fond des mers. Ils remontent la trace d'un bruit, et ils photographient l'épave."],
-  ["profondeur", "Elle repose à environ cinq mille mètres. Tu imagines ? Plus profond que l'épave du Titanic. Et la CIA décide quand même d'aller la prendre, sans que personne le sache."],
-  ["couverture", "Il faut un mensonge énorme. Le milliardaire Howard Hughes accepte de prêter son nom. On construit un navire géant, le Glomar Explorer, censé ramasser du manganèse. La presse y croit."],
-  ["pince", "En juillet {1974|mille neuf cent soixante-quatorze}, le navire arrive sur place. Au centre, une ouverture dans la coque. Tube après tube, on descend la pince, pendant que des navires soviétiques viennent observer."],
-  ["casse", "La pince se referme. La remontée commence, mètre par mètre. Et là, une partie des griffes casse. Un grand morceau du sous-marin retombe dans le noir, avec une partie de ses secrets."],
-  ["reste", "Seul l'avant arrive dans le navire. À l'intérieur, les corps de six marins. Et voici ce qui est étrange : leurs adversaires les enterrent en mer, avec les honneurs militaires, et filment la cérémonie."],
-  ["fuite", "Début {1975|mille neuf cent soixante-quinze}, la presse révèle tout. Interrogée, la CIA invente une réponse : nous ne pouvons ni confirmer ni démentir. Tu l'as sûrement déjà entendue."],
-  ["fin", "Aujourd'hui encore, une partie de ce qui a été remonté reste secrète. Nous vivons avec des histoires que personne n'a fini de raconter. Et toi… tu crois vraiment qu'ils n'ont rien trouvé ?"]
+  ["hook", "Regarde ton téléphone. À l'intérieur, il y a une puce, pas plus grande qu'un ongle. Les plus avancées ne peuvent être gravées que par une seule sorte de machine. Et sur toute la planète, une seule entreprise sait la fabriquer."],
+  ["ville", "Ce n'est ni aux États-Unis, ni en Chine. C'est aux Pays-Bas, à Veldhoven, une ville que tu ne connais sans doute pas. L'entreprise s'appelle ASML. Elle ne vend pas de puces : elle vend la machine qui permet aux autres de les graver."],
+  ["monstre", "Sa machine coûte plus de deux cents millions de dollars. Elle pèse environ cent cinquante tonnes. Pour la livrer, il faut des dizaines de conteneurs et plusieurs avions cargo."],
+  ["goutte", "Et à l'intérieur, tu ne vas pas me croire. De minuscules gouttes d'étain tombent dans le vide. Un laser frappe chacune deux fois, des dizaines de milliers de fois par seconde. L'étain devient plus chaud que la surface du Soleil."],
+  ["lumiere", "De cette explosion sort une lumière invisible, l'ultraviolet extrême. C'est elle qui dessine les circuits, des milliers de fois plus fins qu'un cheveu."],
+  ["miroirs", "Pour la guider, il faut des miroirs presque parfaits, fabriqués en Allemagne. Imagine l'un d'eux agrandi à la taille du pays : la plus grosse bosse ne dépasserait pas un dixième de millimètre."],
+  ["chine", "Tu commences à comprendre ? Qui contrôle cette machine pèse sur l'avenir. Depuis {2019|deux mille dix-neuf}, sous la pression américaine, les Pays-Bas n'autorisent pas son départ vers la Chine."],
+  ["course", "Alors la Chine essaie de la construire elle-même. Fin {2025|deux mille vingt-cinq}, l'agence Reuters révèle un prototype, dans un laboratoire de Shenzhen. La lumière s'allume. Mais à ce moment-là, aucune puce n'en est encore sortie."],
+  ["retourne", "Et voici ce qui dérange. Nos téléphones, nos hôpitaux, nos voitures, nos intelligences artificielles : une grande partie de notre monde repose sur quelques usines et sur une seule ville."],
+  ["fin", "Nous pensons vivre dans un monde immense, et il tient parfois à un fil très fin. Et toi… tu le savais, que ton téléphone passait par là ?"]
  ]
 }
