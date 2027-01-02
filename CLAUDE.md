@@ -141,6 +141,8 @@ artificielle, rien de payant, aucun compte ni mot de passe, tout nouveau téléc
 avec source et taille), rien copié chez les autres, 3 vidéos par jour au maximum, carrousels jamais publiés par le robot (29/12), le format pixel (29/12), et la présente liste.
 
 ## Carrousels (style validé par le propriétaire le 29/12/2026)
+ARRÊTÉS le 02/01 à 16h32 (heure du propriétaire : « arrête les images, je ne veux plus d'images ») : ne plus fabriquer ni envoyer
+aucun carrousel sans nouvelle demande de sa part. Les règles ci-dessous sont gardées pour mémoire.
 Depuis le 29/12 au soir : le robot NE PUBLIE PLUS de carrousels (ni envoi à Buffer, ni créneau). Il en fabrique 5 par jour et
 envoie les images dans la discussion Claude du propriétaire, qui les enregistre et les publie lui-même avec de la musique.
 La livraison est faite par une tâche programmée de cette discussion ; la tâche « vidéos du lendemain » ne s'en occupe pas.
