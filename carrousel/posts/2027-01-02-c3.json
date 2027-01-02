@@ -1,50 +1,50 @@
 {
- "caption": "Ces pays n’existent pas… officiellement\nUn drapeau, une monnaie, des frontières. Et presque personne ne les reconnaît.\n#géopolitique #géographie #histoire #carte",
+ "caption": "Quatre choses qui dirigent ta vie sans que tu le saches\nUne île, une mer froide, des voisins et des cailloux.\n#géopolitique #économie #géographie #monde",
  "title": "TOP 4",
  "subtitle": [
-  "LES PAYS QUI",
-  "N’EXISTENT PAS"
+  "CE QUI DIRIGE",
+  "LE MONDE"
  ],
- "cover_prompt": "a blank flag flying over a closed border post on an empty road at twilight",
+ "cover_prompt": "a giant glowing microchip lying like a city on a dark world, thin threads of light leaving it in all directions",
  "subjects": [
   {
-   "label": "Le\nSomaliland",
-   "label_prompt": "a busy port city on the horn of africa with white buildings and wooden boats",
-   "text_prompt": "camels walking across a dry golden plain with distant mountains in east africa",
+   "label": "Les puces\nde Taïwan",
+   "label_prompt": "a glowing silicon wafer held by gloved hands in a spotless blue lit factory",
+   "text_prompt": "a green mountainous island seen from above surrounded by dark sea at night with city lights",
    "texts": [
-    "Depuis 1991, il se gouverne tout seul.",
-    "Monnaie, passeport, armée : il a tout.",
-    "Il attend 2025 pour qu’un État, Israël, le reconnaisse."
+    "Environ 90 % des puces les plus avancées viennent d’une île.",
+    "Une seule entreprise les grave presque toutes : TSMC.",
+    "Si elle s’arrête, ton monde moderne cale."
    ]
   },
   {
-   "label": "La\nTransnistrie",
-   "label_prompt": "a grey soviet style square with a large government building in eastern europe, overcast",
-   "text_prompt": "cold apartment blocks at night in winter with few lit windows, snow",
+   "label": "La mer\ndu Nord",
+   "label_prompt": "a huge offshore oil platform in a grey stormy north sea",
+   "text_prompt": "rows of offshore wind turbines in a cold sea under heavy clouds",
    "texts": [
-    "Une bande de terre entre la Moldavie et l’Ukraine.",
-    "Aucun pays de l’ONU ne la reconnaît.",
-    "Et depuis 2025, le gaz russe gratuit n’arrive plus."
+    "Sous cette eau glacée : du pétrole, du gaz, des câbles.",
+    "La Norvège y est devenue immensément riche.",
+    "Depuis 2022, une partie de l’Europe s’y chauffe."
    ]
   },
   {
-   "label": "Chypre\ndu Nord",
-   "label_prompt": "a mediterranean harbor with an old stone castle and small boats in warm light",
-   "text_prompt": "an abandoned seaside street with empty weathered hotels and wild plants",
+   "label": "L’étranger\nproche",
+   "label_prompt": "a long snowy border fence with a lonely watchtower in eastern europe at dawn",
+   "text_prompt": "red brick fortress walls and golden domes under a heavy winter sky in moscow",
    "texts": [
-    "Depuis 1974, l’île est coupée en deux.",
-    "Au nord, un État que seule la Turquie reconnaît.",
-    "Au milieu, des rues où le temps s’est arrêté."
+    "C’est ainsi que la Russie nomme ses anciennes républiques.",
+    "Pour elles, ce sont des pays libres.",
+    "Pour Moscou, une zone qui ne doit pas lui échapper."
    ]
   },
   {
-   "label": "L’Abkhazie",
-   "label_prompt": "a lush black sea coast with green mountains falling into turquoise water",
-   "text_prompt": "an old abandoned railway station with arches overgrown by vegetation",
+   "label": "Les terres\nrares",
+   "label_prompt": "dark mineral rocks and metallic powder in the hands of a worker in a mine",
+   "text_prompt": "a vast open pit mine with terraces and trucks under a dusty sky",
    "texts": [
-    "Des plages, des montagnes, et une guerre en 1992.",
-    "La Géorgie dit : c’est chez nous.",
-    "La Russie et quelques rares États disent le contraire."
+    "Des métaux cachés dans les moteurs et les téléphones.",
+    "La Chine en raffine environ 90 %.",
+    "Qui ferme le robinet tient les usines des autres."
    ]
   }
  ]

@@ -53,5 +53,5 @@
 - 02/01 : merveilles disparues (colosse de Rhodes, phare d'Alexandrie, temple d'Artémis, jardins de Babylone)
 - 02/01 : secrets perdus (béton romain, pilier de Delhi, feu grégeois, acier de Damas)
 - 02/01 (carrousels refaits) : passages qui bloquent le monde (Ormuz, Suez, Panama, Bab el-Mandeb)
-- 02/01 : pays non reconnus (Somaliland, Transnistrie, Chypre du Nord, Abkhazie)
+- 02/01 : ce qui dirige le monde (puces de Taïwan, mer du Nord, étranger proche russe, terres rares)
 - 02/01 : opérations secrètes (tunnel de Berlin, Iran 1953, Eichmann, peuplier de 1976)
