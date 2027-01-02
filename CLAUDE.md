@@ -2,7 +2,10 @@
 
 ## THÈMES (demandé le 02/01 par le propriétaire, prime sur tout ce qui suit)
 Vidéos ET carrousels : uniquement géopolitique, histoire et géographie, écrits à la façon d'Ego (règles « version Ego » ci-dessous).
-Plus de sujets science, espace, nature, animaux ou « et si ». Pour les carrousels : accroche qui dérange et intrigue dès la
+Plus de sujets science, espace, nature, animaux ou « et si ».
+Précision du 02/01 : géopolitique ne veut pas dire actualité. Privilégier les concepts et la compréhension des grands enjeux
+géopolitiques et économiques modernes (exemples donnés : les puces et TSMC, la mer du Nord, la Russie et son « étranger
+proche ») : expliquer pourquoi ça compte et qui dépend de qui, l'actualité seulement en illustration. Pour les carrousels : accroche qui dérange et intrigue dès la
 couverture et la légende, on tutoie, on raconte au présent, la dernière phrase retourne ou dérange.
 
 ## PRODUCTION RELANCÉE (01/01, 04h13 heure du propriétaire : « feu vert »)
