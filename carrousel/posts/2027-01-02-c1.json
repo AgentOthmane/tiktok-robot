@@ -1,0 +1,51 @@
+{
+ "caption": "Les guerres les plus absurdes\nDes oiseaux, un cochon, un seau et un pâtissier.\n#histoire #guerre #insolite #archives",
+ "title": "TOP 4",
+ "subtitle": [
+  "LES GUERRES",
+  "LES PLUS ABSURDES"
+ ],
+ "cover_prompt": "a rusty soldier helmet lying in a wheat field with a large bird feather on it under a stormy sky",
+ "subjects": [
+  {
+   "label": "La guerre des\némeus, 1932",
+   "label_prompt": "a flock of tall emu birds running across a dusty australian wheat field",
+   "text_prompt": "an abandoned old military truck in the empty australian outback at sunset with emu footprints",
+   "texts": [
+    "En Australie, des milliers d’émeus ravagent les champs.",
+    "L’armée envoie des soldats avec des mitrailleuses.",
+    "Les oiseaux se dispersent : c’est un échec."
+   ]
+  },
+  {
+   "label": "La guerre du\ncochon, 1859",
+   "label_prompt": "a black pig digging in a potato patch beside a wooden cabin on a green island",
+   "text_prompt": "old sailing warships anchored off a misty forested island",
+   "texts": [
+    "Sur l’île San Juan, un Américain abat un cochon britannique.",
+    "Soldats et navires de guerre arrivent des deux côtés.",
+    "Seule victime du conflit : le cochon."
+   ]
+  },
+  {
+   "label": "La guerre\ndu seau, 1325",
+   "label_prompt": "an old wooden bucket hanging above a medieval stone well in an italian square",
+   "text_prompt": "a medieval italian walled town with tall brick towers on a hill at dusk",
+   "texts": [
+    "Modène et Bologne se détestent depuis longtemps.",
+    "En 1325, les Modénais gagnent la bataille de Zappolino.",
+    "Ils repartent avec un seau de bois, toujours conservé."
+   ]
+  },
+  {
+   "label": "La guerre des\npâtisseries",
+   "label_prompt": "a ransacked 19th century pastry shop with broken cakes and overturned tables",
+   "text_prompt": "french wooden warships blockading a sunny mexican harbor in the 1830s",
+   "texts": [
+    "À Mexico, la boutique d’un pâtissier français est saccagée.",
+    "Il réclame réparation, et la France s’en mêle.",
+    "En 1838, sa marine bloque les ports du Mexique."
+   ]
+  }
+ ]
+}

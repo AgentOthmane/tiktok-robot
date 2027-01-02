@@ -1,0 +1,51 @@
+{
+ "caption": "Les secrets perdus des anciens\nDu béton, du fer, du feu et de l’acier.\n#histoire #science #invention #mystère",
+ "title": "TOP 4",
+ "subtitle": [
+  "LES SECRETS",
+  "PERDUS"
+ ],
+ "cover_prompt": "an old alchemist workshop with glowing forge, scrolls and metal tools",
+ "subjects": [
+  {
+   "label": "Le béton\nromain",
+   "label_prompt": "the interior of a huge roman concrete dome with a round opening letting in sunlight",
+   "text_prompt": "an ancient roman harbor wall of stone and concrete battered by sea waves",
+   "texts": [
+    "Des ouvrages romains tiennent depuis près de 2 000 ans.",
+    "En 2023, des chercheurs du MIT étudient leurs grains de chaux.",
+    "Ils aideraient les fissures à se refermer seules."
+   ]
+  },
+  {
+   "label": "Le pilier\nde Delhi",
+   "label_prompt": "a tall dark ancient iron pillar standing in a stone courtyard in india",
+   "text_prompt": "monsoon rain falling on old indian stone arches",
+   "texts": [
+    "Ce pilier de fer a environ 1 600 ans.",
+    "Malgré les moussons, il rouille à peine.",
+    "Une fine couche riche en phosphore le protège."
+   ]
+  },
+  {
+   "label": "Le feu\ngrégeois",
+   "label_prompt": "a byzantine wooden ship shooting a stream of fire over dark sea waves",
+   "text_prompt": "the ancient walls of constantinople beside the water at sunset",
+   "texts": [
+    "C’est l’arme redoutée de l’Empire byzantin.",
+    "Il continue de brûler jusque sur l’eau.",
+    "Sa recette exacte est perdue."
+   ]
+  },
+  {
+   "label": "L’acier\nde Damas",
+   "label_prompt": "a medieval curved sword blade with flowing wavy patterns on dark cloth",
+   "text_prompt": "a medieval blacksmith forge with glowing metal and sparks",
+   "texts": [
+    "Ses lames portent des motifs en forme de vagues.",
+    "Elles avaient la réputation d’être redoutables.",
+    "La méthode d’origine s’est perdue."
+   ]
+  }
+ ]
+}

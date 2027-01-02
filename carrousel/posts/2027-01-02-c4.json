@@ -1,0 +1,51 @@
+{
+ "caption": "Les merveilles disparues\nUn colosse, un phare, un temple et des jardins.\n#histoire #antiquité #archéologie #mystère",
+ "title": "TOP 4",
+ "subtitle": [
+  "LES MERVEILLES",
+  "DISPARUES"
+ ],
+ "cover_prompt": "broken ancient marble columns half buried in sand at golden hour",
+ "subjects": [
+  {
+   "label": "Le colosse\nde Rhodes",
+   "label_prompt": "a gigantic bronze statue of a sun god standing beside an ancient greek harbor",
+   "text_prompt": "huge broken bronze statue pieces lying on the ground near an ancient port",
+   "texts": [
+    "Cette statue géante du dieu Soleil dépasse 30 mètres.",
+    "Un séisme la renverse vers 226 avant J.-C.",
+    "Elle n’est restée debout qu’environ 60 ans."
+   ]
+  },
+  {
+   "label": "Le phare\nd’Alexandrie",
+   "label_prompt": "a towering ancient white lighthouse with a fire at the top above the sea at night",
+   "text_prompt": "sunken ancient stone blocks underwater in clear mediterranean sea",
+   "texts": [
+    "Haut d’une centaine de mètres, il guide les navires pendant des siècles.",
+    "Des tremblements de terre finissent par l’abattre.",
+    "Des blocs reposent encore au fond de l’eau."
+   ]
+  },
+  {
+   "label": "Le temple\nd’Artémis",
+   "label_prompt": "a magnificent ancient greek temple with many tall marble columns under blue sky",
+   "text_prompt": "an ancient greek temple burning at night with orange glow seen from far away",
+   "texts": [
+    "En 356 avant J.-C., il part en flammes.",
+    "Un certain Érostrate aurait voulu devenir célèbre.",
+    "Il n’en reste presque rien."
+   ]
+  },
+  {
+   "label": "Les jardins\nde Babylone",
+   "label_prompt": "lush terraced hanging gardens with waterfalls above an ancient mesopotamian city",
+   "text_prompt": "ancient mud brick ruins in the iraqi desert under a hazy sun",
+   "texts": [
+    "Les auteurs antiques les décrivent comme un prodige.",
+    "Les fouilles de Babylone ne les ont jamais identifiés.",
+    "On ne sait même pas s’ils ont existé."
+   ]
+  }
+ ]
+}

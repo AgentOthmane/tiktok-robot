@@ -47,3 +47,8 @@
 - La flotte jaune, navires coincés dans le canal de Suez 1967-1975 (histoire/géopolitique, 02/01/2027 09h30)
 - Opération Azorian, la CIA repêche le sous-marin K-129 (histoire/espionnage, 02/01/2027 12h30)
 - ASML, la seule machine au monde pour graver les puces les plus avancées (géopolitique/technologie, 02/01/2027 19h00)
+- 02/01 (carrousels) : guerres absurdes (émeus, cochon de San Juan, seau de Modène, pâtisseries)
+- 02/01 : nature étrange (chutes de sang, pierres qui marchent, Catatumbo, lac Natron)
+- 02/01 : êtres les plus vieux (requin du Groenland, palourde de 507 ans, Pando, pin Mathusalem)
+- 02/01 : merveilles disparues (colosse de Rhodes, phare d'Alexandrie, temple d'Artémis, jardins de Babylone)
+- 02/01 : secrets perdus (béton romain, pilier de Delhi, feu grégeois, acier de Damas)

@@ -1,0 +1,51 @@
+{
+ "caption": "La nature fait des choses folles\nDu sang sur la glace, des pierres qui marchent.\n#nature #science #géographie #mystère",
+ "title": "TOP 4",
+ "subtitle": [
+  "QUAND LA NATURE",
+  "DEVIENT ÉTRANGE"
+ ],
+ "cover_prompt": "a lone tree under a huge swirling supercell storm cloud lit by lightning",
+ "subjects": [
+  {
+   "label": "Les chutes\nde sang",
+   "label_prompt": "a deep red waterfall flowing from a white antarctic glacier onto a frozen lake",
+   "text_prompt": "massive blue glacier ice wall in antarctica under a pale sun",
+   "texts": [
+    "En Antarctique, un glacier laisse couler une eau rouge.",
+    "Ce n’est pas du sang : elle est salée et pleine de fer.",
+    "Au contact de l’air, ce fer rouille."
+   ]
+  },
+  {
+   "label": "Les pierres\nqui marchent",
+   "label_prompt": "a large rock on a cracked dry lakebed with a long trail behind it in death valley",
+   "text_prompt": "thin broken sheets of ice floating on a shallow desert lake at sunrise with rocks",
+   "texts": [
+    "Dans la Vallée de la Mort, des rochers laissent de longues traces.",
+    "En 2014, des chercheurs les voient enfin bouger.",
+    "De fines plaques de glace, poussées par le vent, les entraînent."
+   ]
+  },
+  {
+   "label": "L’orage du\nCatatumbo",
+   "label_prompt": "many lightning bolts striking a wide dark lake at night",
+   "text_prompt": "small wooden stilt houses on a lake lit by distant lightning",
+   "texts": [
+    "Au Venezuela, au-dessus du lac de Maracaibo, le ciel s’enflamme.",
+    "Les éclairs reviennent environ 150 nuits par an, ou plus.",
+    "Les marins s’en servaient comme d’un phare."
+   ]
+  },
+  {
+   "label": "Le lac\nNatron",
+   "label_prompt": "a vivid red and orange salt lake seen from above with a volcano behind",
+   "text_prompt": "pink flamingos standing in shallow reddish water at dawn",
+   "texts": [
+    "En Tanzanie, ce lac est chaud et très corrosif.",
+    "Des bactéries lui donnent sa couleur rouge.",
+    "Pourtant, des flamants roses viennent y nicher."
+   ]
+  }
+ ]
+}
