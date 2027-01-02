@@ -5,7 +5,8 @@ Vidéos ET carrousels : uniquement géopolitique, histoire et géographie, écri
 Plus de sujets science, espace, nature, animaux ou « et si ».
 Précision du 02/01 : géopolitique ne veut pas dire actualité. Privilégier les concepts et la compréhension des grands enjeux
 géopolitiques et économiques modernes (exemples donnés : les puces et TSMC, la mer du Nord, la Russie et son « étranger
-proche ») : expliquer pourquoi ça compte et qui dépend de qui, l'actualité seulement en illustration. Pour les carrousels : accroche qui dérange et intrigue dès la
+proche ») : expliquer pourquoi ça compte et qui dépend de qui. L'actualité est permise aussi (précisé le 02/01 à 16h44), mais pas
+à chaque fois : les concepts et les enjeux restent la base. Pour les carrousels : accroche qui dérange et intrigue dès la
 couverture et la légende, on tutoie, on raconte au présent, la dernière phrase retourne ou dérange.
 
 ## PRODUCTION RELANCÉE (01/01, 04h13 heure du propriétaire : « feu vert »)
