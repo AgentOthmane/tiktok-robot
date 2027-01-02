@@ -1,50 +1,50 @@
 {
- "caption": "La nature fait des choses folles\nDu sang sur la glace, des pierres qui marchent.\n#nature #science #géographie #mystère",
+ "caption": "Quatre passages, et le monde s’arrête\nTu ne les vois jamais. Pourtant, ta vie passe par là.\n#géopolitique #géographie #carte #monde",
  "title": "TOP 4",
  "subtitle": [
-  "QUAND LA NATURE",
-  "DEVIENT ÉTRANGE"
+  "ILS PEUVENT",
+  "BLOQUER LE MONDE"
  ],
- "cover_prompt": "a lone tree under a huge swirling supercell storm cloud lit by lightning",
+ "cover_prompt": "a huge cargo ship squeezing through a very narrow sea passage between dark cliffs under a stormy sky",
  "subjects": [
   {
-   "label": "Les chutes\nde sang",
-   "label_prompt": "a deep red waterfall flowing from a white antarctic glacier onto a frozen lake",
-   "text_prompt": "massive blue glacier ice wall in antarctica under a pale sun",
+   "label": "Le détroit\nd’Ormuz",
+   "label_prompt": "oil tankers sailing through a narrow strait between arid rocky mountains at dusk",
+   "text_prompt": "a long line of anchored oil tankers waiting on a hazy sea at dawn",
    "texts": [
-    "En Antarctique, un glacier laisse couler une eau rouge.",
-    "Ce n’est pas du sang : elle est salée et pleine de fer.",
-    "Au contact de l’air, ce fer rouille."
+    "Avant 2026, un cinquième du pétrole du monde passe ici.",
+    "Puis la guerre éclate, et les navires s’arrêtent.",
+    "Et toi, tu le sens jusque dans le prix de l’essence."
    ]
   },
   {
-   "label": "Les pierres\nqui marchent",
-   "label_prompt": "a large rock on a cracked dry lakebed with a long trail behind it in death valley",
-   "text_prompt": "thin broken sheets of ice floating on a shallow desert lake at sunrise with rocks",
+   "label": "Le canal\nde Suez",
+   "label_prompt": "an enormous container ship stuck sideways across a desert canal, tiny excavator at its bow",
+   "text_prompt": "many cargo ships queuing at the entrance of a canal in the egyptian desert",
    "texts": [
-    "Dans la Vallée de la Mort, des rochers laissent de longues traces.",
-    "En 2014, des chercheurs les voient enfin bouger.",
-    "De fines plaques de glace, poussées par le vent, les entraînent."
+    "En 2021, un seul navire se met en travers.",
+    "Pendant six jours, plus personne ne passe.",
+    "Un seul bateau, et le commerce mondial retient son souffle."
    ]
   },
   {
-   "label": "L’orage du\nCatatumbo",
-   "label_prompt": "many lightning bolts striking a wide dark lake at night",
-   "text_prompt": "small wooden stilt houses on a lake lit by distant lightning",
+   "label": "Le canal\nde Panama",
+   "label_prompt": "giant canal locks with a cargo ship surrounded by green tropical jungle",
+   "text_prompt": "a shrunken tropical lake with cracked muddy banks and dead tree trunks under a hot sun",
    "texts": [
-    "Au Venezuela, au-dessus du lac de Maracaibo, le ciel s’enflamme.",
-    "Les éclairs reviennent environ 150 nuits par an, ou plus.",
-    "Les marins s’en servaient comme d’un phare."
+    "Ici, les navires montent grâce à l’eau douce d’un lac.",
+    "En 2023, la pluie manque, et le niveau baisse.",
+    "Le passage se réduit. Aucune armée : juste le ciel."
    ]
   },
   {
-   "label": "Le lac\nNatron",
-   "label_prompt": "a vivid red and orange salt lake seen from above with a volcano behind",
-   "text_prompt": "pink flamingos standing in shallow reddish water at dawn",
+   "label": "Bab\nel-Mandeb",
+   "label_prompt": "a lone cargo ship passing a barren volcanic coast on a dark red evening sea",
+   "text_prompt": "a cargo ship rounding a rocky african cape in huge ocean waves",
    "texts": [
-    "En Tanzanie, ce lac est chaud et très corrosif.",
-    "Des bactéries lui donnent sa couleur rouge.",
-    "Pourtant, des flamants roses viennent y nicher."
+    "Son nom veut dire « la porte des larmes ».",
+    "Depuis 2023, les Houthis y attaquent des navires.",
+    "Beaucoup préfèrent faire le tour de toute l’Afrique."
    ]
   }
  ]

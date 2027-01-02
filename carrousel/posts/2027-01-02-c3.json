@@ -1,50 +1,50 @@
 {
- "caption": "Les êtres les plus vieux du monde\nUn requin, un coquillage, une forêt, un arbre.\n#science #nature #animaux #record",
+ "caption": "Ces pays n’existent pas… officiellement\nUn drapeau, une monnaie, des frontières. Et presque personne ne les reconnaît.\n#géopolitique #géographie #histoire #carte",
  "title": "TOP 4",
  "subtitle": [
-  "LES ÊTRES LES",
-  "PLUS VIEUX"
+  "LES PAYS QUI",
+  "N’EXISTENT PAS"
  ],
- "cover_prompt": "an enormous ancient gnarled tree under the milky way",
+ "cover_prompt": "a blank flag flying over a closed border post on an empty road at twilight",
  "subjects": [
   {
-   "label": "Le requin du\nGroenland",
-   "label_prompt": "a large grey shark swimming slowly in dark icy arctic water",
-   "text_prompt": "icebergs on a calm dark arctic sea under a grey sky",
+   "label": "Le\nSomaliland",
+   "label_prompt": "a busy port city on the horn of africa with white buildings and wooden boats",
+   "text_prompt": "camels walking across a dry golden plain with distant mountains in east africa",
    "texts": [
-    "Il grandit de moins de 3 centimètres par an.",
-    "En 2016, une femelle est estimée à environ 400 ans.",
-    "La marge est large, mais le record tient."
+    "Depuis 1991, il se gouverne tout seul.",
+    "Monnaie, passeport, armée : il a tout.",
+    "Il attend 2025 pour qu’un État, Israël, le reconnaisse."
    ]
   },
   {
-   "label": "La palourde\nde 507 ans",
-   "label_prompt": "a single large old dark clam shell on a sandy seabed",
-   "text_prompt": "a small fishing boat off the rocky coast of iceland in cold light",
+   "label": "La\nTransnistrie",
+   "label_prompt": "a grey soviet style square with a large government building in eastern europe, overcast",
+   "text_prompt": "cold apartment blocks at night in winter with few lit windows, snow",
    "texts": [
-    "Elle est pêchée au large de l’Islande en 2006.",
-    "En comptant les stries de sa coquille : 507 ans.",
-    "Elle est née avant le règne de François Ier."
+    "Une bande de terre entre la Moldavie et l’Ukraine.",
+    "Aucun pays de l’ONU ne la reconnaît.",
+    "Et depuis 2025, le gaz russe gratuit n’arrive plus."
    ]
   },
   {
-   "label": "La forêt\nPando",
-   "label_prompt": "a golden aspen forest with thousands of white trunks in autumn utah",
-   "text_prompt": "tangled tree roots spreading under the soil in warm light",
+   "label": "Chypre\ndu Nord",
+   "label_prompt": "a mediterranean harbor with an old stone castle and small boats in warm light",
+   "text_prompt": "an abandoned seaside street with empty weathered hotels and wild plants",
    "texts": [
-    "En Utah, ces milliers de troncs sont un seul être vivant.",
-    "Ils partagent les mêmes racines et les mêmes gènes.",
-    "Son âge se compte en milliers d’années."
+    "Depuis 1974, l’île est coupée en deux.",
+    "Au nord, un État que seule la Turquie reconnaît.",
+    "Au milieu, des rues où le temps s’est arrêté."
    ]
   },
   {
-   "label": "Mathusalem\nle pin",
-   "label_prompt": "a twisted weathered bristlecone pine on a rocky mountain ridge at sunset",
-   "text_prompt": "a pine cone and dry twisted wood on pale mountain rocks close up",
+   "label": "L’Abkhazie",
+   "label_prompt": "a lush black sea coast with green mountains falling into turquoise water",
+   "text_prompt": "an old abandoned railway station with arches overgrown by vegetation",
    "texts": [
-    "Ce pin pousse dans les montagnes de Californie.",
-    "Il a plus de 4 800 ans.",
-    "Son emplacement exact est tenu secret."
+    "Des plages, des montagnes, et une guerre en 1992.",
+    "La Géorgie dit : c’est chez nous.",
+    "La Russie et quelques rares États disent le contraire."
    ]
   }
  ]

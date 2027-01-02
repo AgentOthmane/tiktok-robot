@@ -1,50 +1,50 @@
 {
- "caption": "Les secrets perdus des anciens\nDu béton, du fer, du feu et de l’acier.\n#histoire #science #invention #mystère",
+ "caption": "Quatre opérations qu’on devait ignorer\nUn tunnel, un coup d’État, un enlèvement… et un arbre.\n#histoire #géopolitique #espionnage #archives",
  "title": "TOP 4",
  "subtitle": [
-  "LES SECRETS",
-  "PERDUS"
+  "LES OPÉRATIONS",
+  "SECRÈTES"
  ],
- "cover_prompt": "an old alchemist workshop with glowing forge, scrolls and metal tools",
+ "cover_prompt": "a single desk lamp lighting sealed dossiers and an old black telephone in a dark office",
  "subjects": [
   {
-   "label": "Le béton\nromain",
-   "label_prompt": "the interior of a huge roman concrete dome with a round opening letting in sunlight",
-   "text_prompt": "an ancient roman harbor wall of stone and concrete battered by sea waves",
+   "label": "Le tunnel\nde Berlin",
+   "label_prompt": "a narrow underground tunnel filled with cables and 1950s listening equipment",
+   "text_prompt": "divided 1950s berlin at night with a warehouse near a border fence in fog",
    "texts": [
-    "Des ouvrages romains tiennent depuis près de 2 000 ans.",
-    "En 2023, des chercheurs du MIT étudient leurs grains de chaux.",
-    "Ils aideraient les fissures à se refermer seules."
+    "La CIA et les Britanniques creusent sous Berlin.",
+    "Ils écoutent les lignes soviétiques en secret.",
+    "Sauf que Moscou le sait depuis le début, grâce à une taupe."
    ]
   },
   {
-   "label": "Le pilier\nde Delhi",
-   "label_prompt": "a tall dark ancient iron pillar standing in a stone courtyard in india",
-   "text_prompt": "monsoon rain falling on old indian stone arches",
+   "label": "Iran,\n1953",
+   "label_prompt": "a 1950s tehran street with vintage cars and mountains behind, tense evening light",
+   "text_prompt": "old oil refinery with tall chimneys on the persian gulf in the 1950s",
    "texts": [
-    "Ce pilier de fer a environ 1 600 ans.",
-    "Malgré les moussons, il rouille à peine.",
-    "Une fine couche riche en phosphore le protège."
+    "L’Iran reprend son pétrole aux Britanniques.",
+    "En 1953, son Premier ministre est renversé.",
+    "Soixante ans plus tard, la CIA le reconnaît : c’était elle."
    ]
   },
   {
-   "label": "Le feu\ngrégeois",
-   "label_prompt": "a byzantine wooden ship shooting a stream of fire over dark sea waves",
-   "text_prompt": "the ancient walls of constantinople beside the water at sunset",
+   "label": "La traque\nd’Eichmann",
+   "label_prompt": "a lonely bus stop on a dark suburban road in 1960 argentina, headlights in the distance",
+   "text_prompt": "a 1960s propeller airliner waiting on a runway at night",
    "texts": [
-    "C’est l’arme redoutée de l’Empire byzantin.",
-    "Il continue de brûler jusque sur l’eau.",
-    "Sa recette exacte est perdue."
+    "Un des organisateurs de la Shoah se cache en Argentine.",
+    "En 1960, le Mossad l’enlève près de chez lui.",
+    "Il quitte le pays déguisé en membre d’équipage."
    ]
   },
   {
-   "label": "L’acier\nde Damas",
-   "label_prompt": "a medieval curved sword blade with flowing wavy patterns on dark cloth",
-   "text_prompt": "a medieval blacksmith forge with glowing metal and sparks",
+   "label": "La guerre\npour un arbre",
+   "label_prompt": "a very large poplar tree beside a small bridge in a misty korean valley with watchtowers",
+   "text_prompt": "military helicopters and heavy bombers flying over misty korean hills at dawn",
    "texts": [
-    "Ses lames portent des motifs en forme de vagues.",
-    "Elles avaient la réputation d’être redoutables.",
-    "La méthode d’origine s’est perdue."
+    "1976 : un peuplier gêne la vue à la frontière coréenne.",
+    "Deux officiers américains sont tués en voulant le tailler.",
+    "Trois jours après, une armée entière vient le couper."
    ]
   }
  ]
