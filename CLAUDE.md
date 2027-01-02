@@ -1,5 +1,10 @@
 # Robot vidéos TikTok (français)
 
+## THÈMES (demandé le 02/01 par le propriétaire, prime sur tout ce qui suit)
+Vidéos ET carrousels : uniquement géopolitique, histoire et géographie, écrits à la façon d'Ego (règles « version Ego » ci-dessous).
+Plus de sujets science, espace, nature, animaux ou « et si ». Pour les carrousels : accroche qui dérange et intrigue dès la
+couverture et la légende, on tutoie, on raconte au présent, la dernière phrase retourne ou dérange.
+
 ## PRODUCTION RELANCÉE (01/01, 04h13 heure du propriétaire : « feu vert »)
 La tâche quotidienne fabrique et publie de nouveau 3 vidéos par jour pour le lendemain, à partir du 02/01. L'analyse quotidienne reprend avec elle.
 Voix : "tempo": 0.97 (« un peu plus naturelle »). 320 à 350 mots par script.
@@ -25,17 +30,17 @@ Demandes du 30/12 au soir (priment sur les règles plus bas) :
 - Beaucoup de plans variés (gros plans, vues larges, coupes, cartes, graphiques), dynamiques ; pixels fins,
   silhouettes adultes, rien d'enfantin, textes sobres. Voir pixel_scene.py et pixel/cine.py (sur main depuis le 30/12 ; aucun texte ne doit apparaître trop tard : `check` sans ligne TARD, garde-fou ajuste() à garder dans pixel_scene.py).
 
-Chaque jour : choisir des sujets de géopolitique, d'histoire, de géographie, de science ou du monde qui font rester,
+Chaque jour : choisir des sujets de géopolitique, d'histoire ou de géographie qui font rester,
 vérifier chaque fait avec des sources, réécrire script.json et pixel_scene.py, contrôler les images (pixel_scene.py check), pousser sur main.
 
 Règles validées par le propriétaire :
 - Durée : 1 min 40 à 2 min 30 ; rendu le plus professionnel possible ; ne jamais dire « reste jusqu'à la fin ».
-- Sujets passionnants (demandé le 30/12) : de vraies recherches et enquêtes en géopolitique, histoire, science et géographie
+- Sujets passionnants (demandé le 30/12) : de vraies recherches et enquêtes en géopolitique, histoire et géographie
   (opérations secrètes, découvertes, mystères résolus par la recherche), jamais des sujets basiques.
 - Texte (demandé le 30/12) : ne pas aller trop vite ni sauter d'une chose à l'autre. Une seule histoire, peu d'étapes, et chaque
   idée développée (pourquoi, comment, ce que ça change) avec des phrases reliées entre elles.
 - Accroche : « à la Ego » (voir plus haut), qui remplace l'ancienne règle « accroche directe » du 28/12.
-- Thèmes : géopolitique, histoire, géographie, science (dont espace et « et si ») et monde (précisé le 28/12) ;
+- Thèmes : géopolitique, histoire et géographie seulement (02/01) ;
   des sujets qui choquent ou surprennent.
 - Fin (demandé le 29/12, remplace « pas de question à la fin ») : après le récit, une dernière phrase naturelle qui conclut et s'adresse
   au spectateur, du type « Et toi… est-ce que tu prendrais ce risque ? », liée au sujet. Pas de « commente », « abonne-toi » ni choix A ou B.
@@ -78,7 +83,7 @@ Remplace tous les styles précédents (3D, documentaire, parchemin). Ne pas y re
 
 ## Production quotidienne (3 vidéos par jour, sans validation)
 Pour chacun des 3 créneaux du lendemain encore vides (09:30, 12:30, 19:00 Paris), l'une après l'autre :
-1. Choisir un sujet absent de sujets.md , parmi géopolitique, histoire, géographie, science et monde ; varier dans la journée.
+1. Choisir un sujet absent de sujets.md , parmi géopolitique, histoire et géographie ; varier dans la journée.
 2. Vérifier chaque fait avec des sources web ; en cas de doute, retirer le fait. Sujets sensibles : faits établis, ton neutre.
 3. Écrire script.json avec "publish_at": "AAAA-MM-JJ HH:MM" et pixel_scene.py adapté au sujet (format pixel).
 4. Lancer `python3 pixel_scene.py check` et regarder les images ; corriger.
